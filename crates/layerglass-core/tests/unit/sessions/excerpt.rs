@@ -1,4 +1,5 @@
-use super::{before_mask, changed_lines, gist, keep, line, paragraph, start};
+use super::{KEPT, RUN, changed_lines, gist, keep, line, masked, paragraph, start};
+use crate::redact::{find, mask};
 
 #[test]
 fn a_cut_never_splits_a_character() {
@@ -13,15 +14,76 @@ fn a_cut_never_splits_a_character() {
 #[test]
 fn a_cut_drops_the_value_it_splits_but_keeps_the_rest_of_a_minified_file() {
     let secret = format!("TOKEN={} after", "k".repeat(4_000));
-    assert_eq!(before_mask(&format!("one two {secret}"), 100), "one two…");
+    assert_eq!(masked(&format!("one two {secret}"), 100), "one two…");
     let row = r#"{"name":"shop","password":"p@ss,word"},"#;
     let minified = row.repeat(1_000);
-    let cut = before_mask(&minified, row.len() * 10 - 6);
+    let cut = masked(&minified, row.len() * 10 - 6);
     let kept = r#"{"name":"shop","password":""#;
-    assert_eq!(cut, format!("{}{kept}…", row.repeat(9)));
+    assert_eq!(cut, format!("{}{kept}…", mask(&row.repeat(9))));
     let short = row.repeat(20);
-    assert_eq!(before_mask(&short, row.len() * 10 - 6), "…");
-    assert_eq!(before_mask(&"x".repeat(100_000), 100), "…");
+    assert_eq!(masked(&short, row.len() * 10 - 6), "…");
+    assert_eq!(masked(&"x".repeat(100_000), 100), "…");
+}
+
+/// Every way to write a secret that depends on the text around it, with words before and after.
+const SECRETS: [&str; 16] = [
+    r#"password = "correct horse battery staple" and more"#,
+    r#"{"password": "correct horse battery staple", "theme": "dark"}"#,
+    r#"password: 'correct horse battery staple' # kept here"#,
+    r#"Bash(env API_KEY=\"correct horse\" run) and more"#,
+    "Cookie: a=b; c=d\n`Cookie: a=b; c=d` and more",
+    "login --token 'correct horse' --verbose",
+    "curl -u 'me:correct horse' https://example.com and more",
+    "postgres://me:p@ss@example.com/shop and more",
+    "Bearer abcdefghijklmnopqrstuvwxyz and more",
+    "sk-abcdefghijklmnopqrstuvwxyz and ghp_abcdefghijklmnopqrstuvwxyz",
+    "${API_TOKEN:-correct horse} and more",
+    "password: |\n  correct horse\n  battery staple\ntheme: dark\n",
+    "<key>password</key>\n<string>correct horse</string>\n<key>theme</key>\n<string>dark</string>",
+    "{\n  \"password\" => \"correct horse\nbattery\"\n  \"theme\" => \"dark\"\n}",
+    "defaults write demo password 'correct horse' && echo done",
+    "-----BEGIN PRIVATE KEY-----\nsynthetic\nkey\n-----END PRIVATE KEY-----\nand more",
+];
+
+/// Checks that every excerpt is the beginning of the full text with its secrets masked.
+fn assert_cuts_hide_as_much(text: &str) {
+    let full = mask(text);
+    for limit in (0..text.len()).filter(|&at| text.is_char_boundary(at)) {
+        let cut = masked(text, limit);
+        let shown = cut.strip_suffix('…').unwrap_or(&cut);
+        assert!(full.starts_with(shown), "{limit} {cut:?}");
+    }
+}
+
+#[test]
+fn a_cut_never_shows_what_the_full_text_hides() {
+    for one in SECRETS {
+        assert!(!find(one).is_empty(), "{one}");
+        assert_cuts_hide_as_much(one);
+    }
+    for pair in SECRETS.windows(2) {
+        assert_cuts_hide_as_much(&format!("前文 {}\n{}", pair[0], pair[1]));
+    }
+}
+
+#[test]
+fn a_long_value_stays_hidden_however_far_its_quotes_are_from_the_cut() {
+    let long = "y ".repeat(3_000);
+    let text = format!("pass=\"x {long}\" and more");
+    for limit in [8, 100, 5_000] {
+        let shown = masked(&text, limit);
+        assert!(!shown.contains(['x', 'y']), "{limit} {shown}");
+    }
+    let text = format!("{} pass=\"x {long}\" and more", ".".repeat(KEPT - 9));
+    assert!(!keep(&text).contains('x'));
+
+    // The longest value that doesn't count as data, followed by quotes of different lengths.
+    for quote in ["\"", "\\\""] {
+        let open = format!("{quote}pass{quote}: {quote}");
+        let text = format!("{open}a1 {}{quote} and more", "y".repeat(RUN));
+        let shown = masked(&text, open.len() + 3);
+        assert!(!shown.contains("a1"), "{shown}");
+    }
 }
 
 #[test]
@@ -132,11 +194,10 @@ fn header_like_changes_consume_the_hunk_before_the_next_files_header() {
 
 #[test]
 fn cuts_discard_the_whole_ascii_run_and_mask_unterminated_private_keys() {
-    use super::before_mask;
-    assert_eq!(before_mask("前文 abc=123:", 11), "前文…");
-    assert_eq!(before_mask("abc 下一句", 3), "abc");
-    assert_eq!(before_mask("abc中文", 4), "abc");
-    assert_eq!(before_mask("abc", 3), "abc");
+    assert_eq!(masked("前文 abc=123:", 11), "前文…");
+    assert_eq!(masked("abc 下一句", 3), "abc");
+    assert_eq!(masked("abc中文", 4), "abc");
+    assert_eq!(masked("abc", 3), "abc");
     let text = "前文 -----BEGIN PRIVATE KEY-----\nsynthetic\nmore";
     assert_eq!(
         crate::redact::mask(text),

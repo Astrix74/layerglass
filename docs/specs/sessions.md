@@ -159,7 +159,7 @@ An ordinary configuration refresh preserves read access to an open session. Susp
 
 ### Display and truncation
 
-Display, search and review all use text with secrets masked. There's no **Show the value** button. Sometimes Layerglass has to truncate text for the index or the full view before masking it. If the cut falls within a run of non-whitespace ASCII characters, Layerglass replaces the entire run with an ellipsis.
+Display, search and review all use text with secrets masked. There's no **Show the value** button. For long text, the index and the full view hold only the beginning. Layerglass masks the text before shortening it and also reads the 16 KiB after the cut, since only what follows may show that a value is a secret, such as the closing quote of a password with spaces. A value that goes on for longer than that counts as data. If the cut falls within a run of non-whitespace ASCII characters, Layerglass replaces the entire run with an ellipsis.
 
 A run longer than 16 KiB may be code or data compressed onto one line. If the excerpt of that run contains a quotation mark, Layerglass keeps the text through the last quotation mark and discards the partial value. If a private key block lacks an end marker, Layerglass masks everything from the opening marker onward.
 

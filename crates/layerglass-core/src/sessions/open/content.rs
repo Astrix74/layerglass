@@ -4,7 +4,7 @@
 use super::{Records, Session};
 use crate::Error;
 use crate::model::{PartKind, RuleNow, SessionRule, Speaker, StepKind, StepPart};
-use crate::redact::{MASK, mask};
+use crate::redact::MASK;
 use crate::sessions::index::Rule;
 use crate::sessions::{Part, Span, Step, command, envelope::Envelope, excerpt, speaker};
 use crate::sources::text;
@@ -157,12 +157,12 @@ impl Session {
     }
 }
 
-/// Masks secrets and limits the length. Reads extra text before masking to catch secrets that span
-/// the cutoff.
+/// Masks secrets and limits the length. Masks more than that because a mask can be shorter than the
+/// secret.
 fn part(kind: PartKind, file: Option<String>, text: &str, limit: usize) -> StepPart {
     let read = limit.saturating_add(8 * 1024);
     let cut = text.len() > read;
-    let masked = mask(&excerpt::before_mask(text, read));
+    let masked = excerpt::masked(text, read);
     let (text, shortened) = excerpt::start(&masked, limit);
     StepPart {
         kind,
