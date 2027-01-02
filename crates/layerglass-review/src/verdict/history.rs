@@ -197,6 +197,7 @@ impl Book {
         let Some(pending) = pending else {
             let s = &mut Arc::make_mut(&mut old).suggestion;
             s.status = SuggestionStatus::Open;
+            s.rejected_reach = None;
             s.updated = now;
             self.entries.insert(id.to_owned(), old);
             return Ok(id.to_owned());

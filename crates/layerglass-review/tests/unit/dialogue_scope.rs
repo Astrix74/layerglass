@@ -22,7 +22,9 @@ fn a_second_projects_alias_keeps_its_original_target_across_merge_reopen_and_rel
     let shown = reviews.suggestion(&first).unwrap();
     assert_eq!(shown.quotes.len(), 2);
     assert_ne!(shown.project.as_ref().unwrap().id, id);
-    reviews.reject(&first, shown.revision).unwrap();
+    reviews
+        .reject(&first, shown.revision, Reach::Project)
+        .unwrap();
     reviews
         .review(request(home, "third", &["try pnpm again"]))
         .unwrap();
@@ -247,7 +249,7 @@ fn a_global_plan_can_be_rewritten_for_the_second_project_before_acceptance_and_u
         Err(ReviewError::SuggestionChanged)
     ));
     assert!(matches!(
-        reviews.reject(&current.id, proposed.revision),
+        reviews.reject(&current.id, proposed.revision, Reach::Project),
         Err(ReviewError::SuggestionChanged)
     ));
     assert_eq!(reviews.suggestion(&current.id).unwrap(), current);

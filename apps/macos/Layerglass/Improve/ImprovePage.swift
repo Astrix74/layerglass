@@ -36,14 +36,16 @@ struct ImprovePage: View {
                             SessionPage(session: session, width: width).id(session.id)
                         }
                     case .suggestions:
-                        SuggestionsPage().id(model.listing.source)
+                        SuggestionsPage(width: width).id(model.listing.source)
                     case .results:
-                        ResultsPage().id(model.listing.source)
+                        ResultsPage(width: width).id(model.listing.source)
                     }
                 }
                 .pageArrival(when: model.arrivals)
                 .background(Color.page)
-                .overlay(alignment: .bottom) { ChangeNotice(changes: model.changes) }
+                .overlay(alignment: .bottom) {
+                    if model.place.page == .sessions { ChangeNotice(changes: model.changes) }
+                }
                 .environment(model)
                 .task { await ToolIcons.shared.load() }
             }

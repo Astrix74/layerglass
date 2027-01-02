@@ -102,7 +102,7 @@ fn bogus_evidence_unknown_suggestions_invalid_targets_and_rejected_quotes_stay_o
     let home = temp.path();
     let first = open(home, Arc::new(|_, _, _| ok()));
     let (place, id) = ready(home, &first);
-    first.reject(&id, 0).unwrap();
+    first.reject(&id, 0, Reach::Project).unwrap();
     drop(first);
     let rejected = id.clone();
     let reviews = open(

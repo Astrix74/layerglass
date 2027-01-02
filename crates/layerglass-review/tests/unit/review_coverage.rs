@@ -193,7 +193,7 @@ fn pending_counts_follow_the_visible_suggestion_across_setups() {
     assert_eq!(reviews.pending().len(), 2);
     assert_eq!(reviews.state(&a).elsewhere, [count(&alt)]);
     assert_eq!(reviews.state(&alt).elsewhere, [count(&a)]);
-    reviews.reject(&id, 0).unwrap();
+    reviews.reject(&id, 0, Reach::Project).unwrap();
     assert_eq!(reviews.pending(), [count(&alt)]);
     reviews.reopen(&id).unwrap();
     let mut chosen = choice(home, &id);

@@ -13,7 +13,7 @@ final class ImproveVisits {
     /// Notifies the active view when sessions need to be reselected.
     @ObservationIgnored var didReturn: (() -> Void)?
     /// Unsent text in each suggestion's input field, preserved when the user leaves the page and returns.
-    @ObservationIgnored var unsent: [String: String] = [:]
+    var unsent: [String: String] = [:]
     /// Actions awaiting results. The same action can't start twice, even after the user leaves the original scope or
     /// minimizes and restores the window.
     private var running = Set<RunningAction>()
@@ -28,6 +28,11 @@ final class ImproveVisits {
     func end(_ action: ReviewAction, in place: ReviewPlace) { running.remove(RunningAction(action, in: place)) }
 
     func isRunning(_ action: ReviewAction, in place: ReviewPlace) -> Bool { running.contains(RunningAction(action, in: place)) }
+
+    /// Clears the field of `suggestion` once its text is sent, unless the user has changed the text since.
+    func sent(_ text: String, about suggestion: String) {
+        if unsent[suggestion] == text { unsent[suggestion] = nil }
+    }
 
     /// Records the end of an action on a suggestion. If the action failed, releases the suggestion's position where the
     /// action began.

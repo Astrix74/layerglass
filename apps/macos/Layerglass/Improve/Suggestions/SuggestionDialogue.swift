@@ -2,24 +2,88 @@
 // drafts follow the replies.
 import SwiftUI
 
-/// Lays out text at its final width. During expansion, reveals only the portion that fits in the space already
-/// available above the input area.
-struct DialogueHistory: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .fixedSize(horizontal: false, vertical: true)
-            // The outer frame must be able to shrink to zero. Otherwise, the clipping area stays at least as tall as
-            // the full text.
-            .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
-            .clipped()
-            .geometryGroup()
+/// The discussion stays with the expanded card. The heading and composer remain visible while messages scroll.
+struct DiscussionPanel: View {
+    let item: Suggestion
+    let layout: DetailLayout
+    @Binding var filled: Bool
+    @Binding var squeezed: Bool
+    let editing: Bool
+    @Environment(ImproveModel.self) private var model
+    @State private var position = ScrollPosition()
+
+    /// Distinguishes a change in the space occupied by messages from scrolling through them.
+    private struct Viewport: Equatable {
+        let bottom: CGFloat
+        let readingLatest: Bool
+
+        init(_ geometry: ScrollGeometry) {
+            bottom = geometry.contentSize.height + geometry.contentInsets.bottom - geometry.containerSize.height
+            readingLatest = geometry.contentOffset.y >= bottom - 1
+        }
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            PanelBar(
+                back: nil, filled: layout.filling($filled), squeezed: $squeezed, restoreOnClose: false,
+                close: { model.look { $0.discussion = nil } }
+            ) { Spacer() }
+            VStack(alignment: .leading, spacing: Layout.headerGap) {
+                VStack(alignment: .leading, spacing: Layout.tightSpacing) {
+                    Text("Discuss with \(item.tool.name)").font(.title2.weight(.semibold))
+                    Text(verbatim: item.title).font(.callout).foregroundStyle(.supportingText)
+                        .lineLimit(2).help(Text(verbatim: item.title))
+                }
+                .padding(.horizontal, Layout.panelPadding)
+                messages.overlay(alignment: .bottom) { ChangeNotice(changes: model.changes) }
+                if !editing, let problem = model.reviews.errors[.dialogue(item.id)] {
+                    Text(verbatim: problem).padding(.horizontal, Layout.panelPadding).accessibilityIdentifier("suggestion:error")
+                }
+                if model.canReview {
+                    DialogueComposer(item: item, reach: model.reach(of: item), editing: editing)
+                        .padding(.horizontal, Layout.panelPadding)
+                        .padding(.bottom, Layout.panelPadding)
+                }
+            }
+            .modifier(layout)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(Color.page)
+    }
+
+    /// Follows new replies and changes in composer height unless the user is reading older messages.
+    private var messages: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
+                ForEach(item.conversation, id: \.number) { turn in
+                    DialogueTurnRow(turn: turn, item: item, editing: editing, covering: filled || squeezed)
+                }
+            }
+            .lineSpacing(Layout.proseLineSpacing)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, Layout.panelPadding)
+            .padding(.vertical, Layout.rowSpacing)
+        }
+        .defaultScrollAnchor(.bottom, for: .initialOffset)
+        .scrollPosition($position)
+        .onScrollGeometryChange(for: Viewport.self) {
+            Viewport($0)
+        } action: { before, now in
+            if before.readingLatest, before.bottom != now.bottom, !now.readingLatest {
+                position.scrollTo(edge: .bottom)
+            }
+        }
     }
 }
 
 /// One user message and the tool's reply.
-struct DialogueTurnRow: View {
+private struct DialogueTurnRow: View {
     let turn: DialogueTurn
     let item: Suggestion
+    let editing: Bool
+    /// Whether the discussion covers the card, which otherwise shows the current draft beside it.
+    let covering: Bool
     @Environment(ImproveModel.self) private var model
 
     var body: some View {
@@ -57,8 +121,12 @@ struct DialogueTurnRow: View {
         case .running(let step): progress(step?.text ?? String(localized: "Preparing…"))
         case .answered(let reply, let draft):
             VStack(alignment: .leading, spacing: 0) { ReplyText(blocks: ReplyBlock.parse(reply)) }
-            // The current draft appears just below. Show only the draft number for earlier drafts.
-            if let draft, draft != item.drafts.last?.number { SessionTag(text: String(localized: "Draft \(draft)")) }
+            if let draft {
+                SessionTag(text: String(localized: "Draft \(draft)"))
+                if covering, let current = item.drafts.last, current.number == draft {
+                    FileProposals(files: current.files)
+                }
+            }
         case .failed(.cancelled, _):
             Text("You stopped this. The suggestion didn’t change.").foregroundStyle(.supportingText)
             again
@@ -93,7 +161,7 @@ struct DialogueTurnRow: View {
                 model.send(turn.message, about: item, from: model.reach(of: item), scope: turn.scope)
             }
             .textAction().font(.callout)
-            .disabled(model.reviews.isWorking(.dialogue(item.id)))
+            .disabled(editing || model.reviews.isWorking(.dialogue(item.id)))
             .accessibilityIdentifier("suggestion:again")
         }
     }
@@ -101,7 +169,7 @@ struct DialogueTurnRow: View {
 
 /// An always-visible input field. Users can write their next message while the tool is answering and send it once the
 /// reply is complete.
-struct DialogueComposer: View {
+private struct DialogueComposer: View {
     /// The maximum number of characters the backend accepts at once.
     private static let limit = 4000
 
@@ -109,13 +177,15 @@ struct DialogueComposer: View {
     let reach: Reach
     /// Whether an inline edit is in progress. Sending requires saving or canceling the edit first.
     let editing: Bool
-    /// Runs after a message is sent.
-    let sent: () -> Void
-    @State private var text = ""
+    @FocusState private var focused: Bool
     @State private var clicks = SuggestionClickGuard()
     @Environment(ImproveModel.self) private var model
 
     private var action: ReviewAction { .dialogue(item.id) }
+    private var text: String {
+        get { model.visits.unsent[item.id] ?? "" }
+        nonmutating set { model.visits.unsent[item.id] = newValue.isEmpty ? nil : newValue }
+    }
     private var message: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var tooLong: Bool { message.unicodeScalars.count > Self.limit }
     private var canSend: Bool {
@@ -125,7 +195,8 @@ struct DialogueComposer: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Layout.tightSpacing) {
             HStack(alignment: .bottom, spacing: Layout.rowSpacing) {
-                TextField("Ask \(item.tool.name) about this, or say what to change", text: $text, axis: .vertical)
+                TextField("Ask a question or request a change", text: Binding(get: { text }, set: { text = $0 }), axis: .vertical)
+                    .focused($focused)
                     .textFieldStyle(.roundedBorder).lineLimit(1...6)
                     .onSubmit(send)
                     .accessibilityIdentifier("suggestion:message")
@@ -143,26 +214,24 @@ struct DialogueComposer: View {
                 .accessibilityIdentifier(item.openTurn == nil ? "suggestion:send" : "suggestion:stop")
             }
             .geometryGroup()
-            .revealedByFocus()
             if tooLong { Text("Use up to 4,000 characters.").font(.callout).foregroundStyle(.supportingText) }
         }
-        .onAppear { text = model.visits.unsent[item.id] ?? "" }
-        .onChange(of: text) { model.visits.unsent[item.id] = text.isEmpty ? nil : text }
-    }
-
-    /// Clears the field only after successful registration so unsent text stays in place.
-    private func send() {
-        guard canSend else { return }
-        model.send(message, about: item, from: reach) {
-            text = ""
-            sent()
+        .task {
+            // The panel's buttons enter the key view loop before the field. Let the window finish installing them.
+            await Task.yield()
+            if !Task.isCancelled { focused = true }
         }
     }
-}
 
-private extension Layout {
-    /// The margin reserved on the left even for long user messages, making the speaker clear.
-    static let bubbleMargin: CGFloat = 72
+    /// Clears the field only after successful registration so unsent text stays in place. The user may have left the
+    /// page by then.
+    private func send() {
+        guard canSend else { return }
+        focused = true
+        model.send(message, about: item, from: reach) { [visits = model.visits, id = item.id, text] in
+            visits.sent(text, about: id)
+        }
+    }
 }
 
 // MARK: - Actions
@@ -179,7 +248,9 @@ extension ImproveModel {
             update(item) { [id = item.id, revision = item.revision] improve, snapshot in
                 try improve.switchScope(snapshot: snapshot, suggestion: id, revision: revision, scope: choice.scope)
             }
-        case .tool: send("", about: item, from: reach, scope: choice.scope)
+        case .tool:
+            look { $0.discussion = item.id }
+            send("", about: item, from: reach, scope: choice.scope)
         }
     }
 
@@ -200,7 +271,7 @@ extension ImproveModel {
     }
 
     /// Sends a message using the scope on the card when `scope` is `nil`. The tool runs in the background. Calls `sent`
-    /// after registration.
+    /// after registration, even if the window shows another scope by then.
     func send(
         _ message: String, about item: Suggestion, from reach: Reach, scope: DraftScope? = nil, sent: @escaping () -> Void = {}
     ) {
@@ -208,11 +279,12 @@ extension ImproveModel {
         reviews.perform(.dialogue(item.id)) { [id = item.id, revision = item.revision] improve, _ in
             try improve.sendMessage(
                 snapshot: snapshot, suggestion: id, revision: revision, source: reach, scope: scope, message: message)
-        } success: { _ in
-            sent()
+        } finished: { result in
+            if case .success = result { sent() }
         }
     }
 
+    /// Stops the pending reply without changing the draft.
     func stop(_ turn: DialogueTurn, of item: Suggestion) {
         reviews.perform(.dialogue(item.id)) { [id = item.id, number = turn.number] improve, _ in
             improve.cancelMessage(suggestion: id, turn: number)

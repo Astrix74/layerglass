@@ -1,6 +1,7 @@
 #![allow(clippy::disallowed_methods, clippy::disallowed_types)]
 
 use super::*;
+use crate::model::DraftScope;
 
 #[test]
 fn reopening_a_rejection_after_a_recurrence_leaves_one_actionable_suggestion() {
@@ -22,7 +23,7 @@ fn reopening_a_rejection_after_a_recurrence_leaves_one_actionable_suggestion() {
     );
     let (place, first) = ready(home, &reviews);
     wait(|| !reviews.busy());
-    reviews.reject(&first, 0).unwrap();
+    reviews.reject(&first, 0, Reach::Project).unwrap();
     *earlier.lock().unwrap() = Some(first.clone());
     let round = |word: &str| {
         reviews.review(request(home, "project", &[word])).unwrap();
@@ -47,6 +48,72 @@ fn reopening_a_rejection_after_a_recurrence_leaves_one_actionable_suggestion() {
         .collect();
     assert_eq!(open.len(), 1, "{open:?}");
     assert_eq!(open[0].len(), 3);
+}
+
+#[test]
+fn a_rejection_keeps_the_scope_that_the_card_showed() {
+    let dir = tempfile::tempdir().unwrap();
+    let home = dir.path();
+    let reviews = open(home, Arc::new(|_, _, _| ok()));
+    let (_, id) = ready(home, &reviews);
+    reviews.reject(&id, 0, Reach::Global).unwrap();
+    drop(reviews);
+    let reviews = open(home, Arc::new(|_, _, _| unreachable!()));
+    let rejected = reviews.suggestion(&id).unwrap();
+    assert_eq!(rejected.status, SuggestionStatus::Rejected);
+    assert_eq!(rejected.rejected_reach, Some(Reach::Global));
+    assert_eq!(rejected.reach, Reach::Project);
+
+    assert_eq!(reviews.reopen(&id).unwrap(), id);
+    let returned = reviews.suggestion(&id).unwrap();
+    assert_eq!(returned.rejected_reach, None);
+    // After a switch, the draft has files for one scope only.
+    let global = reviews
+        .update_draft(&id, 0, DraftAction::Switch(DraftScope::Global), |_| None)
+        .unwrap();
+    assert!(matches!(
+        reviews.reject(&id, global.revision, Reach::Project),
+        Err(ReviewError::Unknown)
+    ));
+    reviews.reject(&id, global.revision, Reach::Global).unwrap();
+}
+
+/// Restoring a draft ties the suggestion to the draft's project, whatever scope the card shows when
+/// the user rejects it.
+#[test]
+fn a_rejected_project_draft_stays_out_of_other_projects() {
+    let dir = tempfile::tempdir().unwrap();
+    let home = dir.path();
+    let prompts = Arc::new(Mutex::new(Vec::new()));
+    let sent = prompts.clone();
+    let reviews = open(
+        home,
+        Arc::new(move |job, _, _| {
+            sent.lock().unwrap().push(job.prompt.to_owned());
+            ok()
+        }),
+    );
+    let (_, id) = ready(home, &reviews);
+    wait(|| !reviews.busy());
+    let restored = reviews
+        .update_draft(&id, 0, DraftAction::Restore(1), |_| {
+            Some(home.join("project"))
+        })
+        .unwrap();
+    let separate = |project: &str| {
+        reviews
+            .review(request(home, project, &["unrelated"]))
+            .unwrap();
+        wait(|| !reviews.busy());
+        assert!(!prompts.lock().unwrap().last().unwrap().contains(&id));
+        assert_eq!(reviews.suggestion(&id).unwrap().quotes.len(), 1);
+    };
+    reviews
+        .reject(&id, restored.revision, Reach::Global)
+        .unwrap();
+    separate("second");
+    assert_eq!(reviews.reopen(&id).unwrap(), id);
+    separate("third");
 }
 
 #[test]
@@ -143,7 +210,7 @@ fn returning_a_suggestion_leaves_active_and_unfinished_changes_alone() {
         let reviews = open(home, Arc::new(|_, _, _| ok()));
         let (place, id) = ready(home, &reviews);
         wait(|| !reviews.busy());
-        reviews.reject(&id, 0).unwrap();
+        reviews.reject(&id, 0, Reach::Project).unwrap();
         reviews
             .review(request(home, "project", &["second"]))
             .unwrap();

@@ -24,6 +24,7 @@ final class SuggestionClickGuard {
 struct SuggestionCard: View {
     let item: Suggestion
     let page: ImproveSection
+    @Binding var edit: DraftEdit?
     @State private var clicks = SuggestionClickGuard()
     @Environment(ImproveModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -31,7 +32,7 @@ struct SuggestionCard: View {
     private var expanded: Bool { model.place.suggestion == item.id }
     /// Shows the selected scope while a decision is pending. Afterward, shows the scope chosen at acceptance.
     private var reach: Reach {
-        item.status == .open ? model.reach(of: item) : item.reach
+        item.status == .open ? model.reach(of: item) : item.decidedReach
     }
 
     var body: some View {
@@ -48,7 +49,7 @@ struct SuggestionCard: View {
             if expanded {
                 Group {
                     if item.status == .open {
-                        OpenSuggestion(item: item, reach: reach)
+                        OpenSuggestion(item: item, reach: reach, edit: $edit)
                     } else {
                         ResultDetails(item: item).id(item.updated)
                     }
@@ -65,9 +66,8 @@ struct SuggestionCard: View {
         .onChange(of: item.status.label) { clicks.settle() }
     }
 
-    /// Whether the tool is answering the user while the card is collapsed. The expanded conversation already shows
-    /// progress.
-    private var answering: Bool { !expanded && item.openTurn != nil }
+    /// Shows progress in the heading whenever the discussion isn't visible.
+    private var answering: Bool { model.place.look.discussion != item.id && item.openTurn != nil }
 
     /// Describes the issue on the second line and replaces it with the outcome once the suggestion is handled.
     private var heading: some View {
@@ -90,7 +90,7 @@ struct SuggestionCard: View {
             if let effect = model.reviews.state?.followUp(of: item.id)?.effect {
                 SessionTag(text: effect.label, tint: effect.tint)
             }
-            // The expanded card shows the scope beside both the files to change and the Accept button.
+            // The expanded card shows the scope beside the decision buttons.
             if item.status != .open || !expanded {
                 SessionTag(text: item.destination(reach, in: model.inventory.projects))
             }
@@ -151,89 +151,36 @@ struct StatusIcon: View {
     }
 }
 
-/// A suggestion awaiting a decision. Shows the proposal and reasons alongside the conversation with the tool. The input
-/// field and decision buttons always appear below, with the affected scope at the bottom left.
+/// Shows the evidence and the current proposal above the decision buttons.
 private struct OpenSuggestion: View {
-    /// Initially shows only the most recent turns of a long conversation.
-    private static let recent = 3
-
     let item: Suggestion
     let reach: Reach
-    @State private var edit: DraftEdit?
-    @State private var showsAll = false
+    @Binding var edit: DraftEdit?
     @Environment(ImproveModel.self) private var model
-    @Environment(\.pageScroll) private var scroll
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private var action: ReviewAction { .suggestion(item.id) }
-    /// Identifies the input field and buttons for scrolling.
-    private var foot: String { "foot:\(item.id)" }
-    /// The position and progress of each item so they move together as things change.
-    private struct Shape: Equatable {
-        let moments: [Suggestion.Moment]
-        let waiting: Bool
-        let draft: UInt32?
-    }
 
     var body: some View {
+        let action = ReviewAction.suggestion(item.id)
         let busy = item.openTurn != nil || model.reviews.isWorking(.dialogue(item.id))
-        let moments = item.timeline(recent: showsAll ? nil : Self.recent)
-        // The draft also takes up one entry.
-        let earlier = item.conversation.count - (moments.count - 1)
-        let shape = Shape(moments: moments, waiting: item.openTurn != nil, draft: item.drafts.last?.number)
         VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
-            VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
-                if model.place.look.merged.contains(item.id) {
-                    Text("This was combined with another suggestion about the same thing.").foregroundStyle(.supportingText)
-                }
-                if earlier > 0 {
-                    Button("Show \(earlier) earlier messages") {
-                        Motion.moving(reduce: reduceMotion) { showsAll = true }
-                    }
-                    .textAction().font(.callout).accessibilityIdentifier("suggestion:earlier")
-                }
-                ForEach(moments, id: \.self) { moment in
-                    Group {
-                        switch moment {
-                        case .draft: CurrentDraft(item: item, reach: reach, busy: busy, edit: $edit)
-                        case .turn(let number):
-                            if let turn = item.turns.first(where: { $0.number == number }) { DialogueTurnRow(turn: turn, item: item) }
-                        }
-                    }
-                }
+            if model.place.look.merged.contains(item.id) {
+                Text("This was combined with another suggestion about the same thing.").foregroundStyle(.supportingText)
             }
-            // A new draft moves from above the question to below the answer. Lay out the group directly in reading
-            // order so the two rows don't cross during the move.
-            .animation(nil, value: shape)
-            .modifier(DialogueHistory())
-            VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
-                VStack(alignment: .leading, spacing: Layout.cardPadding) {
-                    if model.canReview {
-                        DialogueComposer(item: item, reach: reach, editing: edit != nil) { reveal() }
-                    }
-                    if let problem = model.reviews.errors[.dialogue(item.id)] ?? model.reviews.errors[action] {
-                        Text(verbatim: problem).accessibilityIdentifier("suggestion:error")
-                    }
-                    decision.disabled(busy || edit != nil)
-                }
-                .id(foot)
-                Divider()
-                SuggestionQuotes(item: item)
+            SuggestionReason(item: item)
+            SuggestionQuotes(item: item)
+            CurrentDraft(item: item, reach: reach, busy: busy, edit: $edit)
+            if let problem = draftProblem ?? model.reviews.errors[action] {
+                Text(verbatim: problem).accessibilityIdentifier("suggestion:error")
             }
-            // The input area, decision buttons, and quotes move along the same bottom edge. New controls also start at
-            // the current position.
-            .geometryGroup()
+            decision.disabled(busy || edit != nil)
         }
-        .animation(reduceMotion ? nil : Motion.move, value: shape)
         .disabled(model.reviews.isWorking(action))
     }
 
-    /// Inserts the sent message above the input field and scrolls down with the field if it gets pushed out of view.
-    private func reveal() {
-        Task {
-            await Task.yield()
-            Motion.moving(reduce: reduceMotion) { scroll?.scrollTo(foot) }
-        }
+    /// Why the last message or change to the draft failed. An open discussion can cover the card, so the reason appears
+    /// there instead, except for a draft being edited on the card.
+    private var draftProblem: String? {
+        let discussing = model.place.look.discussion == item.id && edit == nil
+        return discussing ? nil : model.reviews.errors[.dialogue(item.id)]
     }
 
     private var decision: some View {
@@ -247,8 +194,8 @@ private struct OpenSuggestion: View {
             .font(.callout).foregroundStyle(.supportingText)
             Spacer(minLength: 0)
             Button("Reject") {
-                model.handle(item) { [id = item.id, revision = item.revision] improve in
-                    try improve.reject(suggestion: id, revision: revision)
+                model.handle(item) { [id = item.id, revision = item.revision, reach] improve in
+                    try improve.reject(suggestion: id, revision: revision, reach: reach)
                 }
             }
             .accessibilityIdentifier("suggestion:reject")

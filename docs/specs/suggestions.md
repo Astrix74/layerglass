@@ -131,7 +131,7 @@ When you review the same sessions again, the outcome of the retry determines whe
 
 ### How suggestions are ordered
 
-Each suggestion has a card. The most frequent problems come first. The first line shows the title. The second shows how the tool classified the cause and how many sessions were involved. The scope appears on the right. While the tool answers, the second line shows the status and a progress indicator instead.
+Each suggestion has a card. The most frequent problems come first. The first line shows the title. The second shows how the tool classified the cause and how many sessions were involved. The scope appears on the right when the card is collapsed. While the tool answers, the second line shows progress unless the discussion is open.
 
 Cards start collapsed. A card opens automatically if it's the only suggestion or you came from **Related suggestions** in a session. Once you collapse it yourself, it no longer opens automatically.
 
@@ -141,33 +141,33 @@ During reviews and edits, the progress indicator shows whether the tool is readi
 
 ### Deciding whether to accept
 
-**Files to change.** Each file shows its path and the proposed edit. The control to the right of the heading lists projects the quotes came from. You can choose any of those projects that Layerglass can still verify. If draft 1 included a global change, you can also choose **All projects**.
-
-If there are exactly two options, both have drafts and there's enough room, they appear side by side. Click either one to switch. Otherwise, a menu lists the options and indicates when the tool needs to write a draft, for example **app (ask Codex to draft it)**. Choosing that option runs the tool to draft the change. Layerglass requests read-only access. The tool may use the network and your quota.
-
 **Why.** Check the tool's explanation against your messages and the file contents before accepting. A separate line beginning with **Couldn't verify:** lists anything the tool says it couldn't check. If the problem came up again after an edit, the card shows the date of the last change.
-
-**Message field.** You can enter up to 4,000 characters. Press ↩ or click **Send** to send the message. Press ⌥↩ to start a new line. Unsent text stays in the field when you leave the page.
-
-Tools that support reviews can discuss suggestions. If Layerglass can't find the command-line program when you send a message, it shows an error. Sending a message runs the tool. Asking to switch scope in a message may run it twice. See [Discussions and drafts in a suggestion](reviews.md#discussions-and-drafts-in-a-suggestion).
-
-**Buttons.** The target of the edit appears on the left, with **Reject** and **Accept** on the right. **All projects** changes personal rules and may affect other projects that use this setup. Even if you choose a project, check file paths and [link targets](reviews.md#quotes-and-files).
 
 **What you said.** Each message gets a row, newest first. The card shows three at first. Click to see the rest. Each row shows up to three lines of the quote, the session it came from and the time.
 
 If the quote matches the session title, the row omits the title. If it comes from another project, the row names that project. Click a row to open the session at that message. Layerglass briefly highlights it and expands its steps.
 
+**Files to change.** Each file shows its path and the proposed edit. The heading includes a draft menu when there are several drafts. On the right are **Edit**, **Discuss** and, when there's a choice, the scope control. You can choose any project the quotes came from that Layerglass can still verify. If draft 1 included a global change, you can also choose **All projects**.
+
+If there are exactly two options, both have drafts and there's enough room, they appear side by side. Click either one to switch. Otherwise, a menu indicates when the tool needs to write a draft, for example **app (ask Codex to draft it)**. Choosing that option opens the discussion and runs the tool to draft the change. Layerglass requests read-only access. The tool may use the network and your quota.
+
+**Decision.** If an action failed, the card explains why above the buttons. While the discussion is open, the reason for a message that wasn't sent or a draft that couldn't be changed appears above the message field instead. The target of the edit appears on the left, with **Reject** and **Accept** on the right. **All projects** changes personal rules and may affect other projects that use this setup. Even if you choose a project, check file paths and [link targets](reviews.md#quotes-and-files).
+
 ### Discussing and editing a draft
 
-The discussion stays in the card. Your messages align to the right and fit the width of the text. The tool's replies align to the left. A new proposal appears below the message that prompted it and the reply, right next to the message field, so you don't have to scroll back.
+Click **Discuss** to open a side column and start typing. The button counts your messages, for example **Discuss (2)**. A warning icon means the last reply failed. Stopping the tool yourself doesn't trigger this warning. If the tool doesn't support reviews, you can still read an existing discussion.
 
-Once the discussion has more than three turns, the card collapses earlier exchanges by default. While the tool answers, the card shows what it's reading. You can stop it or leave the page.
+**Discuss with Claude Code** shows the suggestion title and [the latest messages](reviews.md#drafts-and-versions), oldest first. Your messages align to the right and replies to the left. The column opens at the latest message and follows replies until you scroll up. Replies that produced drafts show their draft numbers. The card beside the column shows the current draft. In a narrow window, or when the column fills the window, it covers the card. The reply that produced the current draft then shows its files and proposed text.
 
-You can't accept, reject or edit the draft while the tool answers, but you can type your next message. If the reply fails, the card explains why. You can retry with the same message. The proposed change stays intact.
+The message field stays at the bottom. You can enter up to 4,000 characters. Press ↩ or click **Send** to send the message. Press ⌥↩ to start a new line. Closing the column with Esc or the close button returns focus to **Discuss**. Unsent text stays available when you reopen the column or leave the page. Opening a quote and going back restores the card and discussion together. Collapsing the card, expanding another or making a decision closes the discussion.
+
+Sending a message runs the tool. Asking to switch scope in a message may run it twice. If Layerglass can't find the command-line program, it shows an error. See [Discussions and drafts in a suggestion](reviews.md#discussions-and-drafts-in-a-suggestion).
+
+While the tool answers, you can type your next message, click **Stop** or leave the page. You can't accept, reject, edit, switch drafts or change scope until the tool finishes. If the reply fails, the discussion explains why and lets you retry. The proposed change stays intact.
 
 Expand the previous draft to compare the two drafts one above the other. Click the draft number and choose an older draft to restore it immediately as a new draft. See [Drafts and versions](reviews.md#drafts-and-versions) for which versions Layerglass keeps. Switching between saved proposals, editing and restoring all happen on your Mac.
 
-Click **Edit** to change the text or remove files. You must keep at least one file and leave paths unchanged. If another window creates a new draft, you must view it before accepting or rejecting the suggestion.
+Click **Edit** to change the text or remove files. Save or cancel the edit before sending a message. You must keep at least one file and leave paths unchanged. If another window creates a new draft, you must view it before accepting or rejecting the suggestion.
 
 After you accept or reject a suggestion, the card stays in place and shows its status. The sidebar count goes down. After accepting, you can follow progress and inspect the file diffs. After rejecting, you can return the suggestion to the list.
 
@@ -192,7 +192,7 @@ Expand a row and choose what to do next based on its status.
 | **Making changes** | The current action and **Cancel** |
 | **Changed** | Why the tool made the suggestion, what changed (the tool's explanation and each file's diff), **Since this change**, **What you said** and **Undo** |
 | **Couldn't change** | Check the reason and any diffs first. You can retry once you've resolved any unverified changes. If no changes remain, you can return the suggestion directly to the list. |
-| **Rejected** | The suggestion and **Return to suggestions** |
+| **Rejected** | The reason, **What you said**, **Files to change** for the scope that the card showed and **Return to suggestions** |
 
 ### After the change
 

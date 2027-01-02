@@ -51,9 +51,13 @@ enum ReviewHome {
             if [ "$arg" = "--json-schema" ]; then
                 case "$mode" in
                     slow) /bin/sleep 45 ;;
+                    drafting) /bin/sleep 4 ;;
                     signed-out)
                         echo '{"type":"result","subtype":"error","api_error_status":401,"is_error":true,"result":"Sign in required"}'
                         exit 1 ;;
+                    explanation)
+                        printf '{"type":"result","subtype":"success","structured_output":{"reply":"%sThe order total stays the same.","suggestion":null}}\n' '\#(String(repeating: "Check the coupon code against the order subtotal.\\n\\n", count: 25))'
+                        exit 0 ;;
                     empty)
                         case "$prompt" in
                             *"Discuss one pending suggestion"*)
@@ -87,11 +91,15 @@ enum ReviewHome {
                 extra=''
                 if [ "$mode" = "two-files" ]; then extra=',{"path":"CLAUDE.local.md","change":"Use local coupons."}'; fi
                 if [ "$mode" = "only-project" ]; then global='[]'; fi
+                other=''
+                if [ "$mode" = "pair" ]; then
+                    other=',{"title":"Document the checkout flow","cause":"no_rule","why":"The coupon flow is undocumented.","unverified":null,"evidence":[1],"same_as":null,"reach":"project","project_files":[{"path":"CLAUDE.md","change":"Document the steps."}],"global_files":[]}'
+                fi
                 if [ "$mode" = "only-global" ]; then
                     printf '{"type":"result","subtype":"success","structured_output":{"suggestions":[{"title":"\#(title)","cause":"no_rule","why":"Checkout is missing a test.","unverified":null,"evidence":%s,"same_as":null,"reach":"global","project_files":[],"global_files":%s}]}}\n' "$evidence" "$global"
                     exit 0
                 fi
-                printf '{"type":"result","subtype":"success","structured_output":{"suggestions":[{"title":"\#(title)","cause":"no_rule","why":"Missing from the project instructions.","unverified":"Earlier versions","evidence":%s,"same_as":null,"reach":"project","project_files":[{"path":"CLAUDE.md","change":"\#(change)"}%s],"global_files":%s}]}}\n' "$evidence" "$extra" "$global"
+                printf '{"type":"result","subtype":"success","structured_output":{"suggestions":[{"title":"\#(title)","cause":"no_rule","why":"Missing from the project instructions.","unverified":"Earlier versions","evidence":%s,"same_as":null,"reach":"project","project_files":[{"path":"CLAUDE.md","change":"\#(change)"}%s],"global_files":%s}%s]}}\n' "$evidence" "$extra" "$global" "$other"
                 exit 0
             fi
         done

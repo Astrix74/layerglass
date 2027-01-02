@@ -24,6 +24,8 @@ struct MainAreaView<Page: View, Detail: View>: View {
     /// Keeps an empty viewport only for modules that can remove their own content and tasks. Other modules leave no
     /// hidden views or shortcuts when closed.
     var keepsEmptyViewport = false
+    /// The width to use until the user adjusts the divider.
+    var startingWidth = Layout.panelIdealWidth
     /// Tells the module whether the current width allows a return to the side-by-side layout.
     @Binding var squeezed: Bool
     /// The main content supplied by the module.
@@ -31,9 +33,7 @@ struct MainAreaView<Page: View, Detail: View>: View {
     /// Lets the module show the selection or an empty container in the same viewport.
     @ViewBuilder let detail: (DetailLayout) -> Detail
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// The user's preferred detail column width. Starts at `panelIdealWidth` and changes when the user drags the left
-    /// edge.
-    @State private var wanted = Layout.panelIdealWidth
+    @State private var adjustedWidth: CGFloat?
     @State private var motion = DetailMotion()
     /// The width of the detail content at the start of a drag. Keeps that layout during the drag and rewraps at the
     /// final width on release.
@@ -46,6 +46,7 @@ struct MainAreaView<Page: View, Detail: View>: View {
     /// Divides the available window width between the page and the detail column according to the user's choices and
     /// the state of the detail view.
     var body: some View {
+        let wanted = adjustedWidth ?? startingWidth
         let column = PanelColumn.split(
             room: room, wanted: wanted, open: open, filled: filled)
         // The page's scroll view always fills the area, with the detail column over its right side. This keeps the same
@@ -86,7 +87,7 @@ struct MainAreaView<Page: View, Detail: View>: View {
                 .accessibilityElement(children: .contain)
                 .overlay(alignment: .leading) {
                     if open && !column.covers {
-                        PanelEdge(wanted: $wanted, draggingWidth: $draggingWidth, shown: width, room: room)
+                        PanelEdge(wanted: $adjustedWidth, draggingWidth: $draggingWidth, shown: width, room: room)
                             .offset(x: -Layout.panelEdgeWidth / 2)
                     }
                 }
@@ -135,7 +136,7 @@ private struct ColumnClip: SwiftUI.Shape {
 /// a drag can start near the boundary.
 private struct PanelEdge: View {
     /// The user's preferred detail column width, updated during a drag.
-    @Binding var wanted: CGFloat
+    @Binding var wanted: CGFloat?
     /// The content width held fixed during a drag. Clears when the drag ends or is canceled, or when the drag area is
     /// removed.
     @Binding var draggingWidth: CGFloat?

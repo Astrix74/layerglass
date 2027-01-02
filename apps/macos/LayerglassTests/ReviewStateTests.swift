@@ -15,7 +15,7 @@ enum ReviewSample {
     static func suggestion(_ status: SuggestionStatus, id: String = "rule", updated: Int64 = 10) -> Suggestion {
         Suggestion(
             id: id, tool: .claudeCode, setup: "work", title: "Remember the tax", cause: .notLoaded,
-            why: "Only applies to Go", unverified: nil, recommended: .project, reach: .project,
+            why: "Only applies to Go", unverified: nil, recommended: .project, reach: .project, rejectedReach: nil,
             project: ReviewProject(id: "shop", name: "Shop"),
             projectFiles: [PlannedFile(path: "CLAUDE.md", change: "Include tax")],
             globalFiles: [PlannedFile(path: "~/.claude/CLAUDE.md", change: "Check pricing")],

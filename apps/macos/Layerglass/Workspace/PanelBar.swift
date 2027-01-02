@@ -3,8 +3,7 @@
 
 import SwiftUI
 
-/// Esc and the close button restore a manually filled column if both columns fit side by side. Otherwise they close the
-/// column.
+/// Esc and the close button share one action. By default they restore a manually filled column first when space allows.
 struct PanelBar<Middle: View>: View {
     /// Returns to the previous item in the detail column. If there is none, the value is `nil` and the button stays
     /// hidden.
@@ -15,6 +14,8 @@ struct PanelBar<Middle: View>: View {
     /// The window is too narrow for both columns. Hide the fill and restore button. When the window widens, return the
     /// column to the right unless the user chose to fill the window.
     @Binding var squeezed: Bool
+    /// A discussion goes straight back to the card, even after the user fills the window.
+    var restoreOnClose = true
     /// Closes the detail column and gives the main column all available width.
     let close: () -> Void
     /// Content between the back and fill buttons, arranged from left to right.
@@ -50,7 +51,7 @@ struct PanelBar<Middle: View>: View {
                 .accessibilityLabel(Text(verbatim: fillName))
             }
             Button {
-                if filled, !squeezed { filled = false } else { close() }
+                if restoreOnClose, filled, !squeezed { filled = false } else { close() }
             } label: {
                 Image(systemName: "xmark").panelIcon()
             }

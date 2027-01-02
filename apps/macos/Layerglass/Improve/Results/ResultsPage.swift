@@ -47,13 +47,14 @@ extension ReviewState {
 
 /// Keeps a suggestion in place after undo or retry until the user changes filters or leaves the page.
 struct ResultsPage: View {
+    let width: CGFloat
     @Environment(ImproveModel.self) private var model
 
     var body: some View {
         let reviews = model.reviews
         let look = model.place.look
         let items = look.arrange(reviews.state?.results(look.filter) ?? [], from: reviews.state?.suggestions ?? [])
-        SuggestionScroll(page: .results, items: items) {
+        SuggestionScroll(page: .results, width: width, items: items) {
             ImproveHeading(page: .results) { EmptyView() }
                 .padding(.bottom, Layout.cardPadding)
             if let problem = reviews.center.problem {

@@ -49,7 +49,7 @@ If you keep repeating the same reminder, such as "this project uses pnpm", ask y
 <p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/suggestion-en-dark.webp">
-    <img src="docs/images/suggestion-en-light.webp" alt="A suggestion card shows the line to add to CLAUDE.md, why it's needed, the Reject and Accept buttons, and two quotes from earlier sessions.">
+    <img src="docs/images/suggestion-en-light.webp" alt="A suggestion card shows the reason, two quotes from earlier sessions, the line to add to CLAUDE.md and the Reject and Accept buttons. In the column beside it, a message asks to mention npx too, and Claude Code answers with a second draft.">
   </picture>
 </p>
 

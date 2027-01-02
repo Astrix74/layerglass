@@ -116,7 +116,7 @@ struct ResultDetails: View {
                 if let files, files.isEmpty { PlannedFiles(item: item, reach: item.reach) }
                 actions
             case .rejected:
-                SuggestionDetails(item: item, reach: item.reach)
+                SuggestionDetails(item: item, reach: item.decidedReach)
                 actions
             }
             if let error = model.reviews.errors[action] {

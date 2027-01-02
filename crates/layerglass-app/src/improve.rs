@@ -269,8 +269,13 @@ impl Improve {
 
     /// Rejects only the version the user sees so a new draft just saved in another window isn't
     /// lost.
-    pub fn reject(&self, suggestion: String, revision: u32) -> Result<(), ImproveError> {
-        Ok(self.reviews.reject(&suggestion, revision)?)
+    pub fn reject(
+        &self,
+        suggestion: String,
+        revision: u32,
+        reach: Reach,
+    ) -> Result<(), ImproveError> {
+        Ok(self.reviews.reject(&suggestion, revision, reach)?)
     }
 
     /// Reopens a rejected suggestion or one that failed to apply so the user can decide again.

@@ -233,6 +233,10 @@ pub struct Suggestion {
     pub recommended: Reach,
     /// The scope the user selected. Defaults to the recommended scope.
     pub reach: Reach,
+    /// The scope on the card when the user rejected the suggestion, so that Results shows the same
+    /// files. `reach` stays as it was because it decides which projects can use the draft.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rejected_reach: Option<Reach>,
     /// The current draft's project. Initially, the project with the most quotes wins. Ties go to
     /// the earliest quote, then the lowest session ID and turn number.
     pub project: Option<ReviewProject>,

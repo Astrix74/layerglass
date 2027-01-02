@@ -88,7 +88,7 @@ fn editing_switching_and_restoring_never_start_the_tool_or_accept_stale_versions
         Err(ReviewError::SuggestionChanged)
     ));
     assert!(matches!(
-        reviews.reject(&id, old.revision),
+        reviews.reject(&id, old.revision, Reach::Project),
         Err(ReviewError::SuggestionChanged)
     ));
     assert!(matches!(
@@ -226,7 +226,7 @@ fn merging_a_returned_suggestion_preserves_both_conversations_and_draft_links() 
     let mut message = adjustment(home, reviews.suggestion(&id).unwrap(), Some("project"));
     message.message = "first exchange".into();
     let old = send(&reviews, message).unwrap();
-    reviews.reject(&id, old.revision).unwrap();
+    reviews.reject(&id, old.revision, Reach::Project).unwrap();
     reviews
         .review(request(home, "project", &["new evidence"]))
         .unwrap();

@@ -5,12 +5,13 @@ import SwiftUI
 /// Collapses suggestions by default so users can scan the list. Expands a suggestion only when it's the sole item or
 /// the user arrives from a session.
 struct SuggestionsPage: View {
+    let width: CGFloat
     @Environment(ImproveModel.self) private var model
 
     var body: some View {
         let reviews = model.reviews
         let items = model.place.look.arrange(reviews.pending, from: reviews.state?.suggestions ?? [])
-        SuggestionScroll(page: .suggestions, items: items) {
+        SuggestionScroll(page: .suggestions, width: width, items: items) {
             ImproveHeading(page: .suggestions) { EmptyView() }
                 .padding(.bottom, Layout.cardPadding)
             if let place = model.listing.source, let error = reviews.center.scheduleProblems[place] {
@@ -147,6 +148,7 @@ extension ImproveModel {
 /// leaves the page in place.
 struct SuggestionScroll<Header: View, Footer: View>: View {
     let page: ImproveSection
+    let width: CGFloat
     let items: [Suggestion]
     @ViewBuilder let header: Header
     @ViewBuilder let footer: Footer
@@ -155,18 +157,47 @@ struct SuggestionScroll<Header: View, Footer: View>: View {
     /// Only the selected suggestion changes. The page stays the same.
     @State private var stayed = false
 
+    @State private var filled = false
+    @State private var squeezed = false
+    /// The discussion and card share the active edit. Keying it by suggestion keeps a late save from clearing
+    /// an edit on another card.
+    @State private var edits: [String: DraftEdit] = [:]
+
     var body: some View {
+        let expanded = items.first { $0.id == model.place.suggestion && $0.status == .open }
+        let discussion = expanded.flatMap { $0.id == model.place.look.discussion ? $0 : nil }
+        MainAreaView(
+            room: width, open: discussion != nil, filled: filled, immediate: false,
+            startingWidth: Layout.discussionWidth, squeezed: $squeezed
+        ) {
+            list.overlay(alignment: .bottom) {
+                if discussion == nil { ChangeNotice(changes: model.changes) }
+            }
+        } detail: { layout in
+            if let discussion {
+                DiscussionPanel(
+                    item: discussion, layout: layout, filled: $filled, squeezed: $squeezed, editing: edits[discussion.id] != nil
+                )
+                .id(discussion.id)
+            }
+        }
+        .onChange(of: expanded?.id) { previous, _ in
+            if let previous { edits[previous] = nil }
+        }
+        .onChange(of: discussion?.id) { filled = false }
+    }
+
+    private var list: some View {
         ScrollViewReader { scroll in
             ImproveScroll {
                 header
                 ForEach(items, id: \.id) { item in
-                    SuggestionCard(item: item, page: page)
+                    SuggestionCard(item: item, page: page, edit: $edits[item.id])
                         .padding(.bottom, Layout.headerGap)
                         .id(item.id)
                 }
                 footer
             }
-            .environment(\.pageScroll, scroll)
             .onChange(of: model.arrivals, initial: true) { before, now in
                 arrival = model.place.suggestion
                 stayed = before != now
@@ -180,9 +211,4 @@ struct SuggestionScroll<Header: View, Footer: View>: View {
             }
         }
     }
-}
-
-extension EnvironmentValues {
-    /// Lets the card scroll to the part the user is working on as its content grows.
-    @Entry var pageScroll: ScrollViewProxy?
 }

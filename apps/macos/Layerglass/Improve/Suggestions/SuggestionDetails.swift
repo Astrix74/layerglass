@@ -41,6 +41,9 @@ extension Suggestion {
         return choice ?? recommended
     }
 
+    /// The scope that the user accepted or rejected.
+    var decidedReach: Reach { rejectedReach ?? reach }
+
     /// The two scopes have independent file lists and proposed edits.
     func files(for reach: Reach) -> [PlannedFile] {
         switch reach {
@@ -56,9 +59,9 @@ struct SuggestionDetails: View {
     let reach: Reach
     var body: some View {
         VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
-            PlannedFiles(item: item, reach: reach)
             SuggestionReason(item: item)
             SuggestionQuotes(item: item)
+            PlannedFiles(item: item, reach: reach)
         }
     }
 }

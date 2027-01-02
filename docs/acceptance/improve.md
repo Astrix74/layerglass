@@ -61,7 +61,11 @@ Record tests with real programs, simulated programs and simulated model services
 
 | Action | Expected result | Tests |
 | --- | --- | --- |
-| From a global suggestion, choose a project cited in the evidence. Ask the tool for a draft, send a revision request and compare the result with the previous draft. | Both files stay unchanged until you accept. Accepting changes only the selected project. Undo restores the original text. | [`review/dialogue_scope.rs`](../../crates/layerglass-review/tests/unit/dialogue_scope.rs), [`ImproveTests`](../../apps/macos/LayerglassUITests/ImproveTests.swift) |
+| Expand a suggestion, use Tab and Space to open **Discuss**, type immediately, send with Return and close with Esc. | Quotes come before files and the decision. Only the column has a message field. It stays at the bottom, keeps unsent text and returns focus to **Discuss** on close. | [`ImproveTests`](../../apps/macos/LayerglassUITests/ImproveTests.swift) |
+| Follow a quote and go back. Collapse the card, open another or make a decision. | Back restores the discussion with the card. The other actions close the column. | [`ReviewNavigationTests`](../../apps/macos/LayerglassTests/ReviewNavigationTests.swift), [`ImproveTests`](../../apps/macos/LayerglassUITests/ImproveTests.swift) |
+| Request a draft in the smallest window. | The discussion covers the card. The reply shows the draft number, path and text. Closing the column reveals the updated card. | [`ImproveTests`](../../apps/macos/LayerglassUITests/ImproveTests.swift) |
+| Scroll up during a long discussion, then wait for a reply. | The reading position stays put. At the bottom, replies scroll into view automatically. | [`ImproveTests`](../../apps/macos/LayerglassUITests/ImproveTests.swift) |
+| From a global suggestion, choose a project cited in the evidence. Ask the tool for a draft, send a revision request and compare the result with the previous draft. | The discussion opens with progress. Both files stay unchanged until you accept. Accepting changes only the selected project. Undo restores the original text. | [`review/dialogue_scope.rs`](../../crates/layerglass-review/tests/unit/dialogue_scope.rs), [`ImproveTests`](../../apps/macos/LayerglassUITests/ImproveTests.swift) |
 | Ask only a question, stop the discussion or have the tool invent evidence or target another scope. | The original draft stays unchanged. | [`review/dialogue.rs`](../../crates/layerglass-review/tests/unit/dialogue.rs), [`review/dialogue_targets.rs`](../../crates/layerglass-review/tests/unit/dialogue_targets.rs) |
 | Edit the text, switch to an existing alternative or restore an older draft. | Layerglass keeps the history without starting the tool. | [`review/drafts.rs`](../../crates/layerglass-review/tests/unit/drafts.rs), [`SuggestionDraftTests`](../../apps/macos/LayerglassTests/SuggestionDraftTests.swift) |
 | Generate a new draft in another window, then try to accept or reject the old draft. | Layerglass blocks both actions. | [`review/drafts.rs`](../../crates/layerglass-review/tests/unit/drafts.rs), [`ImproveTests`](../../apps/macos/LayerglassUITests/ImproveTests.swift). Check with two windows separately. |
@@ -122,7 +126,7 @@ The [UI tests](../../apps/macos/LayerglassUITests/) use these accessibility iden
 | Draft history | `suggestion:drafts`, `suggestion:previous` |
 | File editing | `suggestion:edit`, `suggestion:edit:<file-index>`, `suggestion:edit:remove:<file-index>` |
 | **Cancel** and **Save** | `suggestion:edit:cancel`, `suggestion:edit:save` |
-| Earlier discussion | `suggestion:earlier` |
+| **Discuss** | `suggestion:discuss` |
 | Reply progress and **Try again** | `suggestion:progress`, `suggestion:again` |
 | Message input and **Send** | `suggestion:message`, `suggestion:send` |
 | **Stop** and error message | `suggestion:stop`, `suggestion:error` |
