@@ -37,6 +37,9 @@ struct DiscussionPanel: View {
                 }
                 .padding(.horizontal, Layout.panelPadding)
                 messages.overlay(alignment: .bottom) { ChangeNotice(changes: model.changes) }
+                if !editing, let problem = model.reviews.errors[.dialogue(item.id)] {
+                    Text(verbatim: problem).padding(.horizontal, Layout.panelPadding).accessibilityIdentifier("suggestion:error")
+                }
                 if model.canReview {
                     DialogueComposer(item: item, reach: model.reach(of: item), editing: editing)
                         .padding(.horizontal, Layout.panelPadding)
@@ -54,7 +57,7 @@ struct DiscussionPanel: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
                 ForEach(item.conversation, id: \.number) { turn in
-                    DialogueTurnRow(turn: turn, item: item, editing: editing)
+                    DialogueTurnRow(turn: turn, item: item, editing: editing, covering: filled || squeezed)
                 }
             }
             .lineSpacing(Layout.proseLineSpacing)
@@ -79,6 +82,8 @@ private struct DialogueTurnRow: View {
     let turn: DialogueTurn
     let item: Suggestion
     let editing: Bool
+    /// Whether the discussion covers the card, which otherwise shows the current draft beside it.
+    let covering: Bool
     @Environment(ImproveModel.self) private var model
 
     var body: some View {
@@ -118,7 +123,7 @@ private struct DialogueTurnRow: View {
             VStack(alignment: .leading, spacing: 0) { ReplyText(blocks: ReplyBlock.parse(reply)) }
             if let draft {
                 SessionTag(text: String(localized: "Draft \(draft)"))
-                if let current = item.drafts.last, current.number == draft {
+                if covering, let current = item.drafts.last, current.number == draft {
                     FileProposals(files: current.files)
                 }
             }
@@ -190,14 +195,11 @@ private struct DialogueComposer: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Layout.tightSpacing) {
             HStack(alignment: .bottom, spacing: Layout.rowSpacing) {
-                TextField(
-                    "Ask \(item.tool.name) about this, or say what to change", text: Binding(get: { text }, set: { text = $0 }),
-                    axis: .vertical
-                )
-                .focused($focused)
-                .textFieldStyle(.roundedBorder).lineLimit(1...6)
-                .onSubmit(send)
-                .accessibilityIdentifier("suggestion:message")
+                TextField("Ask a question or request a change", text: Binding(get: { text }, set: { text = $0 }), axis: .vertical)
+                    .focused($focused)
+                    .textFieldStyle(.roundedBorder).lineLimit(1...6)
+                    .onSubmit(send)
+                    .accessibilityIdentifier("suggestion:message")
                 Button(item.openTurn == nil ? String(localized: "Send") : String(localized: "Stop")) {
                     if let turn = item.openTurn {
                         // Even if cancellation finishes quickly, the second click still means "Stop" and mustn't send

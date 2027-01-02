@@ -359,16 +359,12 @@ final class ImproveTests: XCTestCase {
         app.typeText("Keep the total unchanged")
         app.typeKey(.return, modifierFlags: [])
         shows(app, ReviewHome.secondDraft)
+        shows(app, "Draft 3")
         let words = app.showing("Keep the total unchanged")
         let input = element(app, "suggestion:message")
-        // Both the card and the reply show the new proposal. Check the one in the column.
+        // The card is beside the discussion, so the draft appears only there until the column covers the card.
         let drafts = app.descendants(matching: .any).matching(.showing(ReviewHome.secondDraft))
-        XCTAssertTrue(
-            isSoon {
-                drafts.allElementsBoundByIndex.contains {
-                    $0.frame.minX >= input.frame.minX && words.frame.maxY <= $0.frame.minY && $0.frame.maxY <= input.frame.minY
-                }
-            })
+        XCTAssertFalse(drafts.allElementsBoundByIndex.contains { $0.frame.minX >= input.frame.minX })
         let discuss = element(app, "suggestion:discuss")
         XCTAssertTrue(discuss.label == "Discuss (2)" || discuss.title == "Discuss (2)")
         XCTAssertLessThan(app.mainWindow.frame.maxY - input.frame.maxY, 40)
@@ -378,6 +374,14 @@ final class ImproveTests: XCTestCase {
         XCTAssertTrue(isSoon { input.value as? String == "Check the totals" })
         app.typeKey("a", modifierFlags: .command)
         app.typeKey(.delete, modifierFlags: [])
+        click(app, "panel:fill")
+        gone(app, "suggestion:accept")
+        XCTAssertTrue(
+            isSoon {
+                drafts.allElementsBoundByIndex.contains { words.frame.maxY <= $0.frame.minY && $0.frame.maxY <= input.frame.minY }
+            })
+        click(app, "panel:fill")
+        wait(app, "suggestion:accept")
         click(app, "suggestion:previous")
         shows(app, ReviewHome.firstDraft)
         XCTAssertEqual(try ReviewHome.contents(ReviewHome.project, in: app), before)
@@ -417,13 +421,8 @@ final class ImproveTests: XCTestCase {
         click(app, "panel:close")
         click(app, "suggestion:discuss")
         wait(app, "suggestion:message")
-        let drafts = app.descendants(matching: .any).matching(.showing(ReviewHome.firstDraft))
-        XCTAssertTrue(
-            isSoon {
-                drafts.allElementsBoundByIndex.contains {
-                    $0.frame.minX >= field.frame.minX && window.frame.contains($0.frame) && $0.frame.maxY <= field.frame.minY
-                }
-            })
+        let latest = app.showing("Updated")
+        XCTAssertTrue(isSoon { window.frame.contains(latest.frame) && latest.frame.maxY <= field.frame.minY })
     }
 
     func testTheDiscussionClosesWhenItsCardClosesOrAnotherOpens() throws {
@@ -472,6 +471,18 @@ final class ImproveTests: XCTestCase {
         wait(app, "suggestion:accept")
         shows(app, ReviewHome.secondDraft)
         keepScreenshot(app, "suggestion-card-narrow")
+        // The column covers the card, so it has to explain why a message wasn't sent.
+        click(app, "suggestion:discuss")
+        wait(app, "suggestion:message")
+        app.typeText("Check expired coupons")
+        let work = try TestEnvironment.home(of: app).appendingPathComponent("work")
+        try FileManager.default.moveItem(at: work.appendingPathComponent("app"), to: work.appendingPathComponent("moved"))
+        app.typeKey(.return, modifierFlags: [])
+        wait(app, "suggestion:error")
+        gone(app, "suggestion:accept")
+        XCTAssertEqual(field.value as? String, "Check expired coupons")
+        XCTAssertTrue(isSoon { self.element(app, "suggestion:error").frame.maxY <= field.frame.minY })
+        keepScreenshot(app, "suggestion-unsent-narrow")
     }
 
     func testAnswersAndStoppingKeepTheDraftAndUnsentWordsStay() throws {

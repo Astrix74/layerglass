@@ -168,12 +168,19 @@ private struct OpenSuggestion: View {
             SuggestionReason(item: item)
             SuggestionQuotes(item: item)
             CurrentDraft(item: item, reach: reach, busy: busy, edit: $edit)
-            if let problem = model.reviews.errors[.dialogue(item.id)] ?? model.reviews.errors[action] {
+            if let problem = draftProblem ?? model.reviews.errors[action] {
                 Text(verbatim: problem).accessibilityIdentifier("suggestion:error")
             }
             decision.disabled(busy || edit != nil)
         }
         .disabled(model.reviews.isWorking(action))
+    }
+
+    /// Why the last message or change to the draft failed. An open discussion can cover the card, so the reason appears
+    /// there instead, except for a draft being edited on the card.
+    private var draftProblem: String? {
+        let discussing = model.place.look.discussion == item.id && edit == nil
+        return discussing ? nil : model.reviews.errors[.dialogue(item.id)]
     }
 
     private var decision: some View {

@@ -1811,12 +1811,12 @@
         }
       }
     },
-    "Ask %@ about this, or say what to change": {
+    "Ask a question or request a change": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "问问 %@，或者说说想怎么改"
+            "value": "提问，或者说说想怎么改"
           }
         }
       }

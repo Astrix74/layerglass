@@ -49,7 +49,7 @@ Claude Code、Codex 和 OpenCode 各有一套配置文件和读取顺序，个�
 <p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/suggestion-zh-dark.webp">
-    <img src="docs/images/suggestion-zh-light.webp" alt="建议卡片依次显示原因、两段会话里的原话和要在 CLAUDE.md 里加的一行。“会改的文件”旁有“编辑”和“讨论”，底部是“拒绝”和“采纳”。">
+    <img src="docs/images/suggestion-zh-light.webp" alt="建议卡片依次显示原因、两段会话里的原话和要在 CLAUDE.md 里加的一行，底部是“拒绝”和“采纳”。右栏里有人请 Claude Code 把 npx 也写进去，Claude Code 回复了第 2 稿。">
   </picture>
 </p>
 

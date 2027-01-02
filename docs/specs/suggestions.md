@@ -151,13 +151,13 @@ If the quote matches the session title, the row omits the title. If it comes fro
 
 If there are exactly two options, both have drafts and there's enough room, they appear side by side. Click either one to switch. Otherwise, a menu indicates when the tool needs to write a draft, for example **app (ask Codex to draft it)**. Choosing that option opens the discussion and runs the tool to draft the change. Layerglass requests read-only access. The tool may use the network and your quota.
 
-**Decision.** If an action failed, the card explains why above the buttons. The target of the edit appears on the left, with **Reject** and **Accept** on the right. **All projects** changes personal rules and may affect other projects that use this setup. Even if you choose a project, check file paths and [link targets](reviews.md#quotes-and-files).
+**Decision.** If an action failed, the card explains why above the buttons. While the discussion is open, the reason for a message that wasn't sent or a draft that couldn't be changed appears above the message field instead. The target of the edit appears on the left, with **Reject** and **Accept** on the right. **All projects** changes personal rules and may affect other projects that use this setup. Even if you choose a project, check file paths and [link targets](reviews.md#quotes-and-files).
 
 ### Discussing and editing a draft
 
 Click **Discuss** to open a side column and start typing. The button counts your messages, for example **Discuss (2)**. A warning icon means the last reply failed. Stopping the tool yourself doesn't trigger this warning. If the tool doesn't support reviews, you can still read an existing discussion.
 
-**Discuss with Claude Code** shows the suggestion title and the whole conversation, oldest first. Your messages align to the right and replies to the left. The column opens at the latest message and follows replies until you scroll up. Replies that produced drafts show their draft numbers. The current draft also shows its files and proposed text. In a narrow window the column covers the card.
+**Discuss with Claude Code** shows the suggestion title and the whole conversation, oldest first. Your messages align to the right and replies to the left. The column opens at the latest message and follows replies until you scroll up. Replies that produced drafts show their draft numbers. The card beside the column shows the current draft. In a narrow window, or when the column fills the window, it covers the card. The reply that produced the current draft then shows its files and proposed text.
 
 The message field stays at the bottom. You can enter up to 4,000 characters. Press ↩ or click **Send** to send the message. Press ⌥↩ to start a new line. Closing the column with Esc or the close button returns focus to **Discuss**. Unsent text stays available when you reopen the column or leave the page. Opening a quote and going back restores the card and discussion together. Collapsing the card, expanding another or making a decision closes the discussion.
 
