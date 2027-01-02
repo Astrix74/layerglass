@@ -58,12 +58,12 @@ use std::ops::Range;
 
 use crate::{format::json::Node, model::Lang};
 
-use harmless::{ends_a_word, harmless, looks_encoded, plainly_not_a_secret_argument};
+use harmless::{harmless, looks_encoded, plainly_not_a_secret_argument, sk_key};
 use json::in_json;
 use pattern::{Captures, Pattern, Present};
 use patterns::{
     BARE, CURL, CURL_USER, CUT_SINGLE_QUOTED, ESCAPED_QUOTED, FIND_SET, FLAG, HEADER, PEM_BEGIN,
-    PEM_END, QUOTED, SCHEME, SINGLE_QUOTED, TOKENS, URL_PASSWORD, WHOLE_LINE, place,
+    PEM_END, QUOTED, SCHEME, SINGLE_QUOTED, SK_KEY, TOKENS, URL_PASSWORD, WHOLE_LINE, place,
 };
 
 /// The same mask hides every value so its original length stays private.
@@ -248,11 +248,10 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
     }
     // Find strings that look like secrets and each line in a private key block.
     if present.has(place::TOKENS) {
-        found.extend(
-            TOKENS
-                .find_iter(text)
-                .filter(|token| !ends_a_word(text, token)),
-        );
+        found.extend(TOKENS.find_iter(text));
+    }
+    if present.has(place::SK_KEY) {
+        found.extend(SK_KEY.find_iter(text).filter_map(|key| sk_key(text, key)));
     }
     if present.has(place::PEM_BEGIN) {
         found.extend(private_key_lines(text));

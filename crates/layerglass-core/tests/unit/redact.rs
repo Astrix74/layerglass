@@ -416,6 +416,15 @@ fn a_word_that_ends_in_sk_does_not_start_a_key() {
             "Bearersk-AjT5tk0_rK8LQcV-H9j5Wo-I5Sxg11_RP",
             "sk-AjT5tk0_rK8LQcV-H9j5Wo-I5Sxg11_RP",
         ),
+        // No word is this long.
+        ("Bearersk-XFQKTEYIBPRHMALZGWVN", "sk-XFQKTEYIBPRHMALZGWVN"),
+        ("Bearersk-xfqkteyibprhmalzgwvn", "sk-xfqkteyibprhmalzgwvn"),
+        // Another key follows the word.
+        (
+            "task-xoxb-1234567890-abcdefghij",
+            "xoxb-1234567890-abcdefghij",
+        ),
+        ("task-sk-abcdefghij-klmnopqrst", "sk-abcdefghij-klmnopqrst"),
     ] {
         assert_eq!(secrets(text), [key], "{text}");
     }

@@ -7,7 +7,7 @@ use std::ops::Range;
 
 use super::patterns::{
     COUNT_WORDS, ENV_REF, EXPIRY_WORD, FILE_WORDS, LONG_PART, QUERY_KEY_NAMES, REFERENCE,
-    SCHEME_WORDS, SECRET_NAME, SHORT_PART,
+    SCHEME_WORDS, SECRET_NAME, SHORT_PART, SK_KEY,
 };
 
 /// Recognizes values that clearly aren't secrets. These include a reference on its own or
@@ -184,20 +184,35 @@ pub(super) fn credential_url(value: &str) -> bool {
             .any(|pair| sensitive_parameter(pair.split('=').next().unwrap_or_default()))
 }
 
-/// Checks whether the `sk-` at the start of a match ends an ordinary word, as in
-/// `task-list-for-the-next-release`. The character before it must be a letter that isn't part of an
-/// escape like `\n`. The parts between dashes and underscores must be words or numbers, except for a
-/// few characters such as `v2` or `api03`. In a key, the other parts add up.
-pub(super) fn ends_a_word(text: &str, found: &Range<usize>) -> bool {
-    let Some(name) = text[found.clone()].strip_prefix("sk-") else {
-        return false;
-    };
+/// Returns the API key in a match of [`SK_KEY`], or nothing if it's an ordinary word such as
+/// `task-list-for-the-next-release`. A key can also follow the word, as in `task-sk-…`.
+pub(super) fn sk_key(text: &str, found: Range<usize>) -> Option<Range<usize>> {
+    if !ends_a_word(text, &found) {
+        return Some(found);
+    }
+    let word = &text[found.clone()];
+    let (at, _) = word
+        .match_indices("sk-")
+        .skip(1)
+        .find(|&(at, _)| !word.as_bytes()[at - 1].is_ascii_alphabetic())?;
+    SK_KEY
+        .is_match(&word[at..])
+        .then_some(found.start + at..found.end)
+}
+
+/// Checks whether the `sk-` at the start of a match ends an ordinary word. The character before it
+/// must be a letter that isn't part of an escape like `\n`. The parts between dashes and
+/// underscores must be words or numbers, except for a few characters such as `v2` or `api03`. In a
+/// key, the other parts add up.
+fn ends_a_word(text: &str, found: &Range<usize>) -> bool {
     let ordinary = |part: &&str| {
-        part.bytes().all(|b| b.is_ascii_digit())
-            || part.bytes().all(|b| b.is_ascii_uppercase())
-            || part.bytes().skip(1).all(|b| b.is_ascii_lowercase())
+        part.len() < LONG_PART
+            && (part.bytes().all(|b| b.is_ascii_digit())
+                || part.bytes().all(|b| b.is_ascii_uppercase())
+                || part.bytes().skip(1).all(|b| b.is_ascii_lowercase()))
     };
-    let others = name.split(['-', '_']).filter(|part| !ordinary(part));
+    let parts = text[found.clone()].split(['-', '_']).skip(1);
+    let others = parts.filter(|part| !ordinary(part));
     let mut before = text[..found.start].bytes().rev();
     before.next().is_some_and(|b| b.is_ascii_alphabetic())
         && before.next() != Some(b'\\')
