@@ -151,21 +151,21 @@ fn finds_the_whole_argument_of_a_command_at_any_depth() {
 }
 
 #[test]
-fn a_quote_that_ends_a_value_opens_another_only_if_a_value_follows() {
-    for (text, value) in [
-        (
-            r#"password="abc token=" status=200 user="Ada""#,
-            "abc token=",
-        ),
-        (r#"API_KEY="token=" echo "done""#, "token="),
-        (r#"{"password":"token=","next":"ok"}"#, "token="),
-        (r#"{\"password\":\"token=\",\"next\":\"ok\"}"#, "token="),
+fn a_quote_can_end_one_value_and_open_the_next() {
+    for text in [
+        // The first string ends with a name, so the search mistakes its last quote for an opening
+        // one. The value after it still has to be found.
+        r#"goto("/login#token=") password="hunter2""#,
+        r#"url=\"/login?token=\" password=" hunter2""#,
+        r#"/login?token=" password=";hunter2""#,
+        r#"password="abc token="x secret=" hunter2""#,
     ] {
-        assert_eq!(secrets(text), [value], "{text}");
+        let hidden = secrets(text);
+        assert!(
+            hidden.iter().any(|value| value.contains("hunter2")),
+            "{text}"
+        );
     }
-    // The first string ends with a name, so the search mistakes its last quote for an opening one.
-    let text = r#"goto("/login#token=") password="hunter2""#;
-    assert!(secrets(text).contains(&"hunter2"), "{text}");
 }
 
 #[test]

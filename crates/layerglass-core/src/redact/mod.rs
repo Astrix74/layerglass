@@ -54,7 +54,6 @@ mod yaml_text;
 pub(crate) use plist_text::BINARY as BINARY_PLIST;
 pub(crate) use toml_text::damaged_toml;
 
-use std::collections::HashSet;
 use std::ops::Range;
 
 use crate::{format::json::Node, model::Lang};
@@ -260,18 +259,13 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
 
 /// Finds the double-quoted values of sensitive keys.
 fn quoted_fields(text: &str, found: &mut Vec<Range<usize>>) {
-    // The quotes that end the values so far.
-    let mut closing = HashSet::new();
-    // The search goes on at the quote, because a value can start with another key.
+    // The search goes on at the quote, because a value can start with another key. A quote can also
+    // both end one value and open the next, so the text between two values can be masked as well.
     let mut at = 0;
     while let Some(caps) = QUOTED.captures_at(text, at)
         && let (Some(key), Some(slashes)) = (caps.name("key"), caps.name("slashes"))
     {
         at = slashes.range.end;
-        // The value before ends with a name, as in `password="abc token=" next`.
-        if closing.contains(&at) && ends_a_string(&text[at + 1..]) {
-            continue;
-        }
         // If nothing closes the quote, either the value is cut or the quote itself closes a string
         // that ends with a name, as in `"#token="`.
         let opens = |value: &Range<usize>| {
@@ -279,21 +273,14 @@ fn quoted_fields(text: &str, found: &mut Vec<Range<usize>>) {
                 || text[value.end..].starts_with('"')
                 || !inside_a_string(text, at)
         };
-        let Some(value) = quoted_value(text, slashes.range.clone()).filter(opens) else {
-            continue;
-        };
-        let rest = text[value.end..].trim_start_matches('\\');
-        closing.insert(text.len() - rest.len());
-        if !text[..key.range.start].ends_with("${") && !harmless(key.text, &text[value.clone()]) {
+        if let Some(value) = quoted_value(text, slashes.range.clone())
+            && opens(&value)
+            && !text[..key.range.start].ends_with("${")
+            && !harmless(key.text, &text[value.clone()])
+        {
             found.push(value);
         }
     }
-}
-
-/// Checks whether `rest`, the text after a quote, starts with what usually follows a string.
-fn ends_a_string(rest: &str) -> bool {
-    let follows = |c: char| c.is_whitespace() || ",;)}]\\'`|&>".contains(c);
-    rest.chars().next().is_none_or(follows)
 }
 
 /// Checks whether a string is still open at byte `at`, judging by the quotes before it on its line.
