@@ -53,18 +53,16 @@ fn single_quoted_source() -> String {
         r#"(?m){BEFORE}["']?(?P<key>{SECRET_KEY})["']?[ \t]*[:=][ \t]*'(?P<value>(?:[^'\n]|'')*)'"#
     )
 }
-/// Matches escaped quotes inside a JSON or TOML string, as in the command recorded in the
-/// permission rule `"Bash(env API_KEY=\"abc\" x)"`. The key may have quotes, each optionally
-/// preceded by a backslash (`\"password\"`). The value starts after `\"` and ends at the next
-/// quote, escaped or otherwise. A truncated rule may lack the closing `\"`. The value allows a
-/// backslash followed by any character except `"` or a newline.
+/// Matches a key and the quote that opens its value inside a JSON or TOML string, as in the command
+/// recorded in the permission rule `"Bash(env API_KEY=\"abc\" x)"`. The key may have quotes too
+/// (`\"password\"`). JSON in such a string has three backslashes before its quotes, and each
+/// further level has more. The `slashes` group holds the ones before the value, and
+/// `escaped_value` in `mod.rs` finds where the value ends.
 pub(super) static ESCAPED_QUOTED: LazyLock<Pattern> =
     LazyLock::new(|| Pattern::new(&escaped_quoted_source()));
 /// The pattern for [`ESCAPED_QUOTED`], also used by [`FIND_SET`].
 fn escaped_quoted_source() -> String {
-    format!(
-        r#"(?m){BEFORE}(?:\\?["'])?(?P<key>{SECRET_KEY})(?:\\?["'])?[ \t]*[:=][ \t]*\\"(?P<value>(?:[^"\\\n]|\\[^"\n])*)"#
-    )
+    format!(r#"(?m){BEFORE}(?P<key>{SECRET_KEY})(?:\\*["'])?[ \t]*[:=][ \t]*(?P<slashes>\\+)""#)
 }
 /// Matches a truncated single-quoted value in a string such as `"Bash(env API_KEY='ab:*)"`. The
 /// value starts after `'`, contains no quotes, and ends just before the closing `"` or the end of
@@ -140,8 +138,9 @@ fn header_source() -> String {
 /// quote, or `(`. It starts with one or two `-` characters. At least one space or tab separates the
 /// flag from a value in one of three forms.
 ///
-/// - `double` matches a double-quoted value up to the next quote or backslash. A backslash can
-///   precede the opening quote.
+/// - `double` matches a double-quoted value up to the next quote or backslash. Backslashes can
+///   precede the opening quote, as in a command inside nested JSON. An even number of them ends the
+///   string instead.
 /// - `single` matches a single-quoted value up to the next single quote.
 /// - `value` matches one unquoted word. It can't start with `-`, so the second flag in `--password
 ///   --other` counts as a separate argument.
@@ -149,7 +148,7 @@ pub(super) static FLAG: LazyLock<Pattern> = LazyLock::new(|| Pattern::new(&flag_
 /// The pattern for [`FLAG`], also used by [`FIND_SET`].
 fn flag_source() -> String {
     format!(
-        r#"(?m)(?:^|[\s"'(])--?(?P<key>{SECRET_KEY})[ \t]+(?:\\?"(?P<double>[^"\\\n]*)|'(?P<single>[^'\n]*)|(?P<value>[^\s"'\\<>-][^\s"'\\<>]*))"#
+        r#"(?m)(?:^|[\s"'(])--?(?P<key>{SECRET_KEY})[ \t]+(?:(?:(?:\\\\)*\\)?"(?P<double>[^"\\\n]*)|'(?P<single>[^'\n]*)|(?P<value>[^\s"'\\<>-][^\s"'\\<>]*))"#
     )
 }
 /// Reads from the domain name because defaults write can omit the type. A plutil fragment may
@@ -185,7 +184,7 @@ fn curl_source() -> String {
 /// after it. See <https://curl.se/docs/manpage.html#-u>.
 pub(super) static CURL_USER: LazyLock<Pattern> = LazyLock::new(|| {
     Pattern::new(
-        r#"[\s"']-(?:[A-Za-z]*[uU]|-user|-proxy-user)(?:[ \t]+|=)?(?:\\?"[^\s:"\\]*:(?P<double>[^"\\\n]+)|'[^\s:']*:(?P<single>[^'\n]+)|[^\s:"'\\]*:(?P<value>[^\s"'\\]+))"#,
+        r#"[\s"']-(?:[A-Za-z]*[uU]|-user|-proxy-user)(?:[ \t]+|=)?(?:(?:(?:\\\\)*\\)?"[^\s:"\\]*:(?P<double>[^"\\\n]+)|'[^\s:']*:(?P<single>[^'\n]+)|[^\s:"'\\]*:(?P<value>[^\s"'\\]+))"#,
     )
 });
 /// Recognizes common secret formats so masking covers secrets even in ordinary fields or free text.

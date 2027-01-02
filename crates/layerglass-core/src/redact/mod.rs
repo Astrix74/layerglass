@@ -161,7 +161,6 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
         (place::QUOTED, &*QUOTED),
         (place::SINGLE_QUOTED, &*SINGLE_QUOTED),
         (place::CUT_SINGLE_QUOTED, &*CUT_SINGLE_QUOTED),
-        (place::ESCAPED_QUOTED, &*ESCAPED_QUOTED),
         (place::BARE, &*BARE),
         (place::WHOLE_LINE, &*WHOLE_LINE),
         (place::HEADER, &*HEADER),
@@ -182,6 +181,15 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
             if !harmless(key.text, value.text) {
                 found.push(value.range);
             }
+        }
+    }
+    for caps in captures_if(&present, place::ESCAPED_QUOTED, &ESCAPED_QUOTED, text) {
+        if let (Some(key), Some(slashes)) = (caps.name("key"), caps.name("slashes"))
+            && let Some(value) = escaped_value(text, slashes.range)
+            && !text[..key.range.start].ends_with("${")
+            && !harmless(key.text, &text[value.clone()])
+        {
+            found.push(value);
         }
     }
     if let Some(yaml_containers) = yaml_containers
@@ -255,6 +263,43 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
     }
     // Merge overlapping matches when different patterns find parts of the same value.
     merge(found)
+}
+
+/// Returns the value that an escaped quote opens. `slashes` is the range of the backslashes before
+/// that quote. Nested JSON doubles the backslashes at each level and adds one for the quote, so
+/// their number is 1, 3, 7 and so on. Any other number belongs to a string that ends there.
+///
+/// A quote inside the value has one more level of backslashes than the quotes around it, and a
+/// backslash that the value ends with adds a full set of its own. Every other quote ends the value,
+/// and so does the end of the line.
+fn escaped_value(text: &str, slashes: Range<usize>) -> Option<Range<usize>> {
+    let (start, slashes) = (slashes.end + 1, slashes.len());
+    if !(slashes + 1).is_power_of_two() {
+        return None;
+    }
+    // The number of backslashes just before the current byte.
+    let mut run = 0;
+    for (at, byte) in text.bytes().enumerate().skip(start) {
+        match byte {
+            b'\\' => {
+                run += 1;
+                continue;
+            }
+            b'"' => {
+                let own = run % (2 * slashes + 2);
+                if own <= slashes {
+                    return Some(start..at - own);
+                }
+                if own <= 2 * slashes {
+                    return Some(start..at);
+                }
+            }
+            b'\n' => return Some(start..at),
+            _ => {}
+        }
+        run = 0;
+    }
+    Some(start..text.len())
 }
 
 /// Returns every match of `pattern` in `text` with its capture groups. `present` records which

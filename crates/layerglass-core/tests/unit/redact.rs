@@ -85,6 +85,43 @@ fn finds_a_value_in_escaped_quotes_inside_a_string() {
 }
 
 #[test]
+fn finds_a_field_at_any_depth_of_nested_json() {
+    // Each level puts a backslash before every quote and backslash of the one inside it.
+    let nest = |json: &str| json.replace('\\', r"\\").replace('"', r#"\""#);
+    let field = |value: &str| format!(r#"{{"password":"{value}","next":"stays"}}"#);
+    // The second password contains a quote, and the third ends with a backslash.
+    for password in ["hunter2", r#"ab\"cd"#, r"ab\\"] {
+        let (mut text, mut value) = (field(password), password.to_owned());
+        for depth in 0..5 {
+            assert_eq!(secrets(&text), [value.as_str()], "depth {depth}: {text}");
+            (text, value) = (nest(&text), nest(&value));
+        }
+    }
+    // A reference stays visible.
+    assert!(secrets(&nest(&nest(&field("$DB_PASSWORD")))).is_empty());
+    // The quote after an escaped backslash ends the string, so the text after it isn't a value.
+    assert_eq!(
+        secrets(r#"{"path":"C:\\token=\\","next":"stays"}"#),
+        [r"\\"]
+    );
+    // The inner value is cut, and the outer string ends with fewer backslashes.
+    assert_eq!(
+        secrets(r#"{\"log\":\"{\\\"password\\\":\\\"hunter2\",\"next\":\"stays\"}"#),
+        ["hunter2"]
+    );
+}
+
+#[test]
+fn finds_a_flags_argument_in_nested_strings() {
+    for quote in [r#"\""#, r#"\\\""#, r#"\\\\\\\""#] {
+        let token = format!("x --token {quote}dev only{quote} y");
+        assert_eq!(secrets(&token), ["dev only"], "{token}");
+        let login = format!("curl -u {quote}me:dev only{quote} https://x");
+        assert_eq!(secrets(&login), ["dev only"], "{login}");
+    }
+}
+
+#[test]
 fn finds_a_flags_argument_in_a_command() {
     assert_eq!(secrets("curl --token abc123 https://x"), ["abc123"]);
     assert_eq!(secrets(r#""Bash(x --api-key \"abc\" y)""#), ["abc"]);
