@@ -1130,11 +1130,12 @@ fn legacy_tools_keep_search_results_errors_and_subagent_completion() {
         .item("t",json!({"type":"SubAgentActivity","kind":"completed","agent_thread_id":"a"}))
         .item("t",json!({"type":"Extension","kind":"clock.sleep"}))
         .row("event_msg",json!({"type":"image_generation_end"}))
-        .row("event_msg",json!({"type":"context_compacted"}));
+        .row("event_msg",json!({"type":"context_compacted"}))
+        .row("event_msg",json!({"type":"image_generation_end","status":"failed","result":""}));
     r.save(&f, "one");
     let s = open(&f);
     let seen = steps(&s);
-    assert_eq!(seen.len(), 8);
+    assert_eq!(seen.len(), 9);
     assert_eq!(s.parts(0, true).unwrap()[0].text, "Reasoning");
     assert!(s.parts(1, true).unwrap()[0].text.contains("sample"));
     assert_eq!(seen[2].status, StepStatus::Failed);
@@ -1144,7 +1145,10 @@ fn legacy_tools_keep_search_results_errors_and_subagent_completion() {
     assert_eq!(seen[4].duration, Some(1500));
     assert_eq!(seen[5].title, "clock.sleep");
     assert_eq!(seen[6].title, "image_gen.generation");
+    assert_eq!(seen[6].status, StepStatus::Done);
     assert_eq!(seen[7].kind, StepKind::Compaction);
+    assert_eq!(seen[8].title, "image_gen.generation");
+    assert_eq!(seen[8].status, StepStatus::Failed);
 }
 
 #[test]
@@ -1512,4 +1516,260 @@ fn a_command_that_names_credentials_on_a_later_line_keeps_its_title_short_of_val
         assert!(!format!("{parts:?}").contains("demomarker"), "{parts:?}");
     }
     assert!(search(&s, "demomarker").is_empty());
+}
+
+/// A session in the given history mode that starts with one message from the user.
+fn started(f: &Fixture, mode: &str) -> Rollout {
+    let mut r = Rollout::new(f, "one", json!({"history_mode": mode}));
+    if mode == "legacy" {
+        r.row(
+            "event_msg",
+            json!({"type": "user_message", "message": "Start"}),
+        );
+    } else {
+        r.user("t", "Start");
+    }
+    r
+}
+
+#[test]
+fn plans_and_delivered_input_appear_in_both_histories() {
+    for mode in ["legacy", "paginated"] {
+        let f = fixture();
+        let mut r = started(&f, mode);
+        let input = |name: &str, kind: &str, output: Value| json!({"type": "FunctionCallOutput", "name": name, "kind": kind, "output": output});
+        r.item("t", json!({"type": "Plan", "id": "p", "text": "1. Test\n2. Ship"}))
+            .item("t", input("inspect", "toolResult", json!("ready")))
+            .item(
+                "t",
+                input(
+                    "assign",
+                    "delegation",
+                    json!([{"type": "input_text", "text": "Check the docs"}, {"type": "input_image", "image_url": "x"}]),
+                ),
+            )
+            .item("t", input("schedule", "automation", json!("Nightly run")));
+        r.save(&f, "one");
+        let s = open(&f);
+        let kinds: Vec<_> = steps(&s).iter().map(|x| x.kind).collect();
+        assert_eq!(kinds, [StepKind::Reply, StepKind::Other], "{mode}");
+        assert_eq!(s.parts(0, true).unwrap()[0].text, "1. Test\n2. Ship");
+        assert_eq!(steps(&s)[1].title, "inspect");
+        assert_eq!(s.parts(1, true).unwrap()[0].text, "ready");
+        let speakers: Vec<_> = s.turns().iter().map(|t| t.speaker).collect();
+        assert_eq!(
+            speakers,
+            [Speaker::User, Speaker::Agent, Speaker::Automatic],
+            "{mode}"
+        );
+        assert_eq!(s.words(1).unwrap(), "Check the docs");
+        assert_eq!(s.words(2).unwrap(), "Nightly run");
+        assert!(s.unknown().is_empty(), "{mode}: {:?}", s.unknown());
+    }
+}
+
+#[test]
+fn unfamiliar_records_are_counted_in_both_histories() {
+    for mode in ["legacy", "paginated"] {
+        let f = fixture();
+        let mut r = started(&f, mode);
+        r.item("t", json!({"type": "FutureItem"}))
+            .row("event_msg", json!({"type": "future_event"}))
+            // These hold nothing that the timeline leaves out.
+            .row("event_msg", json!({"type": "entered_review_mode"}))
+            .row("event_msg", json!({"type": "exited_review_mode"}))
+            .row("event_msg", json!({"type": "raw_response_completed"}))
+            // An item without its content, and a whole line without any.
+            .row("event_msg", json!({"type": "item_completed"}));
+        r.lines.push(json!({"type": "future_line"}).to_string());
+        r.save(&f, "one");
+        let s = open(&f);
+        let unknown: Vec<_> = s.unknown().iter().map(|(k, n)| (k.as_str(), *n)).collect();
+        assert_eq!(
+            unknown,
+            [("FutureItem", 1), ("future_event", 1), ("future_line", 1)],
+            "{mode}"
+        );
+        assert_eq!(s.damaged(), 1, "{mode}");
+        assert!(steps(&s).is_empty(), "{mode}");
+    }
+}
+
+#[test]
+fn questions_client_tools_and_hooks_show_what_the_record_says() {
+    let f = fixture();
+    let mut r = started(&f, "paginated");
+    r.item(
+        "t",
+        json!({"type": "AgentMessage", "content": [{"type": "Text", "text": "Choose one"}], "questions": [{"title": "Which colour?", "options": ["red", "blue"]}, {"title": "Anything else?", "options": null}]}),
+    )
+    .row(
+        "event_msg",
+        json!({"type": "item_completed", "turn_id": "t", "item": {"type": "DynamicToolCall", "tool": "lookup", "arguments": {"q": "leaf"}, "status": "failed", "error": "offline", "content_items": [{"type": "inputText", "text": "partial"}, {"type": "inputImage", "imageUrl": "hidden"}], "duration": {"secs": 2, "nanos": 0}}}),
+    )
+    .item("t", json!({"type": "ImageGeneration", "status": "completed", "result": "hidden"}))
+    .item("t", json!({"type": "EnteredReviewMode", "user_facing_hint": "local changes"}))
+    .item("t", json!({"type": "HookPrompt", "fragments": [{"text": "Run the tests", "hookRunId": "h"}]}));
+    r.save(&f, "one");
+    let s = open(&f);
+    let found = steps(&s);
+    let kinds: Vec<_> = found.iter().map(|x| x.kind).collect();
+    assert_eq!(kinds, [StepKind::Reply, StepKind::Other, StepKind::Other]);
+    assert_eq!(
+        s.parts(0, true).unwrap()[0].text,
+        "Choose one\nWhich colour?\n- red\n- blue\nAnything else?"
+    );
+    assert_eq!(found[1].title, "lookup");
+    assert_eq!(found[1].status, StepStatus::Failed);
+    assert_eq!(found[1].duration, Some(2_000));
+    let texts: Vec<_> = s
+        .parts(1, true)
+        .unwrap()
+        .into_iter()
+        .map(|p| p.text)
+        .collect();
+    assert_eq!(texts, ["{\n  \"q\": \"leaf\"\n}", "partial", "offline"]);
+    assert_eq!(s.turns()[1].speaker, Speaker::Automatic);
+    assert_eq!(s.words(1).unwrap(), "Run the tests");
+    assert!(s.unknown().is_empty(), "{:?}", s.unknown());
+}
+
+/// A finished call of the first agent tools. `states` gives the state of each agent that the call
+/// knows about.
+fn agent_call(tool: &str, status: &str, states: Value) -> Value {
+    let threads: Vec<_> = states.as_object().unwrap().keys().cloned().collect();
+    json!({"type": "CollabAgentToolCall", "tool": tool, "status": status, "receiver_thread_ids": threads, "agents_states": states})
+}
+
+/// The title, status and duration of each agent's step.
+fn agents(session: &Session) -> Vec<(String, StepStatus, Option<u64>)> {
+    let all = steps(session).into_iter();
+    all.map(|step| {
+        assert_eq!(step.kind, StepKind::Subagent);
+        (step.title, step.status, step.duration)
+    })
+    .collect()
+}
+
+#[test]
+fn calls_of_the_first_agent_tools_make_one_step_per_agent() {
+    let f = fixture();
+    let mut r = started(&f, "paginated");
+    let launch = |status: &str, agent: Value, states: Value| {
+        let mut call = agent_call("spawn_agent", status, states);
+        call["prompt"] = json!("Check the docs");
+        call["receiver_agents"] = json!([agent]);
+        call
+    };
+    let named = json!({"thread_id": "a", "agent_nickname": "Ada", "agent_role": "checker"});
+    let role = json!({"thread_id": "b", "agent_type": "checker"});
+    r.item("t", launch("completed", named, json!({"a": "running"})))
+        .item("t", launch("completed", role, json!({"b": "pending_init"})))
+        .item(
+            "t",
+            launch(
+                "completed",
+                json!({"thread_id": "x"}),
+                json!({"c": "running"}),
+            ),
+        )
+        .item("t", launch("failed", json!({"thread_id": "x"}), json!({})))
+        .item(
+            "t",
+            launch("interrupted", json!({"thread_id": "x"}), json!({})),
+        )
+        .item("t", agent_call("wait", "completed", json!({})))
+        .item(
+            "t",
+            agent_call(
+                "wait",
+                "failed",
+                json!({"a": {"completed": "All good"}, "b": {"errored": "offline"}}),
+            ),
+        )
+        .item("t", agent_call("future_action", "completed", json!({})));
+    r.save(&f, "one");
+    let s = open(&f);
+    let took = Some(2_500);
+    assert_eq!(
+        agents(&s),
+        [
+            ("Ada".into(), StepStatus::Done, took),
+            ("checker".into(), StepStatus::Failed, took),
+            ("c".into(), StepStatus::Unfinished, None),
+            ("Check the docs".into(), StepStatus::Failed, took),
+            ("Check the docs".into(), StepStatus::Interrupted, took),
+        ]
+    );
+    let unknown: Vec<_> = s.unknown().iter().map(|(k, n)| (k.as_str(), *n)).collect();
+    assert_eq!(unknown, [("future_action", 1)]);
+}
+
+#[test]
+fn an_agent_that_gets_new_work_shows_how_that_ended() {
+    let f = fixture();
+    let mut r = started(&f, "paginated");
+    let done = json!({"completed": "ok"});
+    for thread in ["a", "b", "c"] {
+        r.item(
+            "t",
+            agent_call("spawn_agent", "completed", json!({thread: "running"})),
+        )
+        .item("t", agent_call("wait", "completed", json!({thread: done})));
+    }
+    // The state that comes with new work can still be the one from before.
+    r.item(
+        "t",
+        agent_call("send_input", "completed", json!({"a": done})),
+    )
+    .item(
+        "t",
+        agent_call("wait", "failed", json!({"a": {"errored": "offline"}})),
+    )
+    .item(
+        "t",
+        agent_call("send_input", "completed", json!({"b": "running"})),
+    )
+    // Closing an agent doesn't change how its work ended.
+    .item(
+        "t",
+        agent_call("close_agent", "completed", json!({"c": "shutdown"})),
+    );
+    r.save(&f, "one");
+    let took = Some(2_500);
+    assert_eq!(
+        agents(&open(&f)),
+        [
+            ("a".into(), StepStatus::Failed, took),
+            ("b".into(), StepStatus::Unfinished, None),
+            ("c".into(), StepStatus::Done, took),
+        ]
+    );
+}
+
+#[test]
+fn a_failed_call_that_reaches_no_agent_gets_its_own_step() {
+    let f = fixture();
+    let mut r = started(&f, "paginated");
+    let mut missing = agent_call("send_input", "failed", json!({"gone": "not_found"}));
+    missing["prompt"] = json!("Look again");
+    r.item("t", agent_call("wait", "failed", json!({})))
+        .item("t", missing)
+        .item(
+            "t",
+            agent_call("close_agent", "completed", json!({"gone": "not_found"})),
+        );
+    r.save(&f, "one");
+    let s = open(&f);
+    let found: Vec<_> = steps(&s)
+        .into_iter()
+        .map(|step| (step.tool, step.title, step.status))
+        .collect();
+    assert_eq!(
+        found,
+        [
+            ("wait".into(), "".into(), StepStatus::Failed),
+            ("send_input".into(), "Look again".into(), StepStatus::Failed),
+        ]
+    );
 }

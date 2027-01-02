@@ -286,6 +286,17 @@ impl Index {
         self.waiting.remove(call_id)
     }
 
+    /// Takes the step of call `call_id` back to unfinished because its agent got new work.
+    pub(crate) fn reopen(&mut self, call_id: &str) {
+        let of_call = |step: &Step| step.call_id.as_ref() == call_id;
+        if let Some(number) = self.steps.iter().rposition(of_call) {
+            let step = &mut self.steps[number];
+            step.status = StepStatus::Unfinished;
+            step.duration = None;
+            self.waiting.insert(call_id.into(), number);
+        }
+    }
+
     /// Adds a step when the model changes. The first model doesn't count as a change.
     pub(crate) fn model(&mut self, name: &str, time: Option<i64>, at: Span) {
         if name.is_empty() || self.model.as_deref() == Some(name) {

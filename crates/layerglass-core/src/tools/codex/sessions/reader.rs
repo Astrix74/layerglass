@@ -5,7 +5,7 @@ use std::path::Path;
 
 use serde_json::value::RawValue;
 
-use super::content::{self, Item};
+use super::content::{self, Item, Receiver};
 use super::info::{self, Totals};
 use super::legacy::History;
 use super::records::{Event, Meta, Row, Turn, World};
@@ -60,6 +60,7 @@ impl Decoder for Reader {
         };
         let when = row.timestamp.as_ref().and_then(|t| time::parse(&t.0));
         let Some(payload) = row.payload.map(RawValue::get) else {
+            index.unknown(row.kind.as_ref());
             return;
         };
         if row.kind.as_ref() == "session_meta" {
@@ -165,14 +166,15 @@ impl Reader {
                 return;
             }
             "item_completed" => {
-                let Some(item) = event.item else { return };
+                let Some(item) = event.item else {
+                    index.damaged += 1;
+                    return;
+                };
                 match serde_json::from_str::<Item>(item.get()) {
                     Ok(item) if self.history.completed(&item) => Some(item),
                     Ok(_) => None,
                     Err(_) => {
-                        if self.history != History::Legacy {
-                            index.unknown(&content::kind(item.get()));
-                        }
+                        index.unknown(&content::kind(item.get()));
                         None
                     }
                 }
@@ -197,28 +199,54 @@ impl Reader {
                 }
                 return;
             }
-            _ => self.history.event(event, payload),
+            "user_message"
+            | "agent_message"
+            | "agent_reasoning"
+            | "agent_reasoning_raw_content"
+            | "exec_command_end"
+            | "patch_apply_end"
+            | "mcp_tool_call_end"
+            | "web_search_end"
+            | "image_generation_end"
+            | "sub_agent_activity"
+            | "context_compacted" => self.history.event(event, payload),
+            // A reply lists the findings of a review. Codex keeps the other record for approvals.
+            "entered_review_mode" | "exited_review_mode" | "raw_response_completed" => None,
+            kind => {
+                index.unknown(kind);
+                None
+            }
         };
         if let Some(item) = item {
-            if matches!(item, Item::UserMessage { .. }) {
-                self.user(event, &item.words(), when, at, index);
+            if item.sender().is_some() || matches!(item, Item::UserMessage { .. }) {
+                self.message(&item, event, when, at, index);
             } else {
                 self.item(item, event, when, at, index);
             }
         }
     }
 
-    /// A user message. In a subagent session, the parent agent supplies the message.
-    fn user(&mut self, event: &Event, words: &str, when: Option<i64>, at: Span, index: &mut Index) {
+    /// A message from the user, another agent, a schedule or a hook. In a subagent session, the
+    /// parent agent writes what looks like a user message.
+    fn message(
+        &mut self,
+        item: &Item,
+        event: &Event,
+        when: Option<i64>,
+        at: Span,
+        index: &mut Index,
+    ) {
+        let words = item.words();
         let turn = event.turn_id.as_deref().unwrap_or(&self.current_turn);
         let during = !turn.is_empty() && self.asked_in == turn;
-        let who = speaker::of(words).unwrap_or(match (self.child, during) {
+        let who = item.sender().or_else(|| speaker::of(&words));
+        let who = who.unwrap_or(match (self.child, during) {
             (true, _) => Speaker::Agent,
             (false, true) => Speaker::Interjection,
             (false, false) => Speaker::User,
         });
         self.asked_in = turn.to_owned();
-        index.turn(who, words, when, at);
+        index.turn(who, &words, when, at);
     }
 
     /// Reasoning, replies and individual actions each get their own step.
@@ -237,6 +265,14 @@ impl Reader {
             return self.agent(kind, agent_thread_id, agent_path, time.or(when), at, index);
         }
         let (start, duration) = event.timing(when, item.duration());
+        if matches!(item, Item::EnteredReviewMode {} | Item::ExitedReviewMode {}) {
+            return;
+        }
+        if matches!(item, Item::CollabAgentToolCall { .. })
+            && self.collaboration(&item, event, when, at, index)
+        {
+            return;
+        }
         let mut step = Step::new(item.step_kind(), &item.title(), start, at);
         step.duration = duration;
         step.tool = item.tool().into();
@@ -249,6 +285,7 @@ impl Reader {
             "completed" | "" => StepStatus::Done,
             "failed" => StepStatus::Failed,
             "declined" => StepStatus::Denied,
+            "interrupted" => StepStatus::Interrupted,
             "in_progress" => StepStatus::Unfinished,
             _ => StepStatus::Failed,
         };
@@ -285,6 +322,62 @@ impl Reader {
         }
     }
 
+    /// Shows a call of an agent tool in the steps of its agents. Returns `false` if the call needs a
+    /// step of its own, because it failed and no agent's step can show that.
+    fn collaboration(
+        &mut self,
+        call: &Item,
+        event: &Event,
+        when: Option<i64>,
+        at: Span,
+        index: &mut Index,
+    ) -> bool {
+        let Item::CollabAgentToolCall {
+            tool,
+            status,
+            receiver_thread_ids: threads,
+            receiver_agents: agents,
+            agents_states: states,
+            ..
+        } = call
+        else {
+            return false;
+        };
+        let failed = matches!(status.as_str(), "failed" | "interrupted");
+        match tool.as_str() {
+            "spawn_agent" => {
+                let (start, _) = event.timing(when, None);
+                for thread in threads {
+                    let agent = agents.iter().find(|agent| agent.thread_id == *thread);
+                    let name = agent.and_then(Receiver::name).unwrap_or(thread);
+                    self.agent("started", thread, name, start, at, index);
+                }
+            }
+            // The state in this call can still be the result of the work before.
+            "send_input" if !failed => {
+                threads.iter().for_each(|thread| index.reopen(thread));
+                return true;
+            }
+            "send_input" | "resume_agent" | "wait" | "close_agent" | "send_message"
+            | "followup_task" | "interrupt_agent" | "list_agents" => {}
+            unknown => {
+                index.unknown(unknown);
+                return true;
+            }
+        }
+        let end = event.completed_at_ms.or(when);
+        for (thread, state) in states {
+            self.agent(content::state(state), thread, "", end, at, index);
+        }
+        if tool == "spawn_agent" {
+            return !threads.is_empty();
+        }
+        !failed
+            || states
+                .values()
+                .any(|state| outcome(content::state(state)).is_some())
+    }
+
     /// A subagent gets one step from launch to completion. Messages exchanged along the way don't
     /// appear separately.
     fn agent(
@@ -296,32 +389,34 @@ impl Reader {
         at: Span,
         index: &mut Index,
     ) {
-        match kind {
-            "started" => {
-                let name = path.rsplit('/').next().unwrap_or(path);
-                let mut step = Step::new(StepKind::Subagent, name, when, at);
-                step.status = StepStatus::Unfinished;
-                step.call_id = thread.into();
-                step.child = Some(thread.into());
-                step.has_content = true;
-                step.uses(crate::model::UsedKind::Subagent, name);
-                index.step(step);
-            }
-            "completed" | "interrupted" => {
-                if let Some(number) = index.finished(thread) {
-                    let step = &mut index.steps[number];
-                    step.status = if kind == "interrupted" {
-                        StepStatus::Interrupted
-                    } else {
-                        StepStatus::Done
-                    };
-                    step.duration = step
-                        .time
-                        .zip(when)
-                        .and_then(|(from, to)| u64::try_from(to.checked_sub(from)?).ok());
-                }
-            }
-            _ => {}
+        if kind == "started" {
+            let name = path.rsplit('/').next().unwrap_or(path);
+            let mut step = Step::new(StepKind::Subagent, name, when, at);
+            step.status = StepStatus::Unfinished;
+            step.call_id = thread.into();
+            step.child = Some(thread.into());
+            step.has_content = true;
+            step.uses(crate::model::UsedKind::Subagent, name);
+            index.step(step);
+        } else if let Some(status) = outcome(kind)
+            && let Some(number) = index.finished(thread)
+        {
+            let step = &mut index.steps[number];
+            step.status = status;
+            step.duration = step
+                .time
+                .zip(when)
+                .and_then(|(from, to)| u64::try_from(to.checked_sub(from)?).ok());
         }
+    }
+}
+
+/// How an agent's work ended, or `None` if `state` doesn't say that it did.
+fn outcome(state: &str) -> Option<StepStatus> {
+    match state {
+        "completed" => Some(StepStatus::Done),
+        "errored" => Some(StepStatus::Failed),
+        "interrupted" | "shutdown" => Some(StepStatus::Interrupted),
+        _ => None,
     }
 }
