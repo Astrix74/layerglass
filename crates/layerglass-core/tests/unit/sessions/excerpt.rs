@@ -1,4 +1,5 @@
 use super::{before_mask, changed_lines, gist, keep, line, paragraph, start};
+use crate::redact::find;
 
 #[test]
 fn a_cut_never_splits_a_character() {
@@ -22,6 +23,52 @@ fn a_cut_drops_the_value_it_splits_but_keeps_the_rest_of_a_minified_file() {
     let short = row.repeat(20);
     assert_eq!(before_mask(&short, row.len() * 10 - 6), "…");
     assert_eq!(before_mask(&"x".repeat(100_000), 100), "…");
+}
+
+/// Every way to write a secret that depends on the text around it, with words before and after.
+const SECRETS: [&str; 16] = [
+    r#"password = "correct horse battery staple" and more"#,
+    r#"{"password": "correct horse battery staple", "theme": "dark"}"#,
+    r#"password: 'correct horse battery staple' # kept here"#,
+    r#"Bash(env API_KEY=\"correct horse\" run) and more"#,
+    "Cookie: a=b; c=d\n`Cookie: a=b; c=d` and more",
+    "login --token 'correct horse' --verbose",
+    "curl -u 'me:correct horse' https://example.com and more",
+    "postgres://me:p@ss@example.com/shop and more",
+    "Bearer abcdefghijklmnopqrstuvwxyz and more",
+    "sk-abcdefghijklmnopqrstuvwxyz and ghp_abcdefghijklmnopqrstuvwxyz",
+    "${API_TOKEN:-correct horse} and more",
+    "password: |\n  correct horse\n  battery staple\ntheme: dark\n",
+    "<key>password</key>\n<string>correct horse</string>\n<key>theme</key>\n<string>dark</string>",
+    "{\n  \"password\" => \"correct horse\nbattery\"\n  \"theme\" => \"dark\"\n}",
+    "defaults write demo password 'correct horse' && echo done",
+    "-----BEGIN PRIVATE KEY-----\nsynthetic\nkey\n-----END PRIVATE KEY-----\nand more",
+];
+
+/// Checks that no cut shows something that the full text hides.
+fn assert_cuts_hide_as_much(text: &str) {
+    let hidden = find(text);
+    for limit in (0..text.len()).filter(|&at| text.is_char_boundary(at)) {
+        let cut = before_mask(text, limit);
+        let length = cut.strip_suffix('…').unwrap_or(&cut).len();
+        let masked = find(&cut);
+        for secret in hidden.iter().filter(|secret| secret.start < length) {
+            let end = secret.end.min(length);
+            let covered = |r: &std::ops::Range<usize>| r.start <= secret.start && end <= r.end;
+            assert!(masked.iter().any(covered), "{limit} {cut:?}");
+        }
+    }
+}
+
+#[test]
+fn a_cut_never_shows_what_the_full_text_hides() {
+    for one in SECRETS {
+        assert!(!find(one).is_empty(), "{one}");
+        assert_cuts_hide_as_much(one);
+    }
+    for pair in SECRETS.windows(2) {
+        assert_cuts_hide_as_much(&format!("前文 {}\n{}", pair[0], pair[1]));
+    }
 }
 
 #[test]

@@ -2,6 +2,9 @@
 //! and counts lines added and deleted in a diff.
 
 use std::borrow::Cow;
+use std::ops::Range;
+
+use crate::redact;
 
 /// Bytes kept in memory for a message or command.
 pub(crate) const KEPT: usize = 2_048;
@@ -15,23 +18,62 @@ pub(crate) fn keep(text: &str) -> Box<str> {
 /// credentials.
 const RUN: usize = 16 * 1024;
 
-/// Avoids leaving partial credentials before masking. Drops the entire run if non-whitespace ASCII
-/// characters flank the cut. For minified content, backs up to the last quote to drop the partial
-/// value and show the preceding text as usual.
+/// The number of bytes on each side of a cut that can show whether a value near it is a secret.
+const AROUND: usize = 2 * 1024;
+
+/// Shortens text that will be masked. A value that masking the full text hides stays hidden, even if
+/// the cut splits it or removes the closing quote that gives it away.
 pub(crate) fn before_mask(text: &str, limit: usize) -> Cow<'_, str> {
     let (head, cut) = start(text, limit);
-    let rest = &text[head.len()..];
-    let token = |c: char| c.is_ascii() && !c.is_ascii_whitespace();
-    if !cut || !head.ends_with(token) || !rest.starts_with(token) {
+    if !cut {
         return Cow::Borrowed(head);
+    }
+    let mut kept = whole_values(head, &text[head.len()..]);
+    while let Some(at) = exposed(text, kept) {
+        kept = text[..at].trim_end();
+    }
+    if kept.len() == head.len() {
+        Cow::Borrowed(head)
+    } else {
+        Cow::Owned(format!("{kept}…"))
+    }
+}
+
+/// Drops the entire run if non-whitespace ASCII characters flank the cut between `head` and `rest`.
+/// For minified content, backs up to the last quote to drop the partial value and show the
+/// preceding text as usual.
+fn whole_values<'a>(head: &'a str, rest: &str) -> &'a str {
+    let token = |c: char| c.is_ascii() && !c.is_ascii_whitespace();
+    if !head.ends_with(token) || !rest.starts_with(token) {
+        return head;
     }
     let prefix = head.trim_end_matches(token);
     let run = &head[prefix.len()..];
     let after = rest.find(|c| !token(c)).unwrap_or(rest.len());
     let quote = run.rfind(['"', '\'', '`']);
     let kept = quote.filter(|_| run.len() + after > RUN);
-    let kept = kept.map_or(prefix.trim_end(), |at| &head[..=prefix.len() + at]);
-    Cow::Owned(format!("{kept}…"))
+    kept.map_or(prefix.trim_end(), |at| &head[..=prefix.len() + at])
+}
+
+/// Finds the first value near the end of `kept` that is a secret only together with the text after
+/// it. `kept` is the start of `text`.
+fn exposed(text: &str, kept: &str) -> Option<usize> {
+    let from = text.floor_char_boundary(kept.len().saturating_sub(AROUND));
+    let near = &kept[from..];
+    let (around, _) = start(&text[from..], near.len() + AROUND);
+    let mut secrets = redact::find(around);
+    secrets.retain(|secret| secret.start < near.len());
+    if secrets.is_empty() {
+        return None;
+    }
+    let masked = redact::find(near);
+    let covers = |mask: &Range<usize>, secret: &Range<usize>| {
+        mask.start <= secret.start && secret.end.min(near.len()) <= mask.end
+    };
+    secrets
+        .iter()
+        .find(|secret| !masked.iter().any(|mask| covers(mask, secret)))
+        .map(|secret| from + secret.start)
 }
 
 /// Returns up to `limit` bytes from the start of `text` without splitting a character. The second
