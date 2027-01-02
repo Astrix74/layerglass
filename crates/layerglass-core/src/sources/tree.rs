@@ -228,9 +228,9 @@ impl Discovery<'_> {
             // Verify skill folders named like private directories using their `SKILL.md` files.
             // Other contents remain off limits.
             let checked = if marker_only && private_path(Path::new(name_of(&path))) {
-                self.boundary(&path.join(SKILL), &dir.join(SKILL), shared)
+                self.boundary(&path.join(SKILL), &dir.join(SKILL), kind, shared)
             } else {
-                self.boundary(&path, &dir, shared)
+                self.boundary(&path, &dir, kind, shared)
             };
             if let Err(problem) = checked {
                 self.store(path, kind, None, Err(problem));

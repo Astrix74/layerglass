@@ -57,27 +57,27 @@ pub(crate) fn private_path(path: &Path) -> bool {
 pub(super) const SKILL: &str = "SKILL.md";
 
 /// Prevents access to credentials, sessions, and private memory through other tools' extension
-/// entries. Skills can be named `memory` or `credentials`, so the immediate parent of `SKILL.md` is
-/// exempt from the name check.
+/// entries.
 pub(crate) fn private(path: &Path) -> bool {
-    let checked = match path.parent().and_then(Path::parent) {
-        Some(above) if path.ends_with(SKILL) => above,
-        _ => path,
-    };
-    text::sensitive(path) || private_path(checked)
+    text::sensitive(path) || private_path(path)
 }
 
-/// Checks an entry and the file it leads to. Only the entry of a skill can lead to a folder with
-/// such a name. A settings file that links to `sessions/SKILL.md` stays closed.
-pub(crate) fn private_link(path: &Path, real: &Path) -> bool {
-    private(path) || private(real) || !path.ends_with(SKILL) && private_path(real)
+/// Checks an entry of this kind or the file it leads to. Skills can be named `memory` or
+/// `credentials`, so the immediate parent of a skill's `SKILL.md` is exempt from the name check.
+fn private_entry(path: &Path, kind: Category) -> bool {
+    match path.parent().and_then(Path::parent) {
+        Some(above) if kind == Category::Skills && path.ends_with(SKILL) => {
+            text::sensitive(path) || private_path(above)
+        }
+        _ => private(path),
+    }
 }
 
 impl Registered {
     /// Also binds files named in commands to their current versions. Rechecks links and
     /// authorization when opening them.
     pub(crate) fn command(path: &Path, real: &Path) -> Option<Self> {
-        if private_link(path, real) {
+        if private(path) || private(real) {
             return None;
         }
         let stamp = text::stamp(path).filter(|stamp| stamp.real == real)?;
@@ -112,6 +112,7 @@ impl Discovery<'_> {
         &self,
         path: &Path,
         real: &Path,
+        kind: Category,
         shared: bool,
     ) -> Result<PathBuf, ReferenceProblem> {
         let root = self.valid_root().ok_or(ReferenceProblem::OutsideScope)?;
@@ -120,7 +121,8 @@ impl Discovery<'_> {
         {
             return Err(ReferenceProblem::OutsideScope);
         }
-        if private_link(path, real)
+        if private_entry(path, kind)
+            || private_entry(real, kind)
             || super::home_or_ancestor(&self.roots.home, real)
             || root != self.root && super::home_or_ancestor(&self.roots.home, &root)
         {
@@ -163,7 +165,7 @@ impl Discovery<'_> {
         let result = match paths::reference_file(&path) {
             Err((ReferenceProblem::Missing, _)) => return None,
             Err((problem, _)) => Err(problem),
-            Ok(real) => self.boundary(&path, &real, shared).and_then(|root| {
+            Ok(real) => self.boundary(&path, &real, kind, shared).and_then(|root| {
                 Ok(Registered {
                     root,
                     path: path.clone(),

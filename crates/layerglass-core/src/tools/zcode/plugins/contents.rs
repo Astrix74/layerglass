@@ -256,7 +256,8 @@ fn written(
 fn source_text(path: &std::path::Path, folder: &std::path::Path) -> Option<String> {
     let root = paths::real_dir(folder)?;
     let real = paths::real_file(path)?;
-    if crate::sources::private_link(path, &real)
+    if crate::sources::private(path)
+        || crate::sources::private(&real)
         || crate::sources::single_link(&crate::sources::text::stamp(path)?).is_err()
     {
         return None;
