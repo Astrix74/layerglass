@@ -167,8 +167,9 @@ pub(super) struct Questions {
     lost: bool,
 }
 
-/// A question with the answers to choose from.
+/// A question with the answers to choose from. Codex allows no other fields either.
 #[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct Question {
     title: String,
     options: Option<Vec<String>>,

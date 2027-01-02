@@ -1841,6 +1841,7 @@ fn a_reply_stays_readable_without_questions_in_an_unknown_form() {
     for questions in [
         json!([{}]),
         json!([{"title": "Colour?", "options": [{"label": "red"}]}]),
+        json!([{"title": "Colour?", "choices": ["red", "blue"]}]),
         json!("Colour?"),
     ] {
         for mode in ["legacy", "paginated"] {
