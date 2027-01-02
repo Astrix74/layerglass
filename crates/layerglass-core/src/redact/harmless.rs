@@ -3,9 +3,11 @@
 //! followed only by references. Both line-based and structural JSON matches pass through these
 //! checks first.
 
+use std::ops::Range;
+
 use super::patterns::{
     COUNT_WORDS, ENV_REF, EXPIRY_WORD, FILE_WORDS, LONG_PART, QUERY_KEY_NAMES, REFERENCE,
-    SCHEME_WORDS, SECRET_NAME,
+    SCHEME_WORDS, SECRET_NAME, SHORT_PART,
 };
 
 /// Recognizes values that clearly aren't secrets. These include a reference on its own or
@@ -180,6 +182,26 @@ pub(super) fn credential_url(value: &str) -> bool {
         || query
             .split('&')
             .any(|pair| sensitive_parameter(pair.split('=').next().unwrap_or_default()))
+}
+
+/// Checks whether the `sk-` at the start of a match ends an ordinary word, as in
+/// `task-list-for-the-next-release`. The character before it must be a letter that isn't part of an
+/// escape like `\n`. The parts between dashes and underscores must be words or numbers, except for a
+/// few characters such as `v2` or `api03`. In a key, the other parts add up.
+pub(super) fn ends_a_word(text: &str, found: &Range<usize>) -> bool {
+    let Some(name) = text[found.clone()].strip_prefix("sk-") else {
+        return false;
+    };
+    let ordinary = |part: &&str| {
+        part.bytes().all(|b| b.is_ascii_digit())
+            || part.bytes().all(|b| b.is_ascii_uppercase())
+            || part.bytes().skip(1).all(|b| b.is_ascii_lowercase())
+    };
+    let others = name.split(['-', '_']).filter(|part| !ordinary(part));
+    let mut before = text[..found.start].bytes().rev();
+    before.next().is_some_and(|b| b.is_ascii_alphabetic())
+        && before.next() != Some(b'\\')
+        && others.map(str::len).sum::<usize>() < SHORT_PART
 }
 
 /// Looks past the first character for signs of encoding uncommon in ordinary words, including

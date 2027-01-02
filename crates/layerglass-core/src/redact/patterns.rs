@@ -278,6 +278,9 @@ pub(super) const SCHEME_WORDS: [&str; 4] = ["bearer", "basic", "token", "digest"
 /// A path or URL segment at least this long that contains a digit or uppercase letter may itself be
 /// a secret, as in a webhook URL.
 pub(super) const LONG_PART: usize = 16;
+/// The parts of a name that aren't words or numbers, such as `v2` or `api03`, are too short to hold
+/// a key if all of them together are shorter than this.
+pub(super) const SHORT_PART: usize = 8;
 /// Matches the opening line of a private key block, `-----BEGIN PRIVATE KEY-----`. It can include
 /// words such as `RSA` or `OPENSSH` in the middle and an extra `BLOCK` at the end for PGP private
 /// keys.
