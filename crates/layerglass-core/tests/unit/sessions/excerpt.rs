@@ -111,6 +111,43 @@ fn the_gist_of_a_reply_skips_headings_and_keeps_what_a_colon_introduces() {
 }
 
 #[test]
+fn a_heading_after_a_colon_stays_whole() {
+    assert_eq!(
+        gist("Here is what changed:\n\n## Checkout page\n\n- a.txt"),
+        "Here is what changed:\n\nCheckout page\n"
+    );
+    assert_eq!(
+        gist("检查完成，结果如下：\n\n# 配置全景\n\n正文"),
+        "检查完成，结果如下：\n\n配置全景\n"
+    );
+}
+
+#[test]
+fn the_gist_has_only_whole_lines_of_the_reply() {
+    // Every reply that up to five of these pieces can form.
+    let pieces = ["#", "##", " ", "\n", "\n\n", "：", ":", "景", "a"];
+    let mut texts = vec![String::new()];
+    for _ in 0..5 {
+        texts = texts
+            .iter()
+            .flat_map(|text| pieces.map(|piece| format!("{text}{piece}")))
+            .collect();
+        for text in &texts {
+            let whole = |line: &str| {
+                text.lines()
+                    .map(str::trim)
+                    .any(|own| line == own || line == own.trim_start_matches('#').trim_start())
+            };
+            let gist = gist(text);
+            assert!(
+                gist.lines().map(str::trim).all(whole),
+                "{gist:?} in {text:?}"
+            );
+        }
+    }
+}
+
+#[test]
 fn longer_messages_do_not_increase_the_text_kept_per_turn_or_step() {
     use crate::model::{Speaker, StepKind};
     use crate::sessions::{Index, Span, Step};

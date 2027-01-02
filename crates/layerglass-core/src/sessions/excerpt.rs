@@ -83,9 +83,9 @@ pub(crate) fn paragraph(text: &str) -> &str {
 }
 
 /// Skips headings and takes the first body paragraph as the gist of a reply. If it ends in a colon,
-/// includes the next paragraph because it contains the details. Uses the first heading if there are
-/// only headings.
-pub(crate) fn gist(text: &str) -> &str {
+/// includes the next paragraph or heading because it contains the details. Uses the first heading
+/// if there are only headings.
+pub(crate) fn gist(text: &str) -> Cow<'_, str> {
     let mut heading = None;
     let mut rest = text.trim_start();
     while let Some(after) = rest.strip_prefix('#') {
@@ -99,14 +99,13 @@ pub(crate) fn gist(text: &str) -> &str {
     }
     let first = paragraph(rest);
     if first.is_empty() {
-        return heading.unwrap_or_default();
+        return heading.unwrap_or_default().into();
     }
-    if !first.trim_end().ends_with([':', '：']) {
-        return first;
+    let details = paragraph(&rest[first.len()..]);
+    if details.is_empty() || !first.trim_end().ends_with([':', '：']) {
+        return first.into();
     }
-    let after = &rest[first.len()..];
-    let blank = after.len() - after.trim_start().len();
-    &rest[..first.len() + blank + paragraph(after).len()]
+    format!("{first}\n{details}").into()
 }
 
 /// Collapses whitespace and keeps up to `limit` characters, plus an ellipsis if shortened.
