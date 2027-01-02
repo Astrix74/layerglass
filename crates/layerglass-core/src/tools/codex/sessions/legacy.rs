@@ -5,7 +5,7 @@
 use serde::Deserialize;
 use serde_json::Value;
 
-use super::content::{Item, Question, Took, Words};
+use super::content::{Item, Questions, Took, Words};
 use super::records::Event;
 
 /// When the mode is missing, uses the first event that distinguishes the formats to avoid showing
@@ -58,9 +58,16 @@ pub(super) fn item(event: &Event, payload: &str) -> Option<Item> {
             if event.kind.as_ref() == "user_message" {
                 return Some(Item::UserMessage { content });
             }
+            /// A message with questions.
+            #[derive(Deserialize)]
+            struct Asked {
+                #[serde(default)]
+                questions: Questions,
+            }
+            let asked: Asked = serde_json::from_str(payload).ok()?;
             Some(Item::AgentMessage {
                 content,
-                questions: questions(payload).ok().flatten(),
+                questions: asked.questions,
             })
         }
         "agent_reasoning" | "agent_reasoning_raw_content" => {
@@ -79,21 +86,6 @@ pub(super) fn item(event: &Event, payload: &str) -> Option<Item> {
         "mcp_tool_call_end" => mcp(payload),
         _ => None,
     }
-}
-
-/// Extracts the questions that the agent asks along with its message.
-fn questions(payload: &str) -> serde_json::Result<Option<Vec<Question>>> {
-    /// A message with questions.
-    #[derive(Deserialize)]
-    struct Asked {
-        questions: Option<Vec<Question>>,
-    }
-    serde_json::from_str::<Asked>(payload).map(|asked| asked.questions)
-}
-
-/// Checks that no questions get lost from a message. Its text stays readable either way.
-pub(super) fn readable_questions(event: &Event, payload: &str) -> bool {
-    event.kind.as_ref() != "agent_message" || questions(payload).is_ok()
 }
 
 /// Legacy MCP results store the service and arguments in `invocation` and errors in `result.Err`.

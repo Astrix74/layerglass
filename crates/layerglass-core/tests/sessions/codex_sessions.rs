@@ -1793,7 +1793,13 @@ fn a_failed_wait_shows_even_if_the_agents_it_knows_are_done() {
     // The other agent is missing, and Codex leaves it out of the states.
     .item("t", agent_call("wait", "failed", json!({"a": done})))
     // The session doesn't have the launch of this one.
-    .item("t", agent_call("wait", "failed", json!({"b": lost})));
+    .item("t", agent_call("wait", "failed", json!({"b": lost})))
+    .item(
+        "t",
+        agent_call("spawn_agent", "completed", json!({"c": "running"})),
+    )
+    // An agent that was stopped doesn't explain why the wait failed.
+    .item("t", agent_call("wait", "failed", json!({"c": "shutdown"})));
     r.save(&f, "one");
     let s = open(&f);
     let found: Vec<_> = steps(&s)
@@ -1805,6 +1811,8 @@ fn a_failed_wait_shows_even_if_the_agents_it_knows_are_done() {
         [
             ("a".into(), "".into(), StepStatus::Done),
             ("".into(), "wait".into(), StepStatus::Failed),
+            ("".into(), "wait".into(), StepStatus::Failed),
+            ("c".into(), "".into(), StepStatus::Interrupted),
             ("".into(), "wait".into(), StepStatus::Failed),
         ]
     );
@@ -1829,19 +1837,44 @@ fn a_call_without_an_agent_leaves_replies_alone() {
 }
 
 #[test]
-fn older_events_that_lose_content_count_as_unreadable() {
+fn a_reply_stays_readable_without_questions_in_an_unknown_form() {
+    for questions in [
+        json!([{}]),
+        json!([{"title": "Colour?", "options": [{"label": "red"}]}]),
+        json!("Colour?"),
+    ] {
+        for mode in ["legacy", "paginated"] {
+            let f = fixture();
+            let mut r = started(&f, mode);
+            if mode == "legacy" {
+                r.row(
+                    "event_msg",
+                    json!({"type": "agent_message", "message": "Choose", "questions": questions}),
+                );
+            } else {
+                r.item(
+                    "t",
+                    json!({"type": "AgentMessage", "content": [{"type": "Text", "text": "Choose"}], "questions": questions}),
+                );
+            }
+            r.save(&f, "one");
+            let s = open(&f);
+            let found = steps(&s);
+            assert_eq!(found.len(), 1, "{mode} {questions}");
+            assert_eq!(found[0].title, "Choose");
+            assert_eq!(s.damaged(), 1, "{mode} {questions}");
+        }
+    }
+}
+
+#[test]
+fn older_events_without_their_content_count_as_unreadable() {
     let f = fixture();
     let mut r = started(&f, "legacy");
-    r.row(
-        "event_msg",
-        json!({"type": "agent_message", "message": "Choose", "questions": [{"title": "Colour?", "options": [{"label": "red"}]}]}),
-    )
-    .row("event_msg", json!({"type": "agent_message"}))
-    .row("event_msg", json!({"type": "mcp_tool_call_end"}));
+    r.row("event_msg", json!({"type": "agent_message"}))
+        .row("event_msg", json!({"type": "mcp_tool_call_end"}));
     r.save(&f, "one");
     let s = open(&f);
-    let found = steps(&s);
-    assert_eq!(found.len(), 1);
-    assert_eq!(found[0].title, "Choose");
-    assert_eq!(s.damaged(), 3);
+    assert!(steps(&s).is_empty());
+    assert_eq!(s.damaged(), 2);
 }

@@ -7,7 +7,7 @@ use serde_json::value::RawValue;
 
 use super::content::{self, Item, Receiver};
 use super::info::{self, Totals};
-use super::legacy::{self, History};
+use super::legacy::History;
 use super::records::{Event, Meta, Row, Turn, World};
 use super::shell::Commands;
 use crate::model::{Speaker, StepKind, StepStatus};
@@ -211,8 +211,7 @@ impl Reader {
             | "sub_agent_activity"
             | "context_compacted" => {
                 let item = self.history.event(event, payload);
-                let lost = item.is_none() || !legacy::readable_questions(event, payload);
-                if lost && self.history != History::Paginated {
+                if item.is_none() && self.history != History::Paginated {
                     index.damaged += 1;
                 }
                 item
@@ -225,6 +224,7 @@ impl Reader {
             }
         };
         if let Some(item) = item {
+            index.damaged += u32::from(item.is_incomplete());
             if item.sender().is_some() || matches!(item, Item::UserMessage { .. }) {
                 self.message(&item, event, when, at, index);
             } else {
@@ -350,7 +350,11 @@ impl Reader {
         else {
             return false;
         };
-        let failed = matches!(status.as_str(), "failed" | "interrupted");
+        let failure = match status.as_str() {
+            "failed" => Some(StepStatus::Failed),
+            "interrupted" => Some(StepStatus::Interrupted),
+            _ => None,
+        };
         match tool.as_str() {
             "spawn_agent" => {
                 let (start, _) = event.timing(when, None);
@@ -361,7 +365,7 @@ impl Reader {
                 }
             }
             // The state in this call can still be the result of the work before.
-            "send_input" if !failed => {
+            "send_input" if failure.is_none() => {
                 threads.iter().for_each(|thread| index.reopen(thread));
                 return true;
             }
@@ -381,11 +385,10 @@ impl Reader {
         }
         // Codex also calls a wait failed when one of several agents is missing, and then it saves
         // only the states of the others.
-        !failed
+        failure.is_none()
             || states.iter().any(|(thread, state)| {
-                let status = outcome(content::state(state));
-                status.is_some_and(|status| status != StepStatus::Done)
-                    && index.agent(thread).map(|n| index.steps[n].status) == status
+                outcome(content::state(state)) == failure
+                    && index.agent(thread).map(|n| index.steps[n].status) == failure
             })
     }
 

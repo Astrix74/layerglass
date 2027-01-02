@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer};
 use serde_json::Value;
 
 use super::super::command::full;
@@ -20,9 +20,8 @@ pub(super) enum Item {
     AgentMessage {
         #[serde(default)]
         content: Vec<Words>,
-        /// Questions that the agent asks while it goes on working.
         #[serde(default)]
-        questions: Option<Vec<Question>>,
+        questions: Questions,
     },
     /// A plan proposed in plan mode. The reply around it leaves the plan out.
     Plan {
@@ -160,12 +159,29 @@ pub(super) struct Words {
     pub text: String,
 }
 
+/// The questions that the agent asks along with a message while it goes on working. If they have an
+/// unknown form, the message stays readable without them.
+#[derive(Default)]
+pub(super) struct Questions {
+    list: Vec<Question>,
+    lost: bool,
+}
+
 /// A question with the answers to choose from.
 #[derive(Deserialize)]
-pub(super) struct Question {
-    #[serde(default)]
+struct Question {
     title: String,
     options: Option<Vec<String>>,
+}
+
+impl<'de> Deserialize<'de> for Questions {
+    fn deserialize<D: Deserializer<'de>>(input: D) -> Result<Self, D::Error> {
+        let list = serde_json::from_value::<Option<_>>(Value::deserialize(input)?);
+        Ok(Self {
+            lost: list.is_err(),
+            list: list.ok().flatten().unwrap_or_default(),
+        })
+    }
 }
 
 /// What a call says about the agent that receives it.
@@ -275,6 +291,11 @@ impl Item {
         }
     }
 
+    /// Whether a part of the item can't be read.
+    pub(super) fn is_incomplete(&self) -> bool {
+        matches!(self, Self::AgentMessage { questions, .. } if questions.lost)
+    }
+
     /// The text of a message, reasoning step or reply.
     pub(super) fn words(&self) -> String {
         let join = |parts: &[Words]| {
@@ -287,8 +308,7 @@ impl Item {
         match self {
             Self::UserMessage { content } => join(content),
             Self::AgentMessage { content, questions } => {
-                let asked = questions.iter().flatten();
-                let asked = asked.flat_map(|question| {
+                let asked = questions.list.iter().flat_map(|question| {
                     let options = question.options.iter().flatten();
                     std::iter::once(question.title.clone())
                         .chain(options.map(|option| format!("- {option}")))
