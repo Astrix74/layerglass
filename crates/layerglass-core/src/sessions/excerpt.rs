@@ -29,13 +29,16 @@ pub(crate) fn before_mask(text: &str, limit: usize) -> Cow<'_, str> {
         return Cow::Borrowed(head);
     }
     let mut kept = whole_values(head, &text[head.len()..]);
-    while let Some(at) = exposed(text, kept) {
-        kept = text[..at].trim_end();
-    }
-    if kept.len() == head.len() {
-        Cow::Borrowed(head)
-    } else {
-        Cow::Owned(format!("{kept}…"))
+    loop {
+        let shown = if kept.len() == head.len() {
+            Cow::Borrowed(head)
+        } else {
+            Cow::Owned(format!("{kept}…"))
+        };
+        match exposed(text, &shown, kept.len()) {
+            Some(at) => kept = text[..at].trim_end(),
+            None => return shown,
+        }
     }
 }
 
@@ -55,20 +58,20 @@ fn whole_values<'a>(head: &'a str, rest: &str) -> &'a str {
     kept.map_or(prefix.trim_end(), |at| &head[..=prefix.len() + at])
 }
 
-/// Finds the first value near the end of `kept` that is a secret only together with the text after
-/// it. `kept` is the start of `text`.
-fn exposed(text: &str, kept: &str) -> Option<usize> {
-    let from = text.floor_char_boundary(kept.len().saturating_sub(AROUND));
-    let near = &kept[from..];
-    let (around, _) = start(&text[from..], near.len() + AROUND);
+/// Finds the first value near the end of an excerpt that is a secret only together with the text
+/// after it. `shown` is the excerpt, and its first `length` bytes are the start of `text`.
+fn exposed(text: &str, shown: &str, length: usize) -> Option<usize> {
+    let from = text.floor_char_boundary(length.saturating_sub(AROUND));
+    let near = length - from;
+    let (around, _) = start(&text[from..], near + AROUND);
     let mut secrets = redact::find(around);
-    secrets.retain(|secret| secret.start < near.len());
+    secrets.retain(|secret| secret.start < near);
     if secrets.is_empty() {
         return None;
     }
-    let masked = redact::find(near);
+    let masked = redact::find(&shown[from..]);
     let covers = |mask: &Range<usize>, secret: &Range<usize>| {
-        mask.start <= secret.start && secret.end.min(near.len()) <= mask.end
+        mask.start <= secret.start && secret.end.min(near) <= mask.end
     };
     secrets
         .iter()
