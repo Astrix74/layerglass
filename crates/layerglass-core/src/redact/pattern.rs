@@ -12,7 +12,7 @@ use std::ops::Range;
 use regex_automata::meta::{Config, Regex};
 use regex_automata::nfa::thompson::WhichCaptures;
 use regex_automata::util::captures;
-use regex_automata::{MatchKind, PatternID, PatternSet};
+use regex_automata::{Input, MatchKind, PatternID, PatternSet};
 
 /// The cache limit per pattern. Matches the `regex` default.
 const PATTERN_CACHE: usize = 2 * 1024 * 1024;
@@ -57,6 +57,14 @@ impl Pattern {
     /// Returns the range of each match.
     pub(super) fn find_iter(&self, text: &str) -> impl Iterator<Item = Range<usize>> {
         self.0.find_iter(text).map(|found| found.range())
+    }
+
+    /// Returns the first match that starts at byte `at` or later, with its capture groups.
+    pub(super) fn captures_at<'t>(&self, text: &'t str, at: usize) -> Option<Captures<'t>> {
+        let mut groups = self.0.create_captures();
+        let rest = Input::new(text).range(at..);
+        self.0.search_captures(&rest, &mut groups);
+        groups.is_match().then_some(Captures { text, groups })
     }
 
     /// Returns each match with its capture groups.

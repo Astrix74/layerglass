@@ -6,25 +6,31 @@ use std::ops::Range;
 use super::patterns::{ENV_REF, PLIST_WRITE, SECRET_NAME};
 use super::{line_by_line, plainly_not_a_secret_argument, plist_print::unquote};
 
-/// Scans each argument only once, even if it contains another command pattern.
+/// The number of commands that can overlap. A sentence can mention the command before it shows one,
+/// and the arguments of a command can contain another.
+const OVERLAPPING: usize = 4;
+
+/// Hides the values of every command. Commands that overlap are read separately. Each of the
+/// readers goes through the text only once, which keeps long text with unclosed quotes fast.
 pub(super) fn find(text: &str, out: &mut Vec<Range<usize>>) {
-    let mut at = 0;
+    // Where each reader stopped.
+    let mut readers = [0; OVERLAPPING];
     let mut quotes = Quotes::default();
     for caps in PLIST_WRITE.captures_iter(text) {
         let Some(start) = caps.whole() else {
             continue;
         };
-        if start.range.start < at {
+        let Some(at) = readers.iter_mut().find(|at| **at < start.range.end) else {
             continue;
-        }
+        };
         let outer = quotes.at(text, start.range.start);
-        at = start.range.end;
+        *at = start.range.end;
         if let Some(key) = caps.name("key") {
-            if let Some(value) = word(text, &mut at, outer) {
+            if let Some(value) = word(text, at, outer) {
                 hide(text, value, Some(key.text), out);
             }
         } else {
-            defaults(text, &mut at, outer, out);
+            defaults(text, at, outer, out);
         }
     }
 }

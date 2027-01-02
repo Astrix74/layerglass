@@ -519,6 +519,20 @@ fn a_long_line_of_unclosed_references_is_read_in_one_pass() {
 }
 
 #[test]
+fn text_in_any_language_is_read_quickly() {
+    // One Unicode word boundary among the patterns makes this take several seconds.
+    let text =
+        "构建完成，测试也通过了。接下来读取配置，看看哪些规则会用在这个文件夹。\n".repeat(80_000);
+    let started = std::time::Instant::now();
+    assert!(find(&text).is_empty());
+    assert!(
+        started.elapsed() < std::time::Duration::from_secs(2),
+        "{:?}",
+        started.elapsed()
+    );
+}
+
+#[test]
 fn a_variable_whose_name_ends_in_key_is_a_secret() {
     // These model providers store secrets in variables such as `AZURE_OPENAI_KEY`,
     // `OPENROUTER_KEY`, and `GEMINI_KEY`.
@@ -749,6 +763,7 @@ fn a_curl_account_hides_only_its_password() {
         ("cat x && curl -U me:p:q x", "p:q"),
         ("curl -s \\\n  -u me:abc \\\n  https://a.example", "abc"),
         ("curl -U p:$PROXY -u me:abc https://a.example", "abc"),
+        ("先运行curl -u me:abc https://a.example", "abc"),
     ] {
         assert_eq!(secrets(command), [password], "{command}");
     }
@@ -756,6 +771,14 @@ fn a_curl_account_hides_only_its_password() {
         secrets("curl --proxy-user p:abc -u me:def https://a.example"),
         ["abc", "def"]
     );
+    // Nothing closes the quote in the first command.
+    for text in [
+        "先看curl -u 'me:x 的写法，再运行 curl -u 'me:sample one' https://a.example",
+        "先看curl -u \"me:x 的写法，再运行 curl -u 'me:sample one' https://a.example",
+        "使用curl -u 'me:curl -u \"me:sample one\" https://a.example' https://b.example",
+    ] {
+        assert!(!mask(text).contains("sample"), "{}", mask(text));
+    }
     for command in [
         "curl -u me:$PASSWORD https://a.example",
         "curl --url https://a.example:8080/x",
@@ -1178,6 +1201,42 @@ fn plist_writes_keep_joined_quotes_in_the_argument() {
 }
 
 #[test]
+fn a_sentence_can_mention_a_plist_write_before_it_shows_one() {
+    for mention in [
+        "Use defaults write like ",
+        "使用defaults write 命令，例如 ",
+        "使用defaults write 命令，例如",
+        "defaults write ",
+        "Use defaults write x password ",
+        "Use defaults write (it's for settings), as in ",
+        "使用defaults write \"名字\" \"",
+    ] {
+        let text = format!("{mention}defaults write com.demo password sampleA");
+        let shown = mask(&text);
+        assert!(!shown.contains("sampleA"), "{shown}");
+    }
+    // The name of the settings file is missing.
+    assert_eq!(
+        secrets("先运行defaults write password -string sampleA"),
+        ["sampleA"]
+    );
+}
+
+#[test]
+fn a_plist_write_in_the_arguments_of_another_hides_its_value() {
+    let long = "x ".repeat(1_000);
+    for text in [
+        "defaults write 'defaults write a pass sampleA' pass sampleB",
+        "使用defaults write 'defaults write a pass sampleA' pass sampleB",
+        "defaults write demo note 'defaults write a pass sampleA'",
+        &format!("defaults write 'defaults write a pass sampleA {long}' pass sampleB"),
+    ] {
+        let shown = mask(text);
+        assert!(!shown.contains("sample"), "{shown}");
+    }
+}
+
+#[test]
 fn plist_long_quoted_values_are_scanned_once() {
     let start = std::time::Instant::now();
     let many = r#""a"'b'\ "#.repeat(100_000);
@@ -1188,6 +1247,11 @@ fn plist_long_quoted_values_are_scanned_once() {
     assert!(!shown.contains("sampleB") && shown.contains("dark"));
     let commands = "sh -c 'defaults write com.x apiKey sampleA'; ".repeat(12_000);
     assert!(mask(&commands) == commands.replace("sampleA", super::MASK));
+    find(&r#"curl -u 'me:a -u "me:b -u me:c "#.repeat(40_000));
+    // Each of these commands opens a quote that the later ones don't close.
+    find(&r#"defaults write '"\'" "#.repeat(50_000));
+    find(&r#"defaults write demo '"\'" "#.repeat(40_000));
+    find(&"defaults write \\''\n".repeat(50_000));
     let items = format!(
         "'password' => [{}], 'mode' => 'visible'",
         "'sampleA', ".repeat(35_000)

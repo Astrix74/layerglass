@@ -221,15 +221,20 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
         let Some(command) = curl.whole() else {
             continue;
         };
-        for caps in CURL_USER.captures_iter(command.text) {
+        // The search goes on inside each value, because a quote that nothing closes can reach into
+        // the next option.
+        let mut at = 0;
+        while let Some(caps) = CURL_USER.captures_at(command.text, at) {
             let password = ["double", "single", "value"]
                 .into_iter()
                 .find_map(|name| caps.name(name));
-            if let Some(value) = password
-                && !harmless("password", value.text)
-            {
-                let at = command.range.start;
-                found.push(at + value.range.start..at + value.range.end);
+            let Some(value) = password else {
+                break;
+            };
+            at = value.range.start;
+            if !harmless("password", value.text) {
+                let start = command.range.start;
+                found.push(start + value.range.start..start + value.range.end);
             }
         }
     }
