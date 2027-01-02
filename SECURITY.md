@@ -22,7 +22,7 @@ Documentation links open in your browser. Only **Check for Updates…** starts t
 
 ### Credentials
 
-Layerglass masks recognized credentials before search, logging and review. Detection depends on key names, syntax and known formats. A secret without those clues may appear as ordinary text.
+Layerglass masks recognized credentials before search, logging and review. Detection depends on key names, syntax and known formats. A secret without those clues may appear as ordinary text. That isn't a security bug, because browsing stays on your Mac and no set of patterns finds every password.
 
 You can reveal values in configuration files. Copying a revealed value or dragging it to another app shares it with the destination. The session viewer always masks recognized credentials.
 
