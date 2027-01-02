@@ -186,6 +186,21 @@ Sources · [Project roots](https://github.com/openai/codex/blob/rust-v0.180.0/co
 
 ## Sessions
 
+Codex [keeps different records](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/rollout/src/policy.rs#L141-L312) in its older and newer session format. Layerglass reads both and takes each message and action once, from the [completed items](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/protocol/src/items.rs#L62-L94) or from the older events.
+
+| Record | On the timeline | Older format |
+| --- | --- | --- |
+| A plan from plan mode | A reply. Codex [takes the plan out of the message around it](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/core/src/stream_events_utils.rs#L48-L60). | Yes |
+| Questions that the agent asks while it goes on working | Part of the reply, with the answers to choose from | Yes |
+| A task from another agent or a scheduled prompt | A message from that agent or from the tool | Yes |
+| Text from a hook | A message from the tool | No |
+| A call to a tool that the client provides | A step with its arguments, output and error | No |
+| A call in the first version of the agent tools | One step per agent, from its launch to the end of its latest work. A failed call gets its own step unless the step of an agent shows the failure. | No |
+
+Codex also saves a copy of each call and message that it sends to the model. In the older format, the last three records exist only in that copy. Layerglass reads the copy for commands alone, so older sessions don't show them.
+
+The start and end of a review don't appear, because [the reply after them](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/core/src/tasks/review.rs#L214-L285) lists the findings. The timeline also leaves out messages that agents send each other during their work. An event or item that Layerglass doesn't know counts under **Unreadable records** in the session's details. Unknown records in the copy for the model don't.
+
 Layerglass keeps the working directory and any explicit exit code for a command, including 0. For legacy shell requests, it also reads the working directory and time limit in milliseconds. It records the server for MCP calls, counts web search results from the results array and shows both standard output and standard error for patches.
 
 In local records, `duration_ms` in the completion event gives the duration of the entire turn. The session header supplies the model provider and Git remote URL. Layerglass strips sign-in details, query parameters and fragments before displaying the URL.

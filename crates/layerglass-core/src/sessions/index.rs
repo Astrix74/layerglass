@@ -286,6 +286,22 @@ impl Index {
         self.waiting.remove(call_id)
     }
 
+    /// Returns the index of the step for the agent whose session is `child`.
+    pub(crate) fn agent(&self, child: &str) -> Option<usize> {
+        let of_agent = |step: &Step| step.child.as_deref() == Some(child);
+        self.steps.iter().rposition(of_agent)
+    }
+
+    /// Takes the step of an agent back to unfinished because the agent got new work.
+    pub(crate) fn reopen(&mut self, child: &str) {
+        if let Some(number) = self.agent(child) {
+            let step = &mut self.steps[number];
+            step.status = StepStatus::Unfinished;
+            step.duration = None;
+            self.waiting.insert(child.into(), number);
+        }
+    }
+
     /// Adds a step when the model changes. The first model doesn't count as a change.
     pub(crate) fn model(&mut self, name: &str, time: Option<i64>, at: Span) {
         if name.is_empty() || self.model.as_deref() == Some(name) {

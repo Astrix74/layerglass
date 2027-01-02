@@ -1,7 +1,7 @@
 //! Expands Codex commands, diffs, MCP results and web actions.
 
 use super::super::command::full;
-use super::content::{Changed, Item};
+use super::content::{Changed, Item, output_text};
 use crate::model::PartKind;
 use crate::redact::MASK;
 use crate::sessions::{Part, Step};
@@ -67,6 +67,24 @@ pub(super) fn parts(_step: &Step, item: &Item) -> Vec<Part> {
         .into_iter()
         .flatten()
         .collect(),
+        Item::DynamicToolCall {
+            arguments,
+            content_items,
+            error,
+            ..
+        } => [
+            text(PartKind::Input, pretty(arguments)),
+            text(PartKind::Output, content_items.as_ref().map(output_text)),
+            text(PartKind::Output, error.clone()),
+        ]
+        .into_iter()
+        .flatten()
+        .collect(),
+        Item::FunctionCallOutput { output, .. } => {
+            text(PartKind::Output, Some(output_text(output)))
+                .into_iter()
+                .collect()
+        }
         Item::WebSearch { results, .. } | Item::Extension { results, .. } => {
             text(PartKind::Output, pretty(results))
                 .into_iter()

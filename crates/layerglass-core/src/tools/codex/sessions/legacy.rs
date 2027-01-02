@@ -5,7 +5,7 @@
 use serde::Deserialize;
 use serde_json::Value;
 
-use super::content::{Item, Took, Words};
+use super::content::{Item, Questions, Took, Words};
 use super::records::Event;
 
 /// When the mode is missing, uses the first event that distinguishes the formats to avoid showing
@@ -21,10 +21,11 @@ pub(super) enum History {
 }
 
 impl History {
-    /// Reads completion items even in legacy mode because only they record waits and subagent
-    /// completion.
+    /// Reads completion items even in legacy mode because only they record plans, delivered input,
+    /// waits and subagent completion.
     pub(super) fn completed(&mut self, item: &Item) -> bool {
-        if matches!(item, Item::Extension {kind, ..} if kind == "clock.sleep")
+        if matches!(item, Item::Plan { .. } | Item::FunctionCallOutput { .. })
+            || matches!(item, Item::Extension {kind, ..} if kind == "clock.sleep")
             || matches!(item, Item::SubAgentActivity {kind, ..} if kind == "completed")
         {
             return true;
@@ -55,10 +56,19 @@ pub(super) fn item(event: &Event, payload: &str) -> Option<Item> {
                 text: event.message.clone()?,
             }];
             if event.kind.as_ref() == "user_message" {
-                Some(Item::UserMessage { content })
-            } else {
-                Some(Item::AgentMessage { content })
+                return Some(Item::UserMessage { content });
             }
+            /// A message with questions.
+            #[derive(Deserialize)]
+            struct Asked {
+                #[serde(default)]
+                questions: Questions,
+            }
+            let asked: Asked = serde_json::from_str(payload).ok()?;
+            Some(Item::AgentMessage {
+                content,
+                questions: asked.questions,
+            })
         }
         "agent_reasoning" | "agent_reasoning_raw_content" => {
             let words: Words = serde_json::from_str(payload).ok()?;
@@ -67,15 +77,13 @@ pub(super) fn item(event: &Event, payload: &str) -> Option<Item> {
                 raw_content: vec![],
             })
         }
-        "exec_command_end" | "patch_apply_end" | "web_search_end" | "sub_agent_activity"
+        "exec_command_end"
+        | "patch_apply_end"
+        | "web_search_end"
+        | "image_generation_end"
+        | "sub_agent_activity"
         | "context_compacted" => serde_json::from_str(payload).ok(),
         "mcp_tool_call_end" => mcp(payload),
-        "image_generation_end" => Some(Item::Extension {
-            kind: "image_gen.generation".into(),
-            query: None,
-            action: None,
-            results: None,
-        }),
         _ => None,
     }
 }
