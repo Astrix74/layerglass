@@ -19,6 +19,7 @@ Before a change, read the part that covers it:
 - Commits and pull requests carry the user's name. Leave out `Co-Authored-By` and "Generated with" lines for tools.
 - Merging, force-pushing, releasing and changing repository settings each need the user's authorization.
 - Someone other than the author reviews every change. The user decides whether a feature is accepted.
+- Keep the project small. Take up an idea or a review finding only if someone would run into it in ordinary use and it costs them something, such as a crash, lost data, a wrong effective configuration or a failed update. Turn down the rest instead of adding code for rare cases.
 - Leave edits that were already in the working tree alone.
 - When you finish, stop the processes you started and delete the temporary files, virtual machine clones, worktrees and merged branches you created. Trial builds go in `apps/macos/Build/Preview/`, which keeps only the latest.
 
@@ -26,7 +27,7 @@ Before a change, read the part that covers it:
 
 - When reading configuration and sessions, the core never writes files, uses the network or starts programs, not even to ask a tool for its version. To read a SQLite session database, the app works on a temporary copy in its own data folder.
 - Files are opened by the IDs that a snapshot registered. The interface accepts no arbitrary path or command, and the user hands over a folder through the system dialog.
-- API keys, tokens, passwords and authorization headers are masked by default. They stay out of logs, caches, search and review material, and Layerglass never sends their values to an outside service. The original bytes needed for an exact undo are kept only in a private database that only the current user can read and write.
+- Recognizable credentials are masked by default: values under names such as `token` or `password`, known key formats, private keys and authorization headers. Masked values stay out of logs, caches, search and review material, and Layerglass never sends them to an outside service. Don't add patterns that hunt for more credentials in conversations. The app runs on the user's own Mac, and no set of patterns finds every password. The original bytes needed for an exact undo are kept only in a private database that only the current user can read and write.
 - Browsing never edits a tool's configuration, installs a component or tests a connection to a service.
 - The review backend may start the selected tool when the user requests a review, sends a message about a suggestion, asks for a draft or accepts a suggestion. Changing the scope in a message can run it twice. An automatic review starts the tool only when it's due or overdue and there is new material. Switching drafts, editing by hand and restoring happen on the Mac alone.
 - Each run first reads the environment through a login shell, which also runs its startup files. The tool is then started directly, and no task content reaches the shell. The tool may use the network and the user's quota.
