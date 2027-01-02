@@ -62,15 +62,19 @@ pub(crate) fn private(path: &Path) -> bool {
     text::sensitive(path) || private_path(path)
 }
 
-/// Checks an entry of this kind or the file it leads to. Skills can be named `memory` or
-/// `credentials`, so the immediate parent of a skill's `SKILL.md` is exempt from the name check.
-fn private_entry(path: &Path, kind: Category) -> bool {
-    match path.parent().and_then(Path::parent) {
-        Some(above) if kind == Category::Skills && path.ends_with(SKILL) => {
-            text::sensitive(path) || private_path(above)
-        }
-        _ => private(path),
-    }
+/// Checks an entry of this kind and the file it leads to. Skills can be named `memory` or
+/// `credentials`, so the folder around the `SKILL.md` of a skill is exempt from the name check.
+/// Skills without a folder of their own aren't.
+fn private_entry(path: &Path, real: &Path, kind: Category) -> bool {
+    let package = kind == Category::Skills && path.ends_with(SKILL);
+    [path, real]
+        .into_iter()
+        .any(|file| match file.parent().and_then(Path::parent) {
+            Some(above) if package && file.ends_with(SKILL) => {
+                text::sensitive(file) || private_path(above)
+            }
+            _ => private(file),
+        })
 }
 
 impl Registered {
@@ -121,8 +125,7 @@ impl Discovery<'_> {
         {
             return Err(ReferenceProblem::OutsideScope);
         }
-        if private_entry(path, kind)
-            || private_entry(real, kind)
+        if private_entry(path, real, kind)
             || super::home_or_ancestor(&self.roots.home, real)
             || root != self.root && super::home_or_ancestor(&self.roots.home, &root)
         {

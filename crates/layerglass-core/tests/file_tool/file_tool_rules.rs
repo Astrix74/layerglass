@@ -443,17 +443,26 @@ fn only_a_skill_can_lead_to_a_folder_with_a_private_name() {
     let c = read(&f, "OpenCode", Some(&grant));
     assert!(c.blocked(file(&c, "~/repo/.opencode/opencode.json")));
 
-    // A command stays closed even if its own file has the name of a skill.
+    // A command stays closed even if its own file has the name of a skill, and so does a skill
+    // without a folder of its own.
     let (f, grant) = repository();
-    let commands = ["repo/.opencode/commands", ".config/opencode/commands"];
-    for (commands, shared) in commands.iter().zip(["repo/shared", "shared"]) {
+    let roots = [
+        ("repo/.opencode", "repo/shared"),
+        (".config/opencode", "shared"),
+    ];
+    let entries = ["commands/SKILL.md", "skills/a.md"];
+    for (root, shared) in roots {
         let target = skill(&f, &format!("{shared}/sessions")).join("SKILL.md");
-        f.link(&target, &format!("{commands}/SKILL.md"));
+        for entry in entries {
+            f.link(&target, &format!("{root}/{entry}"));
+        }
     }
     let c = read(&f, "OpenCode", Some(&grant));
-    for commands in commands {
-        let row = file(&c, &format!("~/{commands}/SKILL.md"));
-        assert!(c.blocked(row), "{commands}");
+    for (root, _) in roots {
+        for entry in entries {
+            let row = file(&c, &format!("~/{root}/{entry}"));
+            assert!(c.blocked(row), "{root}/{entry}");
+        }
     }
 }
 
