@@ -282,15 +282,21 @@ pub(crate) fn heading(text: &str) -> Option<String> {
 /// Masks recognizable secrets in headings and other short text. Structured files also use
 /// format-specific rules to locate sensitive fields.
 pub fn mask(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
+    mask_start(text, text.len())
+}
+
+/// Masks the text and returns its beginning, up to byte `end` of the original. Masks a secret in
+/// full if it goes on after that.
+pub(crate) fn mask_start(text: &str, end: usize) -> String {
+    let mut out = String::with_capacity(end);
     // The end of the previous secret.
     let mut last = 0;
-    for r in find(text) {
+    for r in find(text).into_iter().take_while(|r| r.start < end) {
         out.push_str(&text[last..r.start]);
         out.push_str(MASK);
         last = r.end;
     }
-    out.push_str(&text[last..]);
+    out.push_str(text.get(last..end).unwrap_or_default());
     out
 }
 

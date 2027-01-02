@@ -233,7 +233,7 @@ impl Envelope {
             (answers + notes) * 2 + files + pasted + usize::from(!self.request.is_empty());
         let mut left = excerpt::KEPT;
         let mut limited = |value: &str, maximum: usize| {
-            let masked = mask(&excerpt::before_mask(value, excerpt::KEPT));
+            let masked = excerpt::masked(value, excerpt::KEPT);
             // Give each fragment room for at least about 30 Chinese characters. Leave any space
             // unused by short fragments for later ones.
             pieces -= 1;

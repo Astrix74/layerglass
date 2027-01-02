@@ -1,5 +1,5 @@
-use super::{before_mask, changed_lines, gist, keep, line, paragraph, start};
-use crate::redact::find;
+use super::{KEPT, changed_lines, gist, keep, line, masked, paragraph, start};
+use crate::redact::{find, mask};
 
 #[test]
 fn a_cut_never_splits_a_character() {
@@ -14,15 +14,15 @@ fn a_cut_never_splits_a_character() {
 #[test]
 fn a_cut_drops_the_value_it_splits_but_keeps_the_rest_of_a_minified_file() {
     let secret = format!("TOKEN={} after", "k".repeat(4_000));
-    assert_eq!(before_mask(&format!("one two {secret}"), 100), "one two…");
+    assert_eq!(masked(&format!("one two {secret}"), 100), "one two…");
     let row = r#"{"name":"shop","password":"p@ss,word"},"#;
     let minified = row.repeat(1_000);
-    let cut = before_mask(&minified, row.len() * 10 - 6);
+    let cut = masked(&minified, row.len() * 10 - 6);
     let kept = r#"{"name":"shop","password":""#;
-    assert_eq!(cut, format!("{}{kept}…", row.repeat(9)));
+    assert_eq!(cut, format!("{}{kept}…", mask(&row.repeat(9))));
     let short = row.repeat(20);
-    assert_eq!(before_mask(&short, row.len() * 10 - 6), "…");
-    assert_eq!(before_mask(&"x".repeat(100_000), 100), "…");
+    assert_eq!(masked(&short, row.len() * 10 - 6), "…");
+    assert_eq!(masked(&"x".repeat(100_000), 100), "…");
 }
 
 /// Every way to write a secret that depends on the text around it, with words before and after.
@@ -45,18 +45,13 @@ const SECRETS: [&str; 16] = [
     "-----BEGIN PRIVATE KEY-----\nsynthetic\nkey\n-----END PRIVATE KEY-----\nand more",
 ];
 
-/// Checks that no cut shows something that the full text hides.
+/// Checks that every excerpt is the beginning of the full text with its secrets masked.
 fn assert_cuts_hide_as_much(text: &str) {
-    let hidden = find(text);
+    let full = mask(text);
     for limit in (0..text.len()).filter(|&at| text.is_char_boundary(at)) {
-        let cut = before_mask(text, limit);
-        let length = cut.strip_suffix('…').unwrap_or(&cut).len();
-        let masked = find(&cut);
-        for secret in hidden.iter().filter(|secret| secret.start < length) {
-            let end = secret.end.min(length);
-            let covered = |r: &std::ops::Range<usize>| r.start <= secret.start && end <= r.end;
-            assert!(masked.iter().any(covered), "{limit} {cut:?}");
-        }
+        let cut = masked(text, limit);
+        let shown = cut.strip_suffix('…').unwrap_or(&cut);
+        assert!(full.starts_with(shown), "{limit} {cut:?}");
     }
 }
 
@@ -69,6 +64,18 @@ fn a_cut_never_shows_what_the_full_text_hides() {
     for pair in SECRETS.windows(2) {
         assert_cuts_hide_as_much(&format!("前文 {}\n{}", pair[0], pair[1]));
     }
+}
+
+#[test]
+fn a_long_value_stays_hidden_however_far_its_quotes_are_from_the_cut() {
+    let long = "y ".repeat(3_000);
+    let text = format!("pass=\"x {long}\" and more");
+    for limit in [8, 100, 5_000] {
+        let shown = masked(&text, limit);
+        assert!(!shown.contains(['x', 'y']), "{limit} {shown}");
+    }
+    let text = format!("{} pass=\"x {long}\" and more", ".".repeat(KEPT - 9));
+    assert!(!keep(&text).contains('x'));
 }
 
 #[test]
@@ -142,11 +149,10 @@ fn header_like_changes_consume_the_hunk_before_the_next_files_header() {
 
 #[test]
 fn cuts_discard_the_whole_ascii_run_and_mask_unterminated_private_keys() {
-    use super::before_mask;
-    assert_eq!(before_mask("前文 abc=123:", 11), "前文…");
-    assert_eq!(before_mask("abc 下一句", 3), "abc");
-    assert_eq!(before_mask("abc中文", 4), "abc");
-    assert_eq!(before_mask("abc", 3), "abc");
+    assert_eq!(masked("前文 abc=123:", 11), "前文…");
+    assert_eq!(masked("abc 下一句", 3), "abc");
+    assert_eq!(masked("abc中文", 4), "abc");
+    assert_eq!(masked("abc", 3), "abc");
     let text = "前文 -----BEGIN PRIVATE KEY-----\nsynthetic\nmore";
     assert_eq!(
         crate::redact::mask(text),

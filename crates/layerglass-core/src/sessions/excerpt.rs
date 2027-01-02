@@ -1,45 +1,40 @@
 //! Session text can be long, so the list shows only the beginning. This module takes short excerpts
 //! and counts lines added and deleted in a diff.
 
-use std::borrow::Cow;
-use std::ops::Range;
-
 use crate::redact;
 
 /// Bytes kept in memory for a message or command.
 pub(crate) const KEPT: usize = 2_048;
 
-/// Keeps the beginning of the text for the list.
+/// Keeps the beginning of the text for the list. The list masks what it shows, but text that gets
+/// shortened here is already masked because the rest won't be there.
 pub(crate) fn keep(text: &str) -> Box<str> {
-    before_mask(text.trim_start(), KEPT).trim_end().into()
+    let text = text.trim();
+    if text.len() <= KEPT {
+        return text.into();
+    }
+    start(&masked(text, KEPT), KEPT).0.trim_end().into()
 }
 
 /// Treats runs longer than this as code or data compressed onto one line, rather than as
-/// credentials.
+/// credentials. A value that goes on for longer after a cut counts as data too.
 const RUN: usize = 16 * 1024;
 
-/// The number of bytes on each side of a cut that can show whether a value near it is a secret.
-const AROUND: usize = 2 * 1024;
-
-/// Shortens text that will be masked. A value that masking the full text hides stays hidden, even if
-/// the cut splits it or removes the closing quote that gives it away.
-pub(crate) fn before_mask(text: &str, limit: usize) -> Cow<'_, str> {
+/// Masks the text and keeps what its first `limit` bytes become. The text after the cut can show
+/// that a value before it is a secret, as the closing quote of a password does, so masking comes
+/// first.
+pub(crate) fn masked(text: &str, limit: usize) -> String {
     let (head, cut) = start(text, limit);
     if !cut {
-        return Cow::Borrowed(head);
+        return redact::mask(text);
     }
-    let mut kept = whole_values(head, &text[head.len()..]);
-    loop {
-        let shown = if kept.len() == head.len() {
-            Cow::Borrowed(head)
-        } else {
-            Cow::Owned(format!("{kept}…"))
-        };
-        match exposed(text, &shown, kept.len()) {
-            Some(at) => kept = text[..at].trim_end(),
-            None => return shown,
-        }
+    let kept = whole_values(head, &text[head.len()..]);
+    let (read, _) = start(text, head.len() + RUN);
+    let mut shown = redact::mask_start(read, kept.len());
+    if kept.len() < head.len() {
+        shown.push('…');
     }
+    shown
 }
 
 /// Drops the entire run if non-whitespace ASCII characters flank the cut between `head` and `rest`.
@@ -56,27 +51,6 @@ fn whole_values<'a>(head: &'a str, rest: &str) -> &'a str {
     let quote = run.rfind(['"', '\'', '`']);
     let kept = quote.filter(|_| run.len() + after > RUN);
     kept.map_or(prefix.trim_end(), |at| &head[..=prefix.len() + at])
-}
-
-/// Finds the first value near the end of an excerpt that is a secret only together with the text
-/// after it. `shown` is the excerpt, and its first `length` bytes are the start of `text`.
-fn exposed(text: &str, shown: &str, length: usize) -> Option<usize> {
-    let from = text.floor_char_boundary(length.saturating_sub(AROUND));
-    let near = length - from;
-    let (around, _) = start(&text[from..], near + AROUND);
-    let mut secrets = redact::find(around);
-    secrets.retain(|secret| secret.start < near);
-    if secrets.is_empty() {
-        return None;
-    }
-    let masked = redact::find(&shown[from..]);
-    let covers = |mask: &Range<usize>, secret: &Range<usize>| {
-        mask.start <= secret.start && secret.end.min(near) <= mask.end
-    };
-    secrets
-        .iter()
-        .find(|secret| !masked.iter().any(|mask| covers(mask, secret)))
-        .map(|secret| from + secret.start)
 }
 
 /// Returns up to `limit` bytes from the start of `text` without splitting a character. The second
