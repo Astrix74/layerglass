@@ -164,7 +164,7 @@ pub(super) static PLIST_WRITE: LazyLock<Pattern> =
 /// Matches the start of a write command. The argument scan determines the value boundaries.
 fn plist_write_source() -> String {
     format!(
-        r#"(?-u:\b)defaults[ \t]+(?:-currentHost[ \t]+)?write[ \t]+|{BEFORE}(?P<key>{SECRET_KEY})\\?["']?[ \t]+-(?:string|data|json|xml|integer|float|bool|date)[ \t]+"#
+        r#"(?-u:\b)defaults[ \t]+(?:-currentHost[ \t]+)?write(?-u:\b)|{BEFORE}(?P<key>{SECRET_KEY})\\?["']?[ \t]+-(?:string|data|json|xml|integer|float|bool|date)[ \t]+"#
     )
 }
 /// Matches a password in a URL such as `https://me:abc@example.com`. The pattern starts with the

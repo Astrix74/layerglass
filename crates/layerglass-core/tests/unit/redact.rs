@@ -1207,6 +1207,11 @@ fn a_sentence_can_mention_a_plist_write_before_it_shows_one() {
         let shown = mask(&text);
         assert!(!shown.contains("sampleA"), "{shown}");
     }
+    // The name of the settings file is missing.
+    assert_eq!(
+        secrets("先运行defaults write password -string sampleA"),
+        ["sampleA"]
+    );
 }
 
 #[test]
