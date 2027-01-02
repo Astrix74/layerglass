@@ -1,6 +1,8 @@
 //! Session text can be long, so the list shows only the beginning. This module takes short excerpts
 //! and counts lines added and deleted in a diff.
 
+use std::borrow::Cow;
+
 use crate::redact;
 
 /// Bytes kept in memory for a message or command.
