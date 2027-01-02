@@ -67,11 +67,17 @@ pub(crate) fn private(path: &Path) -> bool {
     text::sensitive(path) || private_path(checked)
 }
 
+/// Checks an entry and the file it leads to. Only the entry of a skill can lead to a folder with
+/// such a name. A settings file that links to `sessions/SKILL.md` stays closed.
+pub(crate) fn private_link(path: &Path, real: &Path) -> bool {
+    private(path) || private(real) || !path.ends_with(SKILL) && private_path(real)
+}
+
 impl Registered {
     /// Also binds files named in commands to their current versions. Rechecks links and
     /// authorization when opening them.
     pub(crate) fn command(path: &Path, real: &Path) -> Option<Self> {
-        if private(path) || private(real) {
+        if private_link(path, real) {
             return None;
         }
         let stamp = text::stamp(path).filter(|stamp| stamp.real == real)?;
@@ -86,14 +92,22 @@ impl Registered {
 }
 
 impl Discovery<'_> {
-    /// Only fixed entries and predefined extension trees in the personal directory allow sharing.
-    /// Import declarations can't grant new access.
-    fn personal(&self) -> bool {
-        matches!(self.scope, Scope::Personal | Scope::Compatibility)
+    /// Checks how far a link may lead from fixed entries and predefined extension trees. From the
+    /// personal directory, it can reach any folder on this computer. From a project, it can reach
+    /// the rest of that project.
+    fn reaches(&self, real: &Path) -> bool {
+        match self.scope {
+            Scope::Personal | Scope::Compatibility => true,
+            Scope::Project => self
+                .project
+                .is_some_and(|project| real.starts_with(project)),
+            _ => false,
+        }
     }
 
-    /// Rechecks the configuration root for each entry. The parent layer accepts only the original
-    /// path. Workspaces and projects remain within their original boundaries.
+    /// Rechecks the configuration root for each entry. Without `shared`, links stay within that
+    /// root because import declarations can't grant new access. The parent layer accepts only the
+    /// original path. Workspaces remain within their original boundaries.
     pub(super) fn boundary(
         &self,
         path: &Path,
@@ -101,13 +115,12 @@ impl Discovery<'_> {
         shared: bool,
     ) -> Result<PathBuf, ReferenceProblem> {
         let root = self.valid_root().ok_or(ReferenceProblem::OutsideScope)?;
-        if !(real.starts_with(&root) || shared && self.personal())
+        if !(real.starts_with(&root) || shared && self.reaches(real))
             || self.scope == Scope::Parent && path != real
         {
             return Err(ReferenceProblem::OutsideScope);
         }
-        if private(path)
-            || private(real)
+        if private_link(path, real)
             || super::home_or_ancestor(&self.roots.home, real)
             || root != self.root && super::home_or_ancestor(&self.roots.home, &root)
         {

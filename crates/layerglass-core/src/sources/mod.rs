@@ -44,7 +44,7 @@ mod observed;
 pub(crate) use observed::Observed;
 /// Symbolic link boundaries and identity checks for file and directory entries.
 mod registration;
-pub(crate) use registration::{private, private_path, single_link};
+pub(crate) use registration::{private, private_link, private_path, single_link};
 /// How each tool identifies extensions and chooses among those with the same name.
 mod extensions;
 

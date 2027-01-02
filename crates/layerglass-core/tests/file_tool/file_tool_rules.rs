@@ -342,6 +342,108 @@ fn personal_links_do_not_expand_home_loops_credentials_or_private_targets() {
     assert!(c.incomplete);
 }
 
+/// The tools that read skills from a project, with their own folder there.
+const IN_PROJECT: [(&str, &str); 4] = [
+    ("OpenCode", ".opencode"),
+    ("Kimi Code", ".kimi-code"),
+    ("ZCode", ".zcode"),
+    ("Antigravity CLI", ".agents"),
+];
+
+/// A repository that Antigravity CLI trusts. The other tools need no trust to read its skills.
+fn repository() -> (Fixture, PreviewDirectory) {
+    let f = Fixture::new();
+    f.home("repo/.git/HEAD", "");
+    f.home(
+        ".gemini/antigravity-cli/settings.json",
+        r#"{"trustedWorkspaces":["~/repo"]}"#,
+    );
+    let grant = PreviewDirectory::open(&f.path("repo"), &f.roots).unwrap();
+    (f, grant)
+}
+
+/// Writes a skill and returns its folder.
+fn skill(f: &Fixture, folder: &str) -> std::path::PathBuf {
+    let name = folder.rsplit('/').next().unwrap();
+    let text = format!("---\nname: {name}\ndescription: Brief\n---\nbody of {name}");
+    f.home(&format!("{folder}/SKILL.md"), &text);
+    f.path(folder)
+}
+
+/// Checks that a linked skill is in use and opens with the text of its target.
+fn used(c: &Reported, tool: &str, path: &str) {
+    let row = file(c, path);
+    assert_eq!(c.first(row).state, State::Selected, "{tool} {path}");
+    let text = c.scan.read_file(&row.id).unwrap().text;
+    let name = path.rsplit('/').nth(1).unwrap();
+    assert!(text.ends_with(&format!("body of {name}")), "{tool} {path}");
+}
+
+#[test]
+fn project_links_lead_anywhere_in_the_project_but_not_outside() {
+    for (tool, dir) in IN_PROJECT {
+        let (f, grant) = repository();
+        let skills = format!("repo/{dir}/skills");
+        f.link(
+            &skill(&f, "repo/shared/folder"),
+            &format!("{skills}/folder"),
+        );
+        f.link(
+            &skill(&f, "repo/shared/file").join("SKILL.md"),
+            &format!("{skills}/file/SKILL.md"),
+        );
+        f.link(&skill(&f, "elsewhere/other"), &format!("{skills}/other"));
+        let c = read(&f, tool, Some(&grant));
+        used(&c, tool, &format!("~/{skills}/folder/SKILL.md"));
+        used(&c, tool, &format!("~/{skills}/file/SKILL.md"));
+        assert!(c.blocked(file(&c, &format!("~/{skills}/other"))), "{tool}");
+        assert!(c.incomplete, "{tool}");
+    }
+}
+
+#[test]
+fn a_skills_folder_can_link_to_another_folder_of_the_project() {
+    for (tool, dir) in IN_PROJECT {
+        let (f, grant) = repository();
+        let shared = skill(&f, "repo/shared/demo");
+        f.link(shared.parent().unwrap(), &format!("repo/{dir}/skills"));
+        let c = read(&f, tool, Some(&grant));
+        used(&c, tool, &format!("~/repo/{dir}/skills/demo/SKILL.md"));
+        assert!(!c.incomplete, "{tool}");
+    }
+}
+
+#[test]
+fn a_projects_settings_and_declared_folders_follow_links_inside_it() {
+    let (f, grant) = repository();
+    let settings = f.home(
+        "repo/config/opencode.json",
+        r#"{"skills":["tools/skills"]}"#,
+    );
+    f.link(&settings, "repo/.opencode/opencode.json");
+    f.link(&skill(&f, "repo/shared/inside"), "repo/tools/skills/inside");
+    f.link(&skill(&f, "elsewhere/other"), "repo/tools/skills/other");
+    let c = read(&f, "OpenCode", Some(&grant));
+    used(&c, "OpenCode", "~/repo/tools/skills/inside/SKILL.md");
+    assert!(c.blocked(file(&c, "~/repo/tools/skills/other")));
+}
+
+#[test]
+fn only_a_skill_can_lead_to_a_folder_with_a_private_name() {
+    let (f, grant) = repository();
+    let entry = "repo/.opencode/skills/sessions/SKILL.md";
+    f.link(&skill(&f, "repo/shared/sessions").join("SKILL.md"), entry);
+    let c = read(&f, "OpenCode", Some(&grant));
+    used(&c, "OpenCode", &format!("~/{entry}"));
+
+    let (f, grant) = repository();
+    let text = r#"{"model":"private/model"}"#;
+    let settings = f.home("repo/shared/sessions/SKILL.md", text);
+    f.link(&settings, "repo/.opencode/opencode.json");
+    let c = read(&f, "OpenCode", Some(&grant));
+    assert!(c.blocked(file(&c, "~/repo/.opencode/opencode.json")));
+}
+
 #[test]
 fn shared_aliases_do_not_override_the_same_skill() {
     let f = Fixture::new();

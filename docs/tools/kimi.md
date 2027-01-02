@@ -194,3 +194,4 @@ The command saves sessions automatically. The first user prompt retains `[Layerg
 | KC-8 | A plugin can use `sessionStart` to load one of its skills automatically when a session starts | Shows this in the plugin's fields without a separate indicator in the skill list |
 | KC-9 | The official documentation places the project's `.kimi-code/mcp.json` at the repository root. The code reads it from the current directory and also reads `.mcp.json` at the repository root. | Follows the source code |
 | KC-10 | Places no size limit on front matter | Reads only the first 4 KiB of the file and marks longer front matter as **Unconfirmed** |
+| KC-11 | Follows links in a project to any location | Reads targets inside the project. Marks entries that lead outside it as **Unconfirmed**. |
