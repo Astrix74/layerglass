@@ -22,7 +22,7 @@ fn reopening_a_rejection_after_a_recurrence_leaves_one_actionable_suggestion() {
     );
     let (place, first) = ready(home, &reviews);
     wait(|| !reviews.busy());
-    reviews.reject(&first, 0).unwrap();
+    reviews.reject(&first, 0, Reach::Project).unwrap();
     *earlier.lock().unwrap() = Some(first.clone());
     let round = |word: &str| {
         reviews.review(request(home, "project", &[word])).unwrap();
@@ -47,6 +47,19 @@ fn reopening_a_rejection_after_a_recurrence_leaves_one_actionable_suggestion() {
         .collect();
     assert_eq!(open.len(), 1, "{open:?}");
     assert_eq!(open[0].len(), 3);
+}
+
+#[test]
+fn a_rejection_keeps_the_scope_that_the_card_showed() {
+    let dir = tempfile::tempdir().unwrap();
+    let home = dir.path();
+    let reviews = open(home, Arc::new(|_, _, _| ok()));
+    let (_, id) = ready(home, &reviews);
+    reviews.reject(&id, 0, Reach::Global).unwrap();
+    let rejected = reviews.suggestion(&id).unwrap();
+    assert_eq!(rejected.status, SuggestionStatus::Rejected);
+    assert_eq!(rejected.recommended, Reach::Project);
+    assert_eq!(rejected.reach, Reach::Global);
 }
 
 #[test]
@@ -143,7 +156,7 @@ fn returning_a_suggestion_leaves_active_and_unfinished_changes_alone() {
         let reviews = open(home, Arc::new(|_, _, _| ok()));
         let (place, id) = ready(home, &reviews);
         wait(|| !reviews.busy());
-        reviews.reject(&id, 0).unwrap();
+        reviews.reject(&id, 0, Reach::Project).unwrap();
         reviews
             .review(request(home, "project", &["second"]))
             .unwrap();

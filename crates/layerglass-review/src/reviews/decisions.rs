@@ -91,15 +91,16 @@ impl Reviews {
         self.work.wake.notify_all();
     }
 
-    /// Rejects a pending suggestion. If two windows act at once, only the first decision takes
-    /// effect.
-    pub fn reject(&self, id: &str, revision: u32) -> Result<(), ReviewError> {
+    /// Rejects a pending suggestion and keeps the scope on the card, so that Results shows the same
+    /// files. If two windows act at once, only the first decision takes effect.
+    pub fn reject(&self, id: &str, revision: u32, reach: Reach) -> Result<(), ReviewError> {
         let _live = self.work.accepting()?;
         self.work.store.write(|book, _| {
             let entry = book.entry(id)?;
             entry.editable(revision)?;
             let s = &mut entry.suggestion;
             s.status = SuggestionStatus::Rejected;
+            s.reach = reach;
             s.updated = now();
             Ok(())
         })?;

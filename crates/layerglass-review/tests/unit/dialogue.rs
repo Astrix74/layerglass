@@ -272,7 +272,7 @@ fn a_late_reply_cannot_overrule_cancellation_or_revoked_access() {
             Err(ReviewError::Busy)
         ));
         assert!(matches!(
-            reviews.reject(&id, shown.revision),
+            reviews.reject(&id, shown.revision, Reach::Project),
             Err(ReviewError::Busy)
         ));
         if revoke {
@@ -328,7 +328,9 @@ fn a_new_global_draft_is_read_only_and_persists_with_masked_text() {
     assert!(record.contains("avoid changing global settings"));
     assert!(!record.contains("synthetic_"));
     assert_eq!(updated.drafts[1].author, DraftAuthor::Tool);
-    reopened.reject(&id, updated.revision).unwrap();
+    reopened
+        .reject(&id, updated.revision, Reach::Project)
+        .unwrap();
     assert_eq!(
         reopened.suggestion(&id).unwrap().status,
         SuggestionStatus::Rejected

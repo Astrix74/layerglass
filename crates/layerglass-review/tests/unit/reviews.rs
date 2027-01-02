@@ -130,7 +130,7 @@ fn two_windows_share_one_decision_and_cancelled_partial_edits_are_undoable() {
         let b = s.spawn(decide);
         assert_ne!(a.join().unwrap().is_ok(), b.join().unwrap().is_ok());
     });
-    assert!(reviews.reject(&id, 0).is_err());
+    assert!(reviews.reject(&id, 0, Reach::Project).is_err());
     wait(|| {
         matches!(
             &reviews.state(&place).suggestions[0].status,
@@ -170,7 +170,7 @@ fn two_windows_share_one_decision_and_cancelled_partial_edits_are_undoable() {
     };
     assert_eq!(reviews.pending(), std::slice::from_ref(&pending));
     let revision = reviews.suggestion(&id).unwrap().revision;
-    reviews.reject(&id, revision).unwrap();
+    reviews.reject(&id, revision, Reach::Project).unwrap();
     assert!(reviews.pending().is_empty());
     reviews.reopen(&id).unwrap();
     assert_eq!(reviews.pending(), [pending]);
@@ -359,7 +359,7 @@ fn suggestions_outside_the_shown_scope_are_counted_by_tool_and_setup() {
         };
         assert_eq!(elsewhere(place), [expected]);
     }
-    reviews.reject(&id, 0).unwrap();
+    reviews.reject(&id, 0, Reach::Project).unwrap();
     assert!(elsewhere(&another).is_empty());
 }
 

@@ -113,6 +113,8 @@ enum Layout {
     static let panelIdealWidth: CGFloat = 480
     /// Leaves room for the proposed files beside the discussion.
     static let discussionWidth: CGFloat = 380
+    /// The margin to the left of even the longest message from the user, which makes the speaker clear.
+    static let bubbleMargin: CGFloat = 72
     static let panelMinWidth: CGFloat = 340
     /// The distance the detail column slides in from the right when it opens.
     static let panelArrival: CGFloat = 24

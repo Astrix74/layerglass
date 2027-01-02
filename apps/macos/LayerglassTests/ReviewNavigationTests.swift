@@ -102,6 +102,16 @@ struct ReviewNavigationTests {
         #expect(model.place.look.discussion == nil)
     }
 
+    @Test func aSentMessageLeavesItsFieldUnlessTheTextHasChanged() {
+        let visits = ImproveVisits(tool: .codex)
+        visits.unsent = ["first": "Use pnpm", "second": "Use pnpm"]
+        visits.sent("Use pnpm", about: "first")
+        #expect(visits.unsent == ["second": "Use pnpm"])
+        visits.unsent["second"] = "Use pnpm here"
+        visits.sent("Use pnpm", about: "second")
+        #expect(visits.unsent == ["second": "Use pnpm here"])
+    }
+
     @Test func aSuggestionCombinedWithAnotherIsReplacedEverywhereInTheHistory() {
         let model = model()
         model.show(.results, suggestion: "old")

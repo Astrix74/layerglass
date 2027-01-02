@@ -29,6 +29,11 @@ final class ImproveVisits {
 
     func isRunning(_ action: ReviewAction, in place: ReviewPlace) -> Bool { running.contains(RunningAction(action, in: place)) }
 
+    /// Clears the field of `suggestion` once its text is sent, unless the user has changed the text since.
+    func sent(_ text: String, about suggestion: String) {
+        if unsent[suggestion] == text { unsent[suggestion] = nil }
+    }
+
     /// Records the end of an action on a suggestion. If the action failed, releases the suggestion's position where the
     /// action began.
     func finish(_ suggestion: String, handled: Bool) {

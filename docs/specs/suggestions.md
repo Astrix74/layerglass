@@ -157,7 +157,7 @@ If there are exactly two options, both have drafts and there's enough room, they
 
 Click **Discuss** to open a side column and start typing. The button counts your messages, for example **Discuss (2)**. A warning icon means the last reply failed. Stopping the tool yourself doesn't trigger this warning. If the tool doesn't support reviews, you can still read an existing discussion.
 
-**Discuss with Claude Code** shows the suggestion title and the whole conversation, oldest first. Your messages align to the right and replies to the left. The column opens at the latest message and follows replies until you scroll up. Replies that produced drafts show their draft numbers. The card beside the column shows the current draft. In a narrow window, or when the column fills the window, it covers the card. The reply that produced the current draft then shows its files and proposed text.
+**Discuss with Claude Code** shows the suggestion title and [the latest messages](reviews.md#drafts-and-versions), oldest first. Your messages align to the right and replies to the left. The column opens at the latest message and follows replies until you scroll up. Replies that produced drafts show their draft numbers. The card beside the column shows the current draft. In a narrow window, or when the column fills the window, it covers the card. The reply that produced the current draft then shows its files and proposed text.
 
 The message field stays at the bottom. You can enter up to 4,000 characters. Press ↩ or click **Send** to send the message. Press ⌥↩ to start a new line. Closing the column with Esc or the close button returns focus to **Discuss**. Unsent text stays available when you reopen the column or leave the page. Opening a quote and going back restores the card and discussion together. Collapsing the card, expanding another or making a decision closes the discussion.
 
@@ -192,7 +192,7 @@ Expand a row and choose what to do next based on its status.
 | **Making changes** | The current action and **Cancel** |
 | **Changed** | Why the tool made the suggestion, what changed (the tool's explanation and each file's diff), **Since this change**, **What you said** and **Undo** |
 | **Couldn't change** | Check the reason and any diffs first. You can retry once you've resolved any unverified changes. If no changes remain, you can return the suggestion directly to the list. |
-| **Rejected** | The reason, **What you said**, **Files to change** and **Return to suggestions** |
+| **Rejected** | The reason, **What you said**, **Files to change** for the scope that the card showed and **Return to suggestions** |
 
 ### After the change
 

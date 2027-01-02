@@ -223,20 +223,15 @@ private struct DialogueComposer: View {
         }
     }
 
-    /// Clears the field only after successful registration so unsent text stays in place.
+    /// Clears the field only after successful registration so unsent text stays in place. The user may have left the
+    /// page by then.
     private func send() {
         guard canSend else { return }
-        let submitted = text
         focused = true
-        model.send(message, about: item, from: reach) {
-            if text == submitted { text = "" }
+        model.send(message, about: item, from: reach) { [visits = model.visits, id = item.id, text] in
+            visits.sent(text, about: id)
         }
     }
-}
-
-private extension Layout {
-    /// The margin reserved on the left even for long user messages, making the speaker clear.
-    static let bubbleMargin: CGFloat = 72
 }
 
 // MARK: - Actions
@@ -276,7 +271,7 @@ extension ImproveModel {
     }
 
     /// Sends a message using the scope on the card when `scope` is `nil`. The tool runs in the background. Calls `sent`
-    /// after registration.
+    /// after registration, even if the window shows another scope by then.
     func send(
         _ message: String, about item: Suggestion, from reach: Reach, scope: DraftScope? = nil, sent: @escaping () -> Void = {}
     ) {
@@ -284,8 +279,8 @@ extension ImproveModel {
         reviews.perform(.dialogue(item.id)) { [id = item.id, revision = item.revision] improve, _ in
             try improve.sendMessage(
                 snapshot: snapshot, suggestion: id, revision: revision, source: reach, scope: scope, message: message)
-        } success: { _ in
-            sent()
+        } finished: { result in
+            if case .success = result { sent() }
         }
     }
 

@@ -194,8 +194,8 @@ private struct OpenSuggestion: View {
             .font(.callout).foregroundStyle(.supportingText)
             Spacer(minLength: 0)
             Button("Reject") {
-                model.handle(item) { [id = item.id, revision = item.revision] improve in
-                    try improve.reject(suggestion: id, revision: revision)
+                model.handle(item) { [id = item.id, revision = item.revision, reach] improve in
+                    try improve.reject(suggestion: id, revision: revision, reach: reach)
                 }
             }
             .accessibilityIdentifier("suggestion:reject")

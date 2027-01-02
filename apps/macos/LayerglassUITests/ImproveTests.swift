@@ -551,6 +551,11 @@ final class ImproveTests: XCTestCase {
         XCTAssertTrue(isSoon { self.element(app, "suggestion:accept").isEnabled })
         XCTAssertFalse(element(app, "suggestion:drafts").exists)
         XCTAssertEqual(try ReviewHome.contents(ReviewHome.project, in: app), before)
+        // Stopping the tool isn't a failure. A reply that doesn't arrive is.
+        XCTAssertFalse(element(app, "suggestion:discuss").label.contains("Failed"))
+        try ReviewHome.setMode("signed-out", in: app)
+        click(app, "suggestion:send")
+        XCTAssertTrue(isSoon { self.element(app, "suggestion:discuss").label.contains("Failed") })
     }
 
     func testEditSwitchAndRestoreDraftsWithoutStartingTheTool() throws {
@@ -717,6 +722,9 @@ final class ImproveTests: XCTestCase {
         shows(app, "No results yet")
         click(app, "improve:sessions")
         review(app)
+        wait(app, suggestion)
+        element(app, "suggestion:reach").radioButtons["All projects"].click()
+        shows(app, ReviewHome.globalChange)
         click(app, "suggestion:reject")
         wait(app, "result:restore")
         click(app, "improve:results")
@@ -731,7 +739,9 @@ final class ImproveTests: XCTestCase {
         filter.radioButtons["Rejected 1"].click()
         wait(app, result)
         click(app, result)
-        shows(app, ReviewHome.change)
+        // The result has the scope that was on the card.
+        for text in ["Missing from the project instructions.", "~/.claude/CLAUDE.md", ReviewHome.globalChange] { shows(app, text) }
+        XCTAssertFalse(app.showing(ReviewHome.change).exists)
         click(app, "result:restore")
         waitForSuggestionAgain(app)
     }
