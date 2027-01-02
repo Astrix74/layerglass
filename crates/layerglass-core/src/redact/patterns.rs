@@ -35,17 +35,18 @@ pub(super) const SECRET_KEY: &str = r"(?:[A-Za-z0-9_.-]*(?:(?i:token|secret|pass
 /// so the extra character doesn't affect masking.
 pub(super) const BEFORE: &str = r"(?:^|[^A-Za-z0-9_.-])";
 
-/// Matches a key followed by a double-quoted value, as in `"OPENAI_API_KEY": "abc-123"` or
+/// Matches a key and the quote that opens its value, as in `"OPENAI_API_KEY": "abc-123"` or
 /// `password = "abc"`. The key may be quoted. A `:` or `=` separates the key and value, with
-/// optional spaces or tabs on either side. The value allows any character except `"`, a backslash,
-/// or a newline. It also allows a backslash followed by any character as an escape, so `\"` stays
-/// in the value. A closing `"` is required.
+/// optional spaces or tabs on either side.
+///
+/// Inside a JSON or TOML string, the quotes follow backslashes, as in the command recorded in the
+/// permission rule `"Bash(env API_KEY=\"abc\" x)"`. JSON in such a string has three before each
+/// quote, and each further level has more. The `slashes` group holds the ones before the value, and
+/// `quoted_value` in `mod.rs` finds where the value ends.
 pub(super) static QUOTED: LazyLock<Pattern> = LazyLock::new(|| Pattern::new(&quoted_source()));
 /// The pattern for [`QUOTED`], also used by [`FIND_SET`].
 fn quoted_source() -> String {
-    format!(
-        r#"(?m){BEFORE}["']?(?P<key>{SECRET_KEY})["']?[ \t]*[:=][ \t]*"(?P<value>(?:[^"\\\n]|\\.)*)""#
-    )
+    format!(r#"(?m){BEFORE}(?P<key>{SECRET_KEY})(?:\\*["'])?[ \t]*[:=][ \t]*(?P<slashes>\\*)""#)
 }
 /// Matches a key followed by a single-quoted value, as in `bearer_token = 'xyz'`. The value allows
 /// any character except `'` or a newline. In YAML, `''` represents an escaped single quote and
@@ -57,17 +58,6 @@ fn single_quoted_source() -> String {
     format!(
         r#"(?m){BEFORE}["']?(?P<key>{SECRET_KEY})["']?[ \t]*[:=][ \t]*'(?P<value>(?:[^'\n]|'')*)'"#
     )
-}
-/// Matches a key and the quote that opens its value inside a JSON or TOML string, as in the command
-/// recorded in the permission rule `"Bash(env API_KEY=\"abc\" x)"`. The key may have quotes too
-/// (`\"password\"`). JSON in such a string has three backslashes before its quotes, and each
-/// further level has more. The `slashes` group holds the ones before the value, and
-/// `escaped_value` in `mod.rs` finds where the value ends.
-pub(super) static ESCAPED_QUOTED: LazyLock<Pattern> =
-    LazyLock::new(|| Pattern::new(&escaped_quoted_source()));
-/// The pattern for [`ESCAPED_QUOTED`], also used by [`FIND_SET`].
-fn escaped_quoted_source() -> String {
-    format!(r#"(?m){BEFORE}(?P<key>{SECRET_KEY})(?:\\*["'])?[ \t]*[:=][ \t]*(?P<slashes>\\+)""#)
 }
 /// Matches a truncated single-quoted value in a string such as `"Bash(env API_KEY='ab:*)"`. The
 /// value starts after `'`, contains no quotes, and ends just before the closing `"` or the end of
@@ -138,14 +128,16 @@ pub(super) static HEADER: LazyLock<Pattern> = LazyLock::new(|| Pattern::new(&hea
 fn header_source() -> String {
     r#"(?m)(?:["'`]|\#[ \t]*)(?P<key>(?i:cookie|set-cookie|authorization|proxy-authorization))[ \t]*:[ \t]*(?P<value>[^\s"'`\\][^"'`\n\\]*)"#.to_owned()
 }
-/// Matches the value of a command flag whose name suggests a secret, as in `curl --token abc`.
-/// Quoted values can contain spaces. The flag appears at the start of a line or after whitespace, a
-/// quote, or `(`. It starts with one or two `-` characters. At least one space or tab separates the
-/// flag from a value in one of three forms.
+/// A character that a backslash keeps in an unquoted word of a command. `\n`, `\r` and `\t` are
+/// whitespace in the JSON string around the command.
+const ESCAPED: &str = r#"\\[^\s"nrt]"#;
+/// Matches a command flag whose name suggests a secret and its value, as in `curl --token abc`. The
+/// flag appears at the start of a line or after whitespace, a quote, or `(`. It starts with one or
+/// two `-` characters. At least one space or tab separates the flag from a value in one of three
+/// forms.
 ///
-/// - `double` matches a double-quoted value up to the next quote or backslash. Backslashes can
-///   precede the opening quote, as in a command inside nested JSON. An even number of them ends the
-///   string instead.
+/// - `slashes` matches the backslashes before the quote that opens a double-quoted value, as in
+///   [`QUOTED`].
 /// - `single` matches a single-quoted value up to the next single quote.
 /// - `value` matches one unquoted word. It can't start with `-`, so the second flag in `--password
 ///   --other` counts as a separate argument.
@@ -153,7 +145,7 @@ pub(super) static FLAG: LazyLock<Pattern> = LazyLock::new(|| Pattern::new(&flag_
 /// The pattern for [`FLAG`], also used by [`FIND_SET`].
 fn flag_source() -> String {
     format!(
-        r#"(?m)(?:^|[\s"'(])--?(?P<key>{SECRET_KEY})[ \t]+(?:(?:(?:\\\\)*\\)?"(?P<double>[^"\\\n]*)|'(?P<single>[^'\n]*)|(?P<value>[^\s"'\\<>-][^\s"'\\<>]*))"#
+        r#"(?m)(?:^|[\s"'(])--?(?P<key>{SECRET_KEY})[ \t]+(?:(?P<slashes>\\*)"|'(?P<single>[^'\n]*)|(?P<value>(?:[^\s"'\\<>-]|{ESCAPED})(?:[^\s"'\\<>]|{ESCAPED})*))"#
     )
 }
 /// Reads from the domain name because defaults write can omit the type. A plutil fragment may
@@ -183,14 +175,15 @@ pub(super) static CURL: LazyLock<Pattern> = LazyLock::new(|| Pattern::new(&curl_
 fn curl_source() -> String {
     r"(?-u:\b)curl(?-u:\b)(?:\\\r?\n|[^\n])*".to_owned()
 }
-/// Matches `curl` credential options such as `-u me:abc` and `--user "me:abc"`, or `-U` and
-/// `--proxy-user` for a proxy. The password follows the colon. Values take the same three forms as
-/// in [`FLAG`]. A short option can combine with others, as in `-su`, or take a value immediately
-/// after it. See <https://curl.se/docs/manpage.html#-u>.
+/// Matches `curl` credential options such as `-u me:abc` and `-u me:"abc"`, or `-U` and
+/// `--proxy-user` for a proxy. The password follows the colon and takes the same three forms as in
+/// [`FLAG`]. If the quotes include the user name, as in `--user "me:abc"`, the `account` group holds
+/// the backslashes before them instead. A short option can combine with others, as in `-su`, or take
+/// a value immediately after it. See <https://curl.se/docs/manpage.html#-u>.
 pub(super) static CURL_USER: LazyLock<Pattern> = LazyLock::new(|| {
-    Pattern::new(
-        r#"[\s"']-(?:[A-Za-z]*[uU]|-user|-proxy-user)(?:[ \t]+|=)?(?:(?:(?:\\\\)*\\)?"[^\s:"\\]*:(?P<double>[^"\\\n]+)|'[^\s:']*:(?P<single>[^'\n]+)|[^\s:"'\\]*:(?P<value>[^\s"'\\]+))"#,
-    )
+    Pattern::new(&format!(
+        r#"[\s"']-(?:[A-Za-z]*[uU]|-user|-proxy-user)(?:[ \t]+|=)?(?:(?P<account>\\*)"|'[^\s:']*:(?P<single>[^'\n]+)|(?:[^\s:"'\\]|{ESCAPED})*:(?:(?P<slashes>\\*)"|'(?P<quoted>[^'\n]+)|(?P<value>(?:[^\s"'\\]|{ESCAPED})+)))"#
+    ))
 });
 /// Recognizes API keys starting with `sk-`, such as those from OpenAI and Anthropic. Words such as
 /// `task` end in the same letters, so `harmless::sk_key` checks each match.
@@ -318,34 +311,32 @@ pub(super) mod place {
     pub(in crate::redact) const SINGLE_QUOTED: usize = 1;
     /// [`super::CUT_SINGLE_QUOTED`].
     pub(in crate::redact) const CUT_SINGLE_QUOTED: usize = 2;
-    /// [`super::ESCAPED_QUOTED`].
-    pub(in crate::redact) const ESCAPED_QUOTED: usize = 3;
     /// [`super::BARE`].
-    pub(in crate::redact) const BARE: usize = 4;
+    pub(in crate::redact) const BARE: usize = 3;
     /// [`super::WHOLE_LINE`].
-    pub(in crate::redact) const WHOLE_LINE: usize = 5;
+    pub(in crate::redact) const WHOLE_LINE: usize = 4;
     /// [`super::HEADER`].
-    pub(in crate::redact) const HEADER: usize = 6;
+    pub(in crate::redact) const HEADER: usize = 5;
     /// [`super::FLAG`].
-    pub(in crate::redact) const FLAG: usize = 7;
+    pub(in crate::redact) const FLAG: usize = 6;
     /// [`super::URL_PASSWORD`].
-    pub(in crate::redact) const URL_PASSWORD: usize = 8;
+    pub(in crate::redact) const URL_PASSWORD: usize = 7;
     /// [`super::SCHEME`].
-    pub(in crate::redact) const SCHEME: usize = 9;
+    pub(in crate::redact) const SCHEME: usize = 8;
     /// [`super::TOKENS`].
-    pub(in crate::redact) const TOKENS: usize = 10;
+    pub(in crate::redact) const TOKENS: usize = 9;
     /// [`super::PEM_BEGIN`].
-    pub(in crate::redact) const PEM_BEGIN: usize = 11;
+    pub(in crate::redact) const PEM_BEGIN: usize = 10;
     /// [`super::REFERENCE_DEFAULT`].
-    pub(in crate::redact) const REFERENCE_DEFAULT: usize = 12;
+    pub(in crate::redact) const REFERENCE_DEFAULT: usize = 11;
     /// [`super::YAML_VALUE`].
-    pub(in crate::redact) const YAML_VALUE: usize = 13;
+    pub(in crate::redact) const YAML_VALUE: usize = 12;
     /// [`super::CURL`].
-    pub(in crate::redact) const CURL: usize = 14;
+    pub(in crate::redact) const CURL: usize = 13;
     /// A command that writes to a plist.
-    pub(in crate::redact) const PLIST_WRITE: usize = 15;
+    pub(in crate::redact) const PLIST_WRITE: usize = 14;
     /// [`super::SK_KEY`].
-    pub(in crate::redact) const SK_KEY: usize = 16;
+    pub(in crate::redact) const SK_KEY: usize = 15;
 }
 
 /// The cache limit for [`FIND_SET`] scans. With over a dozen patterns combined, the default 2 MiB
@@ -364,7 +355,6 @@ pub(super) static FIND_SET: LazyLock<Patterns> = LazyLock::new(|| {
             quoted_source(),
             single_quoted_source(),
             cut_single_quoted_source(),
-            escaped_quoted_source(),
             bare_source(),
             whole_line_source(),
             header_source(),

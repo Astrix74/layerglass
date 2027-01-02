@@ -62,8 +62,8 @@ use harmless::{harmless, looks_encoded, plainly_not_a_secret_argument, sk_key};
 use json::in_json;
 use pattern::{Captures, Pattern, Present};
 use patterns::{
-    BARE, CURL, CURL_USER, CUT_SINGLE_QUOTED, ESCAPED_QUOTED, FIND_SET, FLAG, HEADER, PEM_BEGIN,
-    PEM_END, QUOTED, SCHEME, SINGLE_QUOTED, SK_KEY, TOKENS, URL_PASSWORD, WHOLE_LINE, place,
+    BARE, CURL, CURL_USER, CUT_SINGLE_QUOTED, FIND_SET, FLAG, HEADER, PEM_BEGIN, PEM_END, QUOTED,
+    SCHEME, SINGLE_QUOTED, SK_KEY, TOKENS, URL_PASSWORD, WHOLE_LINE, place,
 };
 
 /// The same mask hides every value so its original length stays private.
@@ -156,9 +156,8 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
         return merge(found);
     }
     // Each key-value pattern has `key` and `value` groups. Count only values that fail the
-    // `harmless` check. `&*QUOTED` dereferences first.
+    // `harmless` check. `&*BARE` dereferences first.
     for (at, pattern) in [
-        (place::QUOTED, &*QUOTED),
         (place::SINGLE_QUOTED, &*SINGLE_QUOTED),
         (place::CUT_SINGLE_QUOTED, &*CUT_SINGLE_QUOTED),
         (place::BARE, &*BARE),
@@ -183,14 +182,8 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
             }
         }
     }
-    for caps in captures_if(&present, place::ESCAPED_QUOTED, &ESCAPED_QUOTED, text) {
-        if let (Some(key), Some(slashes)) = (caps.name("key"), caps.name("slashes"))
-            && let Some(value) = escaped_value(text, slashes.range)
-            && !text[..key.range.start].ends_with("${")
-            && !harmless(key.text, &text[value.clone()])
-        {
-            found.push(value);
-        }
+    if present.has(place::QUOTED) {
+        quoted_fields(text, &mut found);
     }
     if let Some(yaml_containers) = yaml_containers
         && present.has(place::YAML_VALUE)
@@ -204,14 +197,17 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
     }
     // Only one of the three capture groups matches the value after a flag each time.
     for caps in captures_if(&present, place::FLAG, &FLAG, text) {
-        let argument = caps
-            .name("double")
-            .or_else(|| caps.name("single"))
-            .or_else(|| caps.name("value"));
+        let argument = match caps.name("slashes") {
+            Some(slashes) => quoted_value(text, slashes.range),
+            None => caps
+                .name("single")
+                .or_else(|| caps.name("value"))
+                .map(|value| value.range),
+        };
         if let (Some(key), Some(value)) = (caps.name("key"), argument)
-            && !plainly_not_a_secret_argument(key.text, value.text)
+            && !plainly_not_a_secret_argument(key.text, &text[value.clone()])
         {
-            found.push(value.range);
+            found.push(value);
         }
     }
     // Treat a URL password as the value of a `password` key so references such as `${TOKEN}` stay
@@ -223,27 +219,15 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
             found.push(value.range);
         }
     }
-    // Find the password after the colon in a `curl` account argument. One command can supply both
-    // server and proxy accounts.
     for curl in captures_if(&present, place::CURL, &CURL, text) {
-        let Some(command) = curl.whole() else {
-            continue;
-        };
-        // The search goes on inside each value, because a quote that nothing closes can reach into
-        // the next option.
-        let mut at = 0;
-        while let Some(caps) = CURL_USER.captures_at(command.text, at) {
-            let password = ["double", "single", "value"]
-                .into_iter()
-                .find_map(|name| caps.name(name));
-            let Some(value) = password else {
-                break;
-            };
-            at = value.range.start;
-            if !harmless("password", value.text) {
-                let start = command.range.start;
-                found.push(start + value.range.start..start + value.range.end);
-            }
+        if let Some(command) = curl.whole() {
+            let passwords = curl_passwords(command.text);
+            let start = command.range.start;
+            found.extend(
+                passwords
+                    .into_iter()
+                    .map(|r| start + r.start..start + r.end),
+            );
         }
     }
     for caps in captures_if(&present, place::SCHEME, &SCHEME, text) {
@@ -273,14 +257,81 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
     merge(found)
 }
 
-/// Returns the value that an escaped quote opens. `slashes` is the range of the backslashes before
+/// Finds the double-quoted values of sensitive keys.
+fn quoted_fields(text: &str, found: &mut Vec<Range<usize>>) {
+    // The search goes on at the quote, because a value can start with another key.
+    let mut at = 0;
+    while let Some(caps) = QUOTED.captures_at(text, at)
+        && let (Some(key), Some(slashes)) = (caps.name("key"), caps.name("slashes"))
+    {
+        at = slashes.range.end;
+        // If nothing closes the quote, either the value is cut or the quote itself closes a string
+        // that ends with a name, as in `"#token="`.
+        let opens = |value: &Range<usize>| {
+            at > slashes.range.start
+                || text[value.end..].starts_with('"')
+                || !inside_a_string(text, at)
+        };
+        if let Some(value) = quoted_value(text, slashes.range.clone())
+            && opens(&value)
+            && !text[..key.range.start].ends_with("${")
+            && !harmless(key.text, &text[value.clone()])
+        {
+            found.push(value);
+        }
+    }
+}
+
+/// Checks whether a string is still open at byte `at`, judging by the quotes before it on its line.
+fn inside_a_string(text: &str, at: usize) -> bool {
+    let line = text[..at].rfind('\n').map_or(0, |end| end + 1);
+    let (mut open, mut escaped) = (false, false);
+    for byte in text[line..at].bytes() {
+        open ^= byte == b'"' && !escaped;
+        escaped = byte == b'\\' && !escaped;
+    }
+    open
+}
+
+/// Returns the passwords after the colon in the account arguments of a `curl` command. One command
+/// can supply both server and proxy accounts.
+fn curl_passwords(command: &str) -> Vec<Range<usize>> {
+    let mut found = Vec::new();
+    // The search goes on inside each password, because a quote that nothing closes can reach into
+    // the next option.
+    let mut at = 0;
+    while let Some(caps) = CURL_USER.captures_at(command, at) {
+        let Some(option) = caps.whole() else { break };
+        let password = if let Some(slashes) = caps.name("account") {
+            quoted_value(command, slashes.range).and_then(|account| {
+                let (user, _) = command[account.clone()].split_once(':')?;
+                let password = account.start + user.len() + 1..account.end;
+                (!user.contains(char::is_whitespace)).then_some(password)
+            })
+        } else if let Some(slashes) = caps.name("slashes") {
+            quoted_value(command, slashes.range)
+        } else {
+            let value = ["single", "quoted", "value"]
+                .into_iter()
+                .find_map(|name| caps.name(name));
+            value.map(|value| value.range)
+        };
+        at = password
+            .as_ref()
+            .map_or(option.range.end, |password| password.start);
+        found.extend(password.filter(|password| !harmless("password", &command[password.clone()])));
+    }
+    found
+}
+
+/// Returns the value that a double quote opens. `slashes` is the range of the backslashes before
 /// that quote. Nested JSON doubles the backslashes at each level and adds one for the quote, so
-/// their number is 1, 3, 7 and so on. Any other number belongs to a string that ends there.
+/// their number is 0, 1, 3, 7 and so on. Any other number belongs to a string that ends there.
 ///
 /// A quote inside the value has one more level of backslashes than the quotes around it, and a
 /// backslash that the value ends with adds a full set of its own. Every other quote ends the value,
 /// and so does the end of the line.
-fn escaped_value(text: &str, slashes: Range<usize>) -> Option<Range<usize>> {
+fn quoted_value(text: &str, slashes: Range<usize>) -> Option<Range<usize>> {
     let (start, slashes) = (slashes.end + 1, slashes.len());
     if !(slashes + 1).is_power_of_two() {
         return None;

@@ -84,18 +84,27 @@ fn finds_a_value_in_escaped_quotes_inside_a_string() {
     assert_eq!(mask(r#"TOKEN=\"abc\""#), r#"TOKEN=\"••••••••\""#);
 }
 
+/// Writes text the way a JSON string holds it. Each level puts a backslash before every quote and
+/// backslash of the one inside it.
+fn nest(text: &str) -> String {
+    text.replace('\\', r"\\").replace('"', r#"\""#)
+}
+
+/// Checks that only `value` is masked in `text`, and the same after nesting both up to four times.
+fn assert_found_at_any_depth(text: &str, value: &str) {
+    let (mut text, mut value) = (text.to_owned(), value.to_owned());
+    for depth in 0..5 {
+        assert_eq!(secrets(&text), [value.as_str()], "depth {depth}: {text}");
+        (text, value) = (nest(&text), nest(&value));
+    }
+}
+
 #[test]
 fn finds_a_field_at_any_depth_of_nested_json() {
-    // Each level puts a backslash before every quote and backslash of the one inside it.
-    let nest = |json: &str| json.replace('\\', r"\\").replace('"', r#"\""#);
     let field = |value: &str| format!(r#"{{"password":"{value}","next":"stays"}}"#);
     // The second password contains a quote, and the third ends with a backslash.
     for password in ["hunter2", r#"ab\"cd"#, r"ab\\"] {
-        let (mut text, mut value) = (field(password), password.to_owned());
-        for depth in 0..5 {
-            assert_eq!(secrets(&text), [value.as_str()], "depth {depth}: {text}");
-            (text, value) = (nest(&text), nest(&value));
-        }
+        assert_found_at_any_depth(&field(password), password);
     }
     // A reference stays visible.
     assert!(secrets(&nest(&nest(&field("$DB_PASSWORD")))).is_empty());
@@ -109,15 +118,53 @@ fn finds_a_field_at_any_depth_of_nested_json() {
         secrets(r#"{\"log\":\"{\\\"password\\\":\\\"hunter2\",\"next\":\"stays\"}"#),
         ["hunter2"]
     );
+    // The first value ends at the quote that opens the second.
+    assert_eq!(
+        secrets(r#"API_KEY=\"password: "hunter2"\""#),
+        ["password: ", "hunter2"]
+    );
 }
 
 #[test]
-fn finds_a_flags_argument_in_nested_strings() {
-    for quote in [r#"\""#, r#"\\\""#, r#"\\\\\\\""#] {
-        let token = format!("x --token {quote}dev only{quote} y");
-        assert_eq!(secrets(&token), ["dev only"], "{token}");
-        let login = format!("curl -u {quote}me:dev only{quote} https://x");
-        assert_eq!(secrets(&login), ["dev only"], "{login}");
+fn finds_the_whole_argument_of_a_command_at_any_depth() {
+    for (command, value) in [
+        (r#"x --token "dev only" y"#, "dev only"),
+        (r#"x --token "ab\"cd" y"#, r#"ab\"cd"#),
+        (r#"mysql --password "pa\$\$w0rd" shop"#, r"pa\$\$w0rd"),
+        (r"mysql --password pa\$\$w0rd shop", r"pa\$\$w0rd"),
+        (r#"curl -u "me:dev only" https://x"#, "dev only"),
+        (r#"curl -u "me:pa\$\$w0rd" https://x"#, r"pa\$\$w0rd"),
+        (r"curl -u me:pa\$\$w0rd https://x", r"pa\$\$w0rd"),
+        (r#"curl -u me:"dev only" https://x"#, "dev only"),
+        (r"curl -u me:'dev only' https://x", "dev only"),
+        // The user name can have a domain.
+        (r#"curl -u "SHOP\me:hunter2" https://x"#, "hunter2"),
+        (r"curl -u SHOP\\me:hunter2 https://x", "hunter2"),
+    ] {
+        assert_found_at_any_depth(command, value);
+    }
+    // A word ends at the line break that a JSON string holds.
+    assert_eq!(secrets(r#"{"run":"x --token abc\nexport A=1"}"#), ["abc"]);
+}
+
+#[test]
+fn a_quoted_value_that_is_cut_ends_with_its_line() {
+    for start in [
+        r#"export API_KEY=""#,
+        r#"{"user":"me","password":""#,
+        r#"{"log":"{\"password\":\""#,
+        r#"x --token ""#,
+        r#"curl -u "me:"#,
+    ] {
+        let text = format!("{start}dev only \\\nthe next line");
+        assert_eq!(secrets(&text), [r"dev only \"], "{text}");
+    }
+    // This quote closes a string that ends with a name.
+    for text in [
+        r#"await page.goto("/login#token=")"#,
+        r#"grep -n "a\"b\|API_KEY=" ~/shop/.env.example"#,
+    ] {
+        assert!(secrets(text).is_empty(), "{text}");
     }
 }
 
