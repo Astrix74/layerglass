@@ -1,4 +1,4 @@
-use super::{KEPT, changed_lines, gist, keep, line, masked, paragraph, start};
+use super::{KEPT, RUN, changed_lines, gist, keep, line, masked, paragraph, start};
 use crate::redact::{find, mask};
 
 #[test]
@@ -76,6 +76,14 @@ fn a_long_value_stays_hidden_however_far_its_quotes_are_from_the_cut() {
     }
     let text = format!("{} pass=\"x {long}\" and more", ".".repeat(KEPT - 9));
     assert!(!keep(&text).contains('x'));
+
+    // The longest value that doesn't count as data, followed by quotes of different lengths.
+    for quote in ["\"", "\\\""] {
+        let open = format!("{quote}pass{quote}: {quote}");
+        let text = format!("{open}a1 {}{quote} and more", "y".repeat(RUN));
+        let shown = masked(&text, open.len() + 3);
+        assert!(!shown.contains("a1"), "{shown}");
+    }
 }
 
 #[test]

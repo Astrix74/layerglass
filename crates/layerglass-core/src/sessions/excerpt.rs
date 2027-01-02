@@ -22,6 +22,9 @@ pub(crate) fn keep(text: &str) -> Box<str> {
 /// credentials. A value that goes on for longer after a cut counts as data too.
 const RUN: usize = 16 * 1024;
 
+/// Room for the quote that closes the longest value. It can have several escapes in front of it.
+const QUOTE: usize = 16;
+
 /// Masks the text and keeps what its first `limit` bytes become. The text after the cut can show
 /// that a value before it is a secret, as the closing quote of a password does, so masking comes
 /// first.
@@ -31,7 +34,7 @@ pub(crate) fn masked(text: &str, limit: usize) -> String {
         return redact::mask(text);
     }
     let kept = whole_values(head, &text[head.len()..]);
-    let (read, _) = start(text, head.len() + RUN);
+    let (read, _) = start(text, head.len() + RUN + QUOTE);
     let mut shown = redact::mask_start(read, kept.len());
     if kept.len() < head.len() {
         shown.push('…');
