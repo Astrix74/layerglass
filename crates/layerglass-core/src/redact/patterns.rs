@@ -128,9 +128,9 @@ pub(super) static HEADER: LazyLock<Pattern> = LazyLock::new(|| Pattern::new(&hea
 fn header_source() -> String {
     r#"(?m)(?:["'`]|\#[ \t]*)(?P<key>(?i:cookie|set-cookie|authorization|proxy-authorization))[ \t]*:[ \t]*(?P<value>[^\s"'`\\][^"'`\n\\]*)"#.to_owned()
 }
-/// A character that a backslash keeps in an unquoted word of a command. `\n`, `\r` and `\t` are
-/// whitespace in the JSON string around the command.
-const ESCAPED: &str = r#"\\[^\s"nrt]"#;
+/// A character that a backslash keeps in an unquoted word of a command. In a JSON string around the
+/// command, `\n`, `\r` and `\t` are whitespace. Deeper levels put more backslashes before each.
+const ESCAPED: &str = r#"\\+[^\s"nrt\\]"#;
 /// Matches a command flag whose name suggests a secret and its value, as in `curl --token abc`. The
 /// flag appears at the start of a line or after whitespace, a quote, or `(`. It starts with one or
 /// two `-` characters. At least one space or tab separates the flag from a value in one of three

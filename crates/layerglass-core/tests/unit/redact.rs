@@ -87,7 +87,9 @@ fn finds_a_value_in_escaped_quotes_inside_a_string() {
 /// Writes text the way a JSON string holds it. Each level puts a backslash before every quote and
 /// backslash of the one inside it.
 fn nest(text: &str) -> String {
-    text.replace('\\', r"\\").replace('"', r#"\""#)
+    text.replace('\\', r"\\")
+        .replace('"', r#"\""#)
+        .replace('\n', r"\n")
 }
 
 /// Checks that only `value` is masked in `text`, and the same after nesting both up to four times.
@@ -137,14 +139,33 @@ fn finds_the_whole_argument_of_a_command_at_any_depth() {
         (r"curl -u me:pa\$\$w0rd https://x", r"pa\$\$w0rd"),
         (r#"curl -u me:"dev only" https://x"#, "dev only"),
         (r"curl -u me:'dev only' https://x", "dev only"),
+        // An unquoted word ends with its line.
+        ("x --token abc\necho OK", "abc"),
+        ("curl -u me:abc\necho OK", "abc"),
         // The user name can have a domain.
         (r#"curl -u "SHOP\me:hunter2" https://x"#, "hunter2"),
         (r"curl -u SHOP\\me:hunter2 https://x", "hunter2"),
     ] {
         assert_found_at_any_depth(command, value);
     }
-    // A word ends at the line break that a JSON string holds.
-    assert_eq!(secrets(r#"{"run":"x --token abc\nexport A=1"}"#), ["abc"]);
+}
+
+#[test]
+fn a_quote_that_ends_a_value_opens_another_only_if_a_value_follows() {
+    for (text, value) in [
+        (
+            r#"password="abc token=" status=200 user="Ada""#,
+            "abc token=",
+        ),
+        (r#"API_KEY="token=" echo "done""#, "token="),
+        (r#"{"password":"token=","next":"ok"}"#, "token="),
+        (r#"{\"password\":\"token=\",\"next\":\"ok\"}"#, "token="),
+    ] {
+        assert_eq!(secrets(text), [value], "{text}");
+    }
+    // The first string ends with a name, so the search mistakes its last quote for an opening one.
+    let text = r#"goto("/login#token=") password="hunter2""#;
+    assert!(secrets(text).contains(&"hunter2"), "{text}");
 }
 
 #[test]
