@@ -1215,6 +1215,20 @@ fn a_sentence_can_mention_a_plist_write_before_it_shows_one() {
 }
 
 #[test]
+fn a_plist_write_in_the_arguments_of_another_hides_its_value() {
+    let long = "x ".repeat(1_000);
+    for text in [
+        "defaults write 'defaults write a pass sampleA' pass sampleB",
+        "使用defaults write 'defaults write a pass sampleA' pass sampleB",
+        "defaults write demo note 'defaults write a pass sampleA'",
+        &format!("defaults write 'defaults write a pass sampleA {long}' pass sampleB"),
+    ] {
+        let shown = mask(text);
+        assert!(!shown.contains("sample"), "{shown}");
+    }
+}
+
+#[test]
 fn plist_long_quoted_values_are_scanned_once() {
     let start = std::time::Instant::now();
     let many = r#""a"'b'\ "#.repeat(100_000);
@@ -1228,6 +1242,7 @@ fn plist_long_quoted_values_are_scanned_once() {
     // Each of these commands opens a quote that the later ones don't close.
     find(&r#"defaults write '"\'" "#.repeat(50_000));
     find(&r#"defaults write demo '"\'" "#.repeat(40_000));
+    find(&"defaults write \\''\n".repeat(50_000));
     let items = format!(
         "'password' => [{}], 'mode' => 'visible'",
         "'sampleA', ".repeat(35_000)
