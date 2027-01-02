@@ -6,7 +6,12 @@ use std::ops::Range;
 use super::patterns::{ENV_REF, PLIST_WRITE, SECRET_NAME};
 use super::{line_by_line, plainly_not_a_secret_argument, plist_print::unquote};
 
-/// Scans each argument only once, even if it contains another command pattern.
+/// The number of bytes that the arguments of a command without a secret can take before the search
+/// goes on after them instead of inside them. This keeps long text with unclosed quotes fast.
+const ARGUMENTS: usize = 1024;
+
+/// Scans each argument only once, even if it contains another command pattern. A sentence can
+/// mention the command before it shows one, so arguments count only if they hide something.
 pub(super) fn find(text: &str, out: &mut Vec<Range<usize>>) {
     let mut at = 0;
     let mut quotes = Quotes::default();
@@ -14,10 +19,11 @@ pub(super) fn find(text: &str, out: &mut Vec<Range<usize>>) {
         let Some(start) = caps.whole() else {
             continue;
         };
-        if start.range.start < at {
+        if start.range.end <= at {
             continue;
         }
         let outer = quotes.at(text, start.range.start);
+        let hidden = out.len();
         at = start.range.end;
         if let Some(key) = caps.name("key") {
             if let Some(value) = word(text, &mut at, outer) {
@@ -25,6 +31,9 @@ pub(super) fn find(text: &str, out: &mut Vec<Range<usize>>) {
             }
         } else {
             defaults(text, &mut at, outer, out);
+        }
+        if out.len() == hidden && at - start.range.end <= ARGUMENTS {
+            at = start.range.end;
         }
     }
 }

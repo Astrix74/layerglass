@@ -1,6 +1,11 @@
 //! Regular expressions and word lists that help `redact/mod.rs` identify secrets in text and locate
 //! the ranges to mask. Patterns match one line at a time. The `key` group marks the field name and
 //! `value` marks the value to mask.
+//!
+//! Word boundaries are ASCII, written `(?-u:\b)`. With a Unicode boundary, the fast engine gives up
+//! at the first character outside ASCII, and a search through Chinese text takes hundreds of times
+//! longer. See `unicode_word_boundary` in
+//! <https://docs.rs/regex-automata/latest/regex_automata/hybrid/dfa/struct.Config.html>.
 
 use std::sync::LazyLock;
 
@@ -159,7 +164,7 @@ pub(super) static PLIST_WRITE: LazyLock<Pattern> =
 /// Matches the start of a write command. The argument scan determines the value boundaries.
 fn plist_write_source() -> String {
     format!(
-        r#"\bdefaults[ \t]+(?:-currentHost[ \t]+)?write[ \t]+|{BEFORE}(?P<key>{SECRET_KEY})\\?["']?[ \t]+-(?:string|data|json|xml|integer|float|bool|date)[ \t]+"#
+        r#"(?-u:\b)defaults[ \t]+(?:-currentHost[ \t]+)?write[ \t]+|{BEFORE}(?P<key>{SECRET_KEY})\\?["']?[ \t]+-(?:string|data|json|xml|integer|float|bool|date)[ \t]+"#
     )
 }
 /// Matches a password in a URL such as `https://me:abc@example.com`. The pattern starts with the
@@ -177,7 +182,7 @@ fn url_password_source() -> String {
 pub(super) static CURL: LazyLock<Pattern> = LazyLock::new(|| Pattern::new(&curl_source()));
 /// The pattern for [`CURL`], also used by [`FIND_SET`].
 fn curl_source() -> String {
-    r"\bcurl\b(?:\\\r?\n|[^\n])*".to_owned()
+    r"(?-u:\b)curl(?-u:\b)(?:\\\r?\n|[^\n])*".to_owned()
 }
 /// Matches `curl` credential options such as `-u me:abc` and `--user "me:abc"`, or `-U` and
 /// `--proxy-user` for a proxy. The password follows the colon. Values take the same three forms as
