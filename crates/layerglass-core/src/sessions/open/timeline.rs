@@ -222,7 +222,7 @@ impl Session {
     pub(super) fn step_title(&self, step: &Step) -> String {
         let title = mask(&self.shorter(&step.title));
         match step.kind {
-            StepKind::Reply => excerpt::line(excerpt::gist(&title), TITLE),
+            StepKind::Reply => excerpt::line(&excerpt::gist(&title), TITLE),
             _ => excerpt::line(&title, TITLE),
         }
     }
