@@ -771,6 +771,14 @@ fn a_curl_account_hides_only_its_password() {
         secrets("curl --proxy-user p:abc -u me:def https://a.example"),
         ["abc", "def"]
     );
+    // Nothing closes the quote in the first command.
+    for text in [
+        "先看curl -u 'me:x 的写法，再运行 curl -u 'me:sample one' https://a.example",
+        "先看curl -u \"me:x 的写法，再运行 curl -u 'me:sample one' https://a.example",
+        "使用curl -u 'me:curl -u \"me:sample one\" https://a.example' https://b.example",
+    ] {
+        assert!(!mask(text).contains("sample"), "{}", mask(text));
+    }
     for command in [
         "curl -u me:$PASSWORD https://a.example",
         "curl --url https://a.example:8080/x",
@@ -1239,6 +1247,7 @@ fn plist_long_quoted_values_are_scanned_once() {
     assert!(!shown.contains("sampleB") && shown.contains("dark"));
     let commands = "sh -c 'defaults write com.x apiKey sampleA'; ".repeat(12_000);
     assert!(mask(&commands) == commands.replace("sampleA", super::MASK));
+    find(&r#"curl -u 'me:a -u "me:b -u me:c "#.repeat(40_000));
     // Each of these commands opens a quote that the later ones don't close.
     find(&r#"defaults write '"\'" "#.repeat(50_000));
     find(&r#"defaults write demo '"\'" "#.repeat(40_000));
