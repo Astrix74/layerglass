@@ -81,6 +81,27 @@ struct ReviewNavigationTests {
         #expect(model.place.look == ImproveLook())
     }
 
+    @Test func aDiscussionBelongsToOneExpandedSuggestionInHistory() {
+        let model = model()
+        model.show(.suggestions, suggestion: "first")
+        model.look { $0.discussion = "first" }
+        model.open("one", turn: 1)
+        #expect(model.place.look.discussion == nil)
+        model.move(by: -1)
+        #expect(model.place.look.discussion == "first")
+        model.expand("second")
+        #expect(model.place.look.discussion == nil)
+        model.look { $0.discussion = "second" }
+        model.expand(nil)
+        #expect(model.place.look.discussion == nil)
+        model.expand("first")
+        model.look {
+            $0.discussion = "first"
+            $0.handle("first")
+        }
+        #expect(model.place.look.discussion == nil)
+    }
+
     @Test func aSuggestionCombinedWithAnotherIsReplacedEverywhereInTheHistory() {
         let model = model()
         model.show(.results, suggestion: "old")

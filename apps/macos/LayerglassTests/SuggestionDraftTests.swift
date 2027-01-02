@@ -58,19 +58,15 @@ struct SuggestionDraftTests {
         #expect(item.scopes(in: Self.rows, drafting: true).map(\.source) == [.shown, .tool])
     }
 
-    @Test func theDraftFollowsTheMessageThatProducedIt() {
+    @Test func onlyTheLatestUnsuccessfulReplyNeedsAWarning() {
         var item = Self.global()
-        #expect(item.timeline(recent: 3) == [.draft])
-        item.turns = [Self.turn(1, sent: 2), Self.turn(2, sent: 8)]
-        #expect(item.timeline(recent: nil) == [.draft, .turn(1), .turn(2)])
-        item.drafts.append(Self.draft(2, .tool, created: 5, project: Self.shop))
-        #expect(item.timeline(recent: nil) == [.turn(1), .draft, .turn(2)])
-        item.drafts.append(Self.draft(3, .user, created: 9, project: Self.shop))
-        #expect(item.timeline(recent: nil) == [.turn(1), .turn(2), .draft])
-        // The draft stays visible when earlier messages are collapsed.
-        #expect(item.timeline(recent: 1) == [.turn(2), .draft])
-        item.drafts = [Self.draft(1, .review, created: 1, global: true)]
-        #expect(item.timeline(recent: 1) == [.draft, .turn(2)])
+        #expect(!item.replyFailed)
+        item.turns = [Self.turn(1, sent: 1, .failed(reason: .offline, detail: ""))]
+        #expect(item.replyFailed)
+        item.turns.append(Self.turn(2, sent: 2, .failed(reason: .cancelled, detail: "")))
+        #expect(!item.replyFailed)
+        item.turns.append(Self.turn(3, sent: 3))
+        #expect(!item.replyFailed)
     }
 
     @Test func sendingAFailedMessageAgainShowsItOnce() {

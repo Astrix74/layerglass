@@ -63,11 +63,10 @@ extension Suggestion {
         }
     }
 
-    /// Orders the conversation and current draft chronologically, placing a new draft after the message that prompted
-    /// it.
-    enum Moment: Hashable {
-        case turn(UInt32)
-        case draft
+    /// The Discuss button warns about a failed reply until another message takes its place.
+    var replyFailed: Bool {
+        guard case .failed(let reason, _) = turns.last?.status else { return false }
+        return reason != .cancelled
     }
 
     /// The conversation to display. When a reply fails and the same message is resent unchanged, keeps only the last
@@ -78,16 +77,6 @@ extension Suggestion {
             let next = turns[index + 1]
             return next.message != turn.message || next.scope != turn.scope
         }.map(\.element)
-    }
-
-    /// Lists only the last `recent` turns, or all turns if the argument is `nil`.
-    func timeline(recent: Int?) -> [Moment] {
-        let turns = conversation
-        let made = drafts.last?.created ?? .min
-        let place = turns.lastIndex { $0.sent <= made }.map { $0 + 1 } ?? 0
-        let first = recent.map { max(0, turns.count - $0) } ?? 0
-        let numbers = turns.map { Moment.turn($0.number) }
-        return Array(numbers[min(first, place)..<place]) + [.draft] + Array(numbers[max(first, place)...])
     }
 }
 

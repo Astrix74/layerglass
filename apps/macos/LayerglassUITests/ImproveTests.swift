@@ -100,6 +100,7 @@ final class ImproveTests: XCTestCase {
     private func accept(_ app: XCUIApplication) {
         click(app, "suggestion:accept")
         gone(app, "suggestion:accept")
+        gone(app, "suggestion:message")
         click(app, "improve:results")
         click(app, result)
     }
@@ -232,14 +233,36 @@ final class ImproveTests: XCTestCase {
         wait(app, "sessions:selected")
         app.typeKey(.return, modifierFlags: .command)
         wait(app, "suggestion:accept")
-        // Tab through the sidebar, title, Edit, scope, input field, and Reject to reach Accept.
-        press(app, tabs: 7, after: "settings:open")
+        // Tab through the sidebar, title, quote, Edit, Discuss, scope and Reject to reach Accept.
+        press(app, tabs: 8, after: "settings:open")
         shows(app, "Added the coupon rule.")
         XCTAssertEqual(try ReviewHome.contents(ReviewHome.project, in: app), original + ReviewHome.change + "\n")
         // Tab through the sidebar, title, and one quote to reach Undo.
         press(app, tabs: 4, after: "settings:open")
         wait(app, "suggestion:accept")
         XCTAssertEqual(try ReviewHome.contents(ReviewHome.project, in: app), original)
+    }
+
+    func testDiscussSendAndReturnFocusWithOnlyTheKeyboard() throws {
+        let app = try startWithKeyboard()
+        press(app, tabs: 2, after: "sessions:filter")
+        wait(app, "sessions:selected")
+        app.typeKey(.return, modifierFlags: .command)
+        wait(app, "suggestion:discuss")
+        gone(app, "suggestion:message")
+        try ReviewHome.setMode("empty", in: app)
+        press(app, tabs: 5, after: "settings:open")
+        wait(app, "suggestion:message")
+        app.typeText("Is that necessary?")
+        app.typeKey(.return, modifierFlags: [])
+        shows(app, "No suitable revision for this scope.")
+        app.typeText("Keep it short")
+        app.typeKey(.escape, modifierFlags: [])
+        gone(app, "suggestion:message")
+        // Space reopens the discussion only if Esc returned focus to Discuss.
+        app.typeKey(.space, modifierFlags: [])
+        wait(app, "suggestion:message")
+        XCTAssertEqual(element(app, "suggestion:message").value as? String, "Keep it short")
     }
 
     func testTabReachesSessionsBelowTheWindow() throws {
@@ -323,21 +346,32 @@ final class ImproveTests: XCTestCase {
         review(app)
         shows(app, ReviewHome.globalChange)
         keepScreenshot(app, "suggestion-global")
+        try ReviewHome.setMode("drafting", in: app)
         click(app, "suggestion:reach")
         app.menuItems["app (ask Claude Code to draft it)"].firstMatch.click()
+        wait(app, "suggestion:progress")
+        wait(app, "suggestion:stop")
+        shows(app, "Discuss with Claude Code")
+        try ReviewHome.setMode("normal", in: app)
         shows(app, "Make this apply only to app")
         shows(app, ReviewHome.firstDraft)
         shows(app, "Only affects app")
-        click(app, "suggestion:message")
         app.typeText("Keep the total unchanged")
         app.typeKey(.return, modifierFlags: [])
         shows(app, ReviewHome.secondDraft)
-        // The new proposal appears below this message and the reply, with the input field and buttons still below the
-        // proposal.
         let words = app.showing("Keep the total unchanged")
-        let draft = app.showing(ReviewHome.secondDraft)
         let input = element(app, "suggestion:message")
-        XCTAssertTrue(isSoon { words.frame.maxY <= draft.frame.minY && draft.frame.maxY <= input.frame.minY })
+        // Both the card and the reply show the new proposal. Check the one in the column.
+        let drafts = app.descendants(matching: .any).matching(.showing(ReviewHome.secondDraft))
+        XCTAssertTrue(
+            isSoon {
+                drafts.allElementsBoundByIndex.contains {
+                    $0.frame.minX >= input.frame.minX && words.frame.maxY <= $0.frame.minY && $0.frame.maxY <= input.frame.minY
+                }
+            })
+        let discuss = element(app, "suggestion:discuss")
+        XCTAssertTrue(discuss.label == "Discuss (2)" || discuss.title == "Discuss (2)")
+        XCTAssertLessThan(app.mainWindow.frame.maxY - input.frame.maxY, 40)
         keepScreenshot(app, "suggestion-discussed")
         // After the reply and new draft appear, typing can continue without clicking the input field again.
         app.typeText("Check the totals")
@@ -357,23 +391,117 @@ final class ImproveTests: XCTestCase {
         XCTAssertEqual(try ReviewHome.contents(ReviewHome.project, in: app), before)
     }
 
+    func testTheDiscussionFollowsRepliesUnlessReadingAnEarlierMessage() throws {
+        let app = try start("only-project")
+        review(app)
+        try ReviewHome.setMode("explanation", in: app)
+        click(app, "suggestion:discuss")
+        wait(app, "suggestion:message")
+        app.typeText("Explain the calculation")
+        app.typeKey(.return, modifierFlags: [])
+        let last = app.showing("The order total stays the same.")
+        let first = app.showing("Explain the calculation")
+        let field = element(app, "suggestion:message")
+        let window = app.mainWindow
+        XCTAssertTrue(last.waitForExistence(timeout: timeout))
+        XCTAssertTrue(isSoon { window.frame.contains(last.frame) && last.frame.maxY <= field.frame.minY })
+        let panel = window.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5))
+        panel.scroll(byDeltaX: 0, deltaY: 4000)
+        XCTAssertTrue(isSoon { first.exists && window.frame.contains(first.frame) })
+        let top = first.frame.minY
+        try ReviewHome.setMode("normal", in: app)
+        app.typeText("Revise the draft")
+        app.typeKey(.return, modifierFlags: [])
+        shows(app, ReviewHome.firstDraft)
+        XCTAssertEqual(first.frame.minY, top, accuracy: 1)
+        click(app, "panel:close")
+        click(app, "suggestion:discuss")
+        wait(app, "suggestion:message")
+        let drafts = app.descendants(matching: .any).matching(.showing(ReviewHome.firstDraft))
+        XCTAssertTrue(
+            isSoon {
+                drafts.allElementsBoundByIndex.contains {
+                    $0.frame.minX >= field.frame.minX && window.frame.contains($0.frame) && $0.frame.maxY <= field.frame.minY
+                }
+            })
+    }
+
+    func testTheDiscussionClosesWhenItsCardClosesOrAnotherOpens() throws {
+        let app = try start("pair")
+        review(app)
+        let other = "suggestion:Document the checkout flow"
+        wait(app, other)
+        click(app, suggestion)
+        click(app, "suggestion:discuss")
+        wait(app, "suggestion:message")
+        click(app, suggestion)
+        gone(app, "suggestion:message")
+        gone(app, "suggestion:accept")
+        click(app, suggestion)
+        click(app, "suggestion:discuss")
+        wait(app, "suggestion:message")
+        click(app, other)
+        gone(app, "suggestion:message")
+        shows(app, "Document the steps.")
+        click(app, "suggestion:discuss")
+        wait(app, "suggestion:message")
+        click(app, "suggestion:reject")
+        gone(app, "suggestion:message")
+        wait(app, "result:restore")
+    }
+
+    func testTheDiscussionCoversTheSmallestWindowAndShowsTheCurrentDraft() throws {
+        let app = try start("only-project") { try TestEnvironment.setWindow(width: 900, height: 572, for: $0) }
+        review(app)
+        click(app, "suggestion:discuss")
+        wait(app, "suggestion:message")
+        gone(app, "suggestion:accept")
+        gone(app, "panel:fill")
+        app.typeText("Keep the total unchanged")
+        app.typeKey(.return, modifierFlags: [])
+        shows(app, ReviewHome.secondDraft)
+        shows(app, "Draft 2")
+        shows(app, "CLAUDE.md")
+        let draft = app.showing(ReviewHome.secondDraft)
+        let field = element(app, "suggestion:message")
+        XCTAssertTrue(isSoon { app.mainWindow.frame.contains(draft.frame) && draft.frame.maxY <= field.frame.minY })
+        XCTAssertLessThan(app.mainWindow.frame.maxY - field.frame.maxY, 40)
+        keepScreenshot(app, "suggestion-discussed-narrow")
+        click(app, "panel:close")
+        gone(app, "suggestion:message")
+        wait(app, "suggestion:accept")
+        shows(app, ReviewHome.secondDraft)
+        keepScreenshot(app, "suggestion-card-narrow")
+    }
+
     func testAnswersAndStoppingKeepTheDraftAndUnsentWordsStay() throws {
         let app = try start("only-project")
         let before = try ReviewHome.contents(ReviewHome.project, in: app)
         review(app)
+        wait(app, "suggestion:discuss")
+        gone(app, "suggestion:message")
+        let quote = element(app, "suggestion:quote:0")
+        let change = app.showing(ReviewHome.change)
+        let accept = element(app, "suggestion:accept")
+        XCTAssertTrue(isSoon { quote.frame.maxY <= change.frame.minY && change.frame.maxY <= accept.frame.minY })
+        click(app, "suggestion:discuss")
         wait(app, "suggestion:message")
         XCTAssertFalse(element(app, "suggestion:send").isEnabled)
         try ReviewHome.setMode("empty", in: app)
-        click(app, "suggestion:message")
         app.typeText("Keep it short")
+        click(app, "panel:fill")
+        gone(app, "suggestion:accept")
+        app.typeKey(.escape, modifierFlags: [])
+        gone(app, "suggestion:message")
+        wait(app, "suggestion:accept")
         click(app, "improve:sessions")
         click(app, "improve:suggestions")
+        click(app, "suggestion:discuss")
         XCTAssertTrue(isSoon { self.element(app, "suggestion:message").value as? String == "Keep it short" })
         click(app, "suggestion:send")
         shows(app, "No suitable revision for this scope. Your previous draft was kept.")
         XCTAssertTrue(isSoon { self.element(app, "suggestion:message").value as? String == "" })
         try ReviewHome.setMode("slow", in: app)
-        click(app, "suggestion:message")
         app.typeText("Why this file?")
         click(app, "suggestion:send")
         wait(app, "suggestion:stop")
@@ -391,10 +519,17 @@ final class ImproveTests: XCTestCase {
         XCTAssertTrue(field.minY < stop.maxY && stop.minY < field.maxY)
         XCTAssertLessThanOrEqual(field.maxX, stop.minX)
         XCTAssertLessThanOrEqual(try frame("progress").maxY, min(field.minY, stop.minY))
-        XCTAssertLessThanOrEqual(max(field.maxY, stop.maxY), min(try frame("reject").minY, try frame("accept").minY))
-        XCTAssertFalse(element(app, "suggestion:accept").isEnabled)
+        XCTAssertLessThanOrEqual(try frame("accept").maxX, field.minX)
+        XCTAssertLessThan(window.frame.maxY - field.maxY, 40)
+        for id in ["accept", "reject", "edit"] {
+            XCTAssertFalse(element(app, "suggestion:\(id)").isEnabled)
+        }
         keepScreenshot(app, "suggestion-answering")
-        click(app, "suggestion:message")
+        click(app, "panel:close")
+        gone(app, "suggestion:message")
+        shows(app, "Claude Code is answering")
+        click(app, "suggestion:discuss")
+        wait(app, "suggestion:message")
         app.typeText("One more question")
         element(app, "suggestion:stop").doubleClick()
         shows(app, "You stopped this. The suggestion didn’t change.")
@@ -412,8 +547,14 @@ final class ImproveTests: XCTestCase {
         review(app)
         shows(app, ReviewHome.change)
         let starts = ReviewHome.starts(in: app)
+        click(app, "suggestion:discuss")
+        wait(app, "suggestion:message")
+        app.typeText("A question")
+        XCTAssertTrue(isSoon { self.element(app, "suggestion:send").isEnabled })
         click(app, "suggestion:edit")
         XCTAssertFalse(element(app, "suggestion:accept").isEnabled)
+        XCTAssertFalse(element(app, "suggestion:send").isEnabled)
+        click(app, "panel:close")
         click(app, "suggestion:edit:0")
         app.typeKey("a", modifierFlags: .command)
         app.typeText("Test expired coupons too.")
@@ -440,12 +581,15 @@ final class ImproveTests: XCTestCase {
         wait(app, "suggestion:accept")
         XCTAssertFalse(element(app, "suggestion:reach").exists)
         shows(app, "Only affects app")
+        click(app, "suggestion:discuss")
+        wait(app, "suggestion:message")
         click(app, "suggestion:quote:0")
         wait(app, "session:title")
         wait(app, "step:5")
         XCTAssertFalse(element(app, "step:1").exists)
         app.typeKey("[", modifierFlags: .command)
         wait(app, "suggestion:accept")
+        wait(app, "suggestion:message")
         app.typeKey("]", modifierFlags: .command)
         wait(app, "step:5")
         click(app, "improve:sessions")

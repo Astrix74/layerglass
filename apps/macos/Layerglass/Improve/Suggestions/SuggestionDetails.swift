@@ -56,9 +56,9 @@ struct SuggestionDetails: View {
     let reach: Reach
     var body: some View {
         VStack(alignment: .leading, spacing: Layout.sectionSpacing) {
-            PlannedFiles(item: item, reach: reach)
             SuggestionReason(item: item)
             SuggestionQuotes(item: item)
+            PlannedFiles(item: item, reach: reach)
         }
     }
 }

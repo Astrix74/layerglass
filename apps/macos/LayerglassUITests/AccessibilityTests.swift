@@ -224,6 +224,11 @@ final class AccessibilityTests: XCTestCase {
         XCTAssertTrue(accept.waitForExistence(timeout: patience))
         XCTAssertFalse(check.exists)
         try audit(app)
+        element(app, "suggestion:discuss").click()
+        XCTAssertTrue(element(app, "suggestion:message").waitForExistence(timeout: patience))
+        // Focusing a text field also exposes the system Emoji & Symbols control in the Touch Bar outside the window.
+        try audit(app, in: app.mainWindow)
+        element(app, "panel:close").click()
         let suggestion = element(app, "suggestion:\(ReviewHome.title)")
         suggestion.click()
         XCTAssertTrue(accept.waitForNonExistence(timeout: patience))

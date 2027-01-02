@@ -2,14 +2,14 @@
 // suggestion changes until acceptance, when files can be edited.
 import SwiftUI
 
-/// Shows the files to change, the proposed edits, and the reasons. The control to the right of the title selects where
-/// to apply them.
+/// Shows the proposed edits and the actions to edit or discuss them. A scope control selects where to apply them.
 struct CurrentDraft: View {
     let item: Suggestion
     let reach: Reach
     /// Whether the tool is answering or the previous action is still awaiting a result.
     let busy: Bool
     @Binding var edit: DraftEdit?
+    @FocusState private var discussing: Bool
     @State private var comparing = false
     @Environment(ImproveModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -18,18 +18,18 @@ struct CurrentDraft: View {
         VStack(alignment: .leading, spacing: Layout.cardPadding) {
             VStack(alignment: .leading, spacing: Layout.rowSpacing) {
                 ViewThatFits(in: .horizontal) {
-                    HStack(spacing: Layout.headerGap) {
-                        title
-                        Spacer(minLength: Layout.rowSpacing)
-                        controls
-                    }
+                    heading(compact: false)
+                    heading(compact: true)
                     VStack(alignment: .leading, spacing: Layout.rowSpacing) {
                         title
-                        HStack(spacing: Layout.headerGap) { controls }
+                        HStack(spacing: Layout.headerGap) {
+                            Spacer(minLength: 0)
+                            controls(compact: true)
+                        }
                     }
                 }
                 if let current = edit {
-                    DraftEditor(edit: editing(current), saving: busy) {
+                    DraftEditor(edit: editing(current), saving: busy, discussing: model.place.look.discussion == item.id) {
                         close()
                     } save: {
                         model.save(current, of: item) { close() }
@@ -39,7 +39,12 @@ struct CurrentDraft: View {
                 }
             }
             if let before = item.drafts.dropLast().last, edit == nil { comparison(before) }
-            SuggestionReason(item: item)
+        }
+        .onChange(of: model.place.look.discussion) { before, now in
+            // Wait until the card is enabled again after closing a covering column.
+            if before == item.id, now == nil, model.place.suggestion == item.id {
+                Task { discussing = true }
+            }
         }
     }
 
@@ -78,18 +83,42 @@ struct CurrentDraft: View {
         }
     }
 
-    @ViewBuilder private var controls: some View {
+    /// Tries a scope menu before moving the actions to a separate line.
+    private func heading(compact: Bool) -> some View {
+        HStack(spacing: compact ? Layout.rowSpacing : Layout.headerGap) {
+            title
+            Spacer(minLength: 0)
+            controls(compact: compact)
+        }
+    }
+
+    /// The discussion stays available while a draft is being edited or the tool is answering.
+    @ViewBuilder private func controls(compact: Bool) -> some View {
         if edit == nil {
             Button("Edit") {
                 Motion.moving(reduce: reduceMotion) { edit = DraftEdit(item, reach: reach) }
             }
             .textAction().font(.callout).disabled(busy)
             .accessibilityIdentifier("suggestion:edit")
-            ScopeControl(item: item, reach: reach).disabled(busy)
-        } else {
-            Text(verbatim: item.destination(reach, in: model.inventory.projects))
-                .font(.callout).foregroundStyle(.supportingText).lineLimit(1)
         }
+        if model.canReview || !item.turns.isEmpty {
+            let count = item.conversation.count
+            Button {
+                model.look { $0.discussion = item.id }
+            } label: {
+                HStack(spacing: Layout.tightSpacing) {
+                    if item.replyFailed {
+                        Image(systemName: "exclamationmark.triangle.fill").symbolRenderingMode(.multicolor)
+                            .accessibilityLabel("Failed")
+                    }
+                    if count == 0 { Text("Discuss") } else { Text("Discuss (\(count))") }
+                }
+            }
+            .textAction().font(.callout).fixedSize()
+            .focused($discussing)
+            .accessibilityIdentifier("suggestion:discuss")
+        }
+        if edit == nil { ScopeControl(item: item, reach: reach, compact: compact).disabled(busy) }
     }
 
     /// Shows the previous draft's proposed edits below the current draft for comparison.
@@ -141,6 +170,7 @@ extension DraftAuthor {
 private struct ScopeControl: View {
     let item: Suggestion
     let reach: Reach
+    let compact: Bool
     @Environment(ImproveModel.self) private var model
 
     var body: some View {
@@ -151,20 +181,14 @@ private struct ScopeControl: View {
             }
             .labelsHidden()
             Group {
-                if choices.count == 2, !choices.contains(where: { $0.source == .tool }) {
-                    ViewThatFits(in: .horizontal) {
-                        picker.pickerStyle(.segmented).fixedSize()
-                        menu(picker)
-                    }
+                if !compact, choices.count == 2, !choices.contains(where: { $0.source == .tool }) {
+                    picker.pickerStyle(.segmented).fixedSize()
                 } else {
                     menu(picker)
                 }
             }
             .accessibilityIdentifier("suggestion:reach")
             .revealedByFocus()
-        } else {
-            Text(verbatim: item.destination(reach, in: model.inventory.projects))
-                .font(.callout).foregroundStyle(.supportingText).lineLimit(1)
         }
     }
 
@@ -200,6 +224,7 @@ private struct ScopeControl: View {
 private struct DraftEditor: View {
     @Binding var edit: DraftEdit
     let saving: Bool
+    let discussing: Bool
     let cancel: () -> Void
     let save: () -> Void
     @FocusState private var focused: Int?
@@ -213,7 +238,7 @@ private struct DraftEditor: View {
             }
             HStack(spacing: Layout.headerGap) {
                 Spacer(minLength: 0)
-                Button("Cancel", action: cancel).keyboardShortcut(.cancelAction)
+                Button("Cancel", action: cancel).keyboardShortcut(discussing ? nil : .cancelAction)
                     .accessibilityIdentifier("suggestion:edit:cancel")
                 Button("Save", action: save).keyboardShortcut("s", modifiers: .command)
                     .disabled(!edit.canSave).accessibilityIdentifier("suggestion:edit:save")

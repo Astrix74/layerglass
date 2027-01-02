@@ -13,7 +13,7 @@ final class ImproveVisits {
     /// Notifies the active view when sessions need to be reselected.
     @ObservationIgnored var didReturn: (() -> Void)?
     /// Unsent text in each suggestion's input field, preserved when the user leaves the page and returns.
-    @ObservationIgnored var unsent: [String: String] = [:]
+    var unsent: [String: String] = [:]
     /// Actions awaiting results. The same action can't start twice, even after the user leaves the original scope or
     /// minimizes and restores the window.
     private var running = Set<RunningAction>()

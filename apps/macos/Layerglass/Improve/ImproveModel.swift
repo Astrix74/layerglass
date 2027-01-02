@@ -309,7 +309,10 @@ extension ImproveModel {
 
     /// Expands one suggestion or collapses them all for `nil`. Updates the current place without adding a history
     /// entry.
-    func expand(_ suggestion: String?) { history.current.suggestion = suggestion }
+    func expand(_ suggestion: String?) {
+        if suggestion != place.suggestion { look { $0.discussion = nil } }
+        history.current.suggestion = suggestion
+    }
 
     /// Changes the current page's appearance without adding a history entry.
     func look(_ change: (inout ImproveLook) -> Void) {

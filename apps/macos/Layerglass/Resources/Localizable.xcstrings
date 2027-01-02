@@ -2931,6 +2931,36 @@
         }
       }
     },
+    "Discuss": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讨论"
+          }
+        }
+      }
+    },
+    "Discuss (%lld)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讨论（%lld）"
+          }
+        }
+      }
+    },
+    "Discuss with %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "和 %@ 讨论"
+          }
+        }
+      }
+    },
     "Draft %u": {
       "localizations": {
         "zh-Hans": {
@@ -6477,34 +6507,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "把文件头缩短到 64 KB 以内，再保存文件。"
-          }
-        }
-      }
-    },
-    "Show %lld earlier messages": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Show %lld earlier message"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Show %lld earlier messages"
-                }
-              }
-            }
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "显示更早的 %lld 条对话"
           }
         }
       }

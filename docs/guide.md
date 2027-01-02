@@ -55,10 +55,10 @@ In two different sessions, you reminded Claude Code to use pnpm for this project
 Reviews, messages and accepted suggestions run your tool and may use your network connection and quota. Layerglass requests read-only access for reviews and discussions. Check [what the tool receives](../SECURITY.md#what-the-tool-receives) before you start.
 
 1. In **Improve › Sessions**, check both sessions. Earlier selections go to review even if you've filtered them out of view. Look for **2 selected** at the bottom before clicking **Review**.
-2. Expand a card in **Suggestions** and read **Files to change**. Click a quote under **What you said** to check the tool's explanation against the conversation and the files.
-3. Switching between saved drafts, editing and restoring drafts all happen locally. Choosing an option marked **ask Claude Code to draft it** runs the tool immediately and may use your network connection and quota.
+2. Expand a card in **Suggestions**. Read the reason, click a quote under **What you said** to check the original conversation, then compare it with **Files to change**.
+3. Switching between saved drafts, editing and restoring drafts all happen locally. Choosing an option marked **ask Claude Code to draft it** opens the discussion and runs the tool immediately. This may use your network connection and quota.
 4. Choose the project name for a project rule. If the original suggestion offered **All projects**, that draft targets personal rules. Accepting it may affect other projects using this setup.
-5. To cover `npx` too, request a revision or click **Edit** to write it yourself. Expand the previous draft to compare it with the current one. If you click the draft number and select an older version, it immediately becomes a new draft.
+5. To cover `npx` too, click **Discuss** and ask for a revision in the side column, or click **Edit** to write it yourself. The reply shows the revised text. Press Esc to return to the card. Expand the previous draft to compare it with the current one. If you click the draft number and select an older version, it immediately becomes a new draft.
 6. Check the wording, file paths and link targets before choosing **Accept** or **Reject**. A project file can point outside the project. **Accept queues the edit immediately, with no second confirmation or [per-edit approval in Claude Code](../SECURITY.md#edit-permissions).**
 
 Layerglass backs up the listed files first and stops if a backup fails. Open **Results** to see the actual diff and, after reviewing newer sessions, whether the issue came up again.

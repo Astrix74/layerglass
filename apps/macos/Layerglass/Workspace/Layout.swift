@@ -111,6 +111,8 @@ enum Layout {
     static let hoverTint: Double = 0.05
     static let panelIconSize: CGFloat = 16
     static let panelIdealWidth: CGFloat = 480
+    /// Leaves room for the proposed files beside the discussion.
+    static let discussionWidth: CGFloat = 380
     static let panelMinWidth: CGFloat = 340
     /// The distance the detail column slides in from the right when it opens.
     static let panelArrival: CGFloat = 24

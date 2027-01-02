@@ -54,6 +54,8 @@ struct ImproveLook: Equatable, Sendable {
     }
 
     private var choices: [String: Choice] = [:]
+    /// The expanded suggestion whose discussion occupies the side column.
+    var discussion: String?
     /// Suggestions with all quotes expanded.
     var quoted = Set<String>()
     private(set) var filter: ResultKind?
@@ -80,6 +82,7 @@ struct ImproveLook: Equatable, Sendable {
     /// Reserves a suggestion's position when handling starts. If a previous attempt succeeded, the suggestion stays in
     /// place even if this attempt fails.
     mutating func handle(_ id: String) {
+        if discussion == id { discussion = nil }
         if handled.insert(id).inserted { pending.insert(id) }
     }
 
