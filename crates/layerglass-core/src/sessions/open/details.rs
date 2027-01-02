@@ -63,7 +63,7 @@ impl Session {
             hook.output = if sensitive {
                 MASK.into()
             } else {
-                mask(&excerpt::before_mask(&hook.output, HOOK_OUTPUT))
+                excerpt::masked(&hook.output, HOOK_OUTPUT)
             };
         }
         Ok(details)

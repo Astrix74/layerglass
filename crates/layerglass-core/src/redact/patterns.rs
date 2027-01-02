@@ -1,6 +1,11 @@
 //! Regular expressions and word lists that help `redact/mod.rs` identify secrets in text and locate
 //! the ranges to mask. Patterns match one line at a time. The `key` group marks the field name and
 //! `value` marks the value to mask.
+//!
+//! Word boundaries are ASCII, written `(?-u:\b)`. With a Unicode boundary, the fast engine gives up
+//! at the first character outside ASCII, and a search through Chinese text takes hundreds of times
+//! longer. See `unicode_word_boundary` in
+//! <https://docs.rs/regex-automata/latest/regex_automata/hybrid/dfa/struct.Config.html>.
 
 use std::sync::LazyLock;
 
@@ -158,7 +163,7 @@ pub(super) static PLIST_WRITE: LazyLock<Pattern> =
 /// Matches the start of a write command. The argument scan determines the value boundaries.
 fn plist_write_source() -> String {
     format!(
-        r#"\bdefaults[ \t]+(?:-currentHost[ \t]+)?write[ \t]+|{BEFORE}(?P<key>{SECRET_KEY})\\?["']?[ \t]+-(?:string|data|json|xml|integer|float|bool|date)[ \t]+"#
+        r#"(?-u:\b)defaults[ \t]+(?:-currentHost[ \t]+)?write(?-u:\b)|{BEFORE}(?P<key>{SECRET_KEY})\\?["']?[ \t]+-(?:string|data|json|xml|integer|float|bool|date)[ \t]+"#
     )
 }
 /// Matches a password in a URL such as `https://me:abc@example.com`. The pattern starts with the
@@ -176,7 +181,7 @@ fn url_password_source() -> String {
 pub(super) static CURL: LazyLock<Pattern> = LazyLock::new(|| Pattern::new(&curl_source()));
 /// The pattern for [`CURL`], also used by [`FIND_SET`].
 fn curl_source() -> String {
-    r"\bcurl\b(?:\\\r?\n|[^\n])*".to_owned()
+    r"(?-u:\b)curl(?-u:\b)(?:\\\r?\n|[^\n])*".to_owned()
 }
 /// Matches `curl` credential options such as `-u me:abc` and `--user "me:abc"`, or `-U` and
 /// `--proxy-user` for a proxy. The password follows the colon. Values take the same three forms as
@@ -187,15 +192,20 @@ pub(super) static CURL_USER: LazyLock<Pattern> = LazyLock::new(|| {
         r#"[\s"']-(?:[A-Za-z]*[uU]|-user|-proxy-user)(?:[ \t]+|=)?(?:(?:(?:\\\\)*\\)?"[^\s:"\\]*:(?P<double>[^"\\\n]+)|'[^\s:']*:(?P<single>[^'\n]+)|[^\s:"'\\]*:(?P<value>[^\s"'\\]+))"#,
     )
 });
+/// Recognizes API keys starting with `sk-`, such as those from OpenAI and Anthropic. Words such as
+/// `task` end in the same letters, so `harmless::sk_key` checks each match.
+pub(super) static SK_KEY: LazyLock<Pattern> = LazyLock::new(|| Pattern::new(sk_key_source()));
+/// The pattern for [`SK_KEY`], also used by [`FIND_SET`].
+fn sk_key_source() -> &'static str {
+    "sk-[A-Za-z0-9_-]{20,}"
+}
 /// Recognizes common secret formats so masking covers secrets even in ordinary fields or free text.
 pub(super) static TOKENS: LazyLock<Pattern> = LazyLock::new(|| Pattern::new(&tokens_source()));
 /// The pattern for [`TOKENS`], also used by [`FIND_SET`].
 fn tokens_source() -> String {
     concat!(
-        // API keys starting with `sk-`, such as those from OpenAI and Anthropic.
-        r"sk-[A-Za-z0-9_-]{20,}",
         // GitHub tokens starting with `ghp_`, `gho_`, `ghu_`, `ghs_`, or `ghr_`.
-        r"|gh[pousr]_[A-Za-z0-9]{20,}",
+        r"gh[pousr]_[A-Za-z0-9]{20,}",
         // GitHub fine-grained personal access tokens.
         r"|github_pat_[A-Za-z0-9_]{20,}",
         // Slack tokens such as `xoxb-` and `xoxp-`, plus app-level `xapp-` tokens.
@@ -277,6 +287,9 @@ pub(super) const SCHEME_WORDS: [&str; 4] = ["bearer", "basic", "token", "digest"
 /// A path or URL segment at least this long that contains a digit or uppercase letter may itself be
 /// a secret, as in a webhook URL.
 pub(super) const LONG_PART: usize = 16;
+/// The parts of a name that aren't words or numbers, such as `v2` or `api03`, are too short to hold
+/// a key if all of them together are shorter than this.
+pub(super) const SHORT_PART: usize = 8;
 /// Matches the opening line of a private key block, `-----BEGIN PRIVATE KEY-----`. It can include
 /// words such as `RSA` or `OPENSSH` in the middle and an extra `BLOCK` at the end for PGP private
 /// keys.
@@ -331,6 +344,8 @@ pub(super) mod place {
     pub(in crate::redact) const CURL: usize = 14;
     /// A command that writes to a plist.
     pub(in crate::redact) const PLIST_WRITE: usize = 15;
+    /// [`super::SK_KEY`].
+    pub(in crate::redact) const SK_KEY: usize = 16;
 }
 
 /// The cache limit for [`FIND_SET`] scans. With over a dozen patterns combined, the default 2 MiB
@@ -362,6 +377,7 @@ pub(super) static FIND_SET: LazyLock<Patterns> = LazyLock::new(|| {
             yaml_value_source(),
             curl_source(),
             plist_write_source(),
+            sk_key_source().to_owned(),
         ],
         FIND_SET_CACHE,
     )

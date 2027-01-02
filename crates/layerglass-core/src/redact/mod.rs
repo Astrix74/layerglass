@@ -58,12 +58,12 @@ use std::ops::Range;
 
 use crate::{format::json::Node, model::Lang};
 
-use harmless::{harmless, looks_encoded, plainly_not_a_secret_argument};
+use harmless::{harmless, looks_encoded, plainly_not_a_secret_argument, sk_key};
 use json::in_json;
 use pattern::{Captures, Pattern, Present};
 use patterns::{
     BARE, CURL, CURL_USER, CUT_SINGLE_QUOTED, ESCAPED_QUOTED, FIND_SET, FLAG, HEADER, PEM_BEGIN,
-    PEM_END, QUOTED, SCHEME, SINGLE_QUOTED, TOKENS, URL_PASSWORD, WHOLE_LINE, place,
+    PEM_END, QUOTED, SCHEME, SINGLE_QUOTED, SK_KEY, TOKENS, URL_PASSWORD, WHOLE_LINE, place,
 };
 
 /// The same mask hides every value so its original length stays private.
@@ -229,15 +229,20 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
         let Some(command) = curl.whole() else {
             continue;
         };
-        for caps in CURL_USER.captures_iter(command.text) {
+        // The search goes on inside each value, because a quote that nothing closes can reach into
+        // the next option.
+        let mut at = 0;
+        while let Some(caps) = CURL_USER.captures_at(command.text, at) {
             let password = ["double", "single", "value"]
                 .into_iter()
                 .find_map(|name| caps.name(name));
-            if let Some(value) = password
-                && !harmless("password", value.text)
-            {
-                let at = command.range.start;
-                found.push(at + value.range.start..at + value.range.end);
+            let Some(value) = password else {
+                break;
+            };
+            at = value.range.start;
+            if !harmless("password", value.text) {
+                let start = command.range.start;
+                found.push(start + value.range.start..start + value.range.end);
             }
         }
     }
@@ -257,6 +262,9 @@ fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
     // Find strings that look like secrets and each line in a private key block.
     if present.has(place::TOKENS) {
         found.extend(TOKENS.find_iter(text));
+    }
+    if present.has(place::SK_KEY) {
+        found.extend(SK_KEY.find_iter(text).filter_map(|key| sk_key(text, key)));
     }
     if present.has(place::PEM_BEGIN) {
         found.extend(private_key_lines(text));
@@ -327,15 +335,21 @@ pub(crate) fn heading(text: &str) -> Option<String> {
 /// Masks recognizable secrets in headings and other short text. Structured files also use
 /// format-specific rules to locate sensitive fields.
 pub fn mask(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
+    mask_start(text, text.len())
+}
+
+/// Masks the text and returns its beginning, up to byte `end` of the original. Masks a secret in
+/// full if it goes on after that.
+pub(crate) fn mask_start(text: &str, end: usize) -> String {
+    let mut out = String::with_capacity(end);
     // The end of the previous secret.
     let mut last = 0;
-    for r in find(text) {
+    for r in find(text).into_iter().take_while(|r| r.start < end) {
         out.push_str(&text[last..r.start]);
         out.push_str(MASK);
         last = r.end;
     }
-    out.push_str(&text[last..]);
+    out.push_str(text.get(last..end).unwrap_or_default());
     out
 }
 

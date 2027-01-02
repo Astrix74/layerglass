@@ -3,35 +3,59 @@
 
 use std::borrow::Cow;
 
+use crate::redact;
+
 /// Bytes kept in memory for a message or command.
 pub(crate) const KEPT: usize = 2_048;
 
-/// Keeps the beginning of the text for the list.
+/// Keeps the beginning of the text for the list. The list masks what it shows, but text that gets
+/// shortened here is already masked because the rest won't be there.
 pub(crate) fn keep(text: &str) -> Box<str> {
-    before_mask(text.trim_start(), KEPT).trim_end().into()
+    let text = text.trim();
+    if text.len() <= KEPT {
+        return text.into();
+    }
+    start(&masked(text, KEPT), KEPT).0.trim_end().into()
 }
 
 /// Treats runs longer than this as code or data compressed onto one line, rather than as
-/// credentials.
+/// credentials. A value that goes on for longer after a cut counts as data too.
 const RUN: usize = 16 * 1024;
 
-/// Avoids leaving partial credentials before masking. Drops the entire run if non-whitespace ASCII
-/// characters flank the cut. For minified content, backs up to the last quote to drop the partial
-/// value and show the preceding text as usual.
-pub(crate) fn before_mask(text: &str, limit: usize) -> Cow<'_, str> {
+/// Room for the quote that closes the longest value. It can have several escapes in front of it.
+const QUOTE: usize = 16;
+
+/// Masks the text and keeps what its first `limit` bytes become. The text after the cut can show
+/// that a value before it is a secret, as the closing quote of a password does, so masking comes
+/// first.
+pub(crate) fn masked(text: &str, limit: usize) -> String {
     let (head, cut) = start(text, limit);
-    let rest = &text[head.len()..];
+    if !cut {
+        return redact::mask(text);
+    }
+    let kept = whole_values(head, &text[head.len()..]);
+    let (read, _) = start(text, head.len() + RUN + QUOTE);
+    let mut shown = redact::mask_start(read, kept.len());
+    if kept.len() < head.len() {
+        shown.push('…');
+    }
+    shown
+}
+
+/// Drops the entire run if non-whitespace ASCII characters flank the cut between `head` and `rest`.
+/// For minified content, backs up to the last quote to drop the partial value and show the
+/// preceding text as usual.
+fn whole_values<'a>(head: &'a str, rest: &str) -> &'a str {
     let token = |c: char| c.is_ascii() && !c.is_ascii_whitespace();
-    if !cut || !head.ends_with(token) || !rest.starts_with(token) {
-        return Cow::Borrowed(head);
+    if !head.ends_with(token) || !rest.starts_with(token) {
+        return head;
     }
     let prefix = head.trim_end_matches(token);
     let run = &head[prefix.len()..];
     let after = rest.find(|c| !token(c)).unwrap_or(rest.len());
     let quote = run.rfind(['"', '\'', '`']);
     let kept = quote.filter(|_| run.len() + after > RUN);
-    let kept = kept.map_or(prefix.trim_end(), |at| &head[..=prefix.len() + at]);
-    Cow::Owned(format!("{kept}…"))
+    kept.map_or(prefix.trim_end(), |at| &head[..=prefix.len() + at])
 }
 
 /// Returns up to `limit` bytes from the start of `text` without splitting a character. The second

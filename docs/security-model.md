@@ -62,7 +62,7 @@ Other tools don't inherit the original tool's trust. Known projects use authoriz
 
 **Links in personal directories.** Files at fixed configuration paths and extension entry points can link to other local directories, except for credentials, sessions and private memory. Layerglass never expands your home folder or any of its ancestors as a whole.
 
-Links and command references in project, local, parent directory and workspace configuration must stay within the area that configuration has permission to read.
+Links and command references in project, local, parent directory and workspace configuration must stay within the area that configuration has permission to read. For a project, that area is the whole project folder, so `.claude/skills` can link to `.agents/skills` in the same project.
 
 In Claude Code and Codex, project and local commands can refer to files in the open project and in the configuration layer that declares the command. The declaring layer also matters when a worktree uses hooks from the main checkout. If the script path as written in the configuration falls inside the directory for this setup, the script follows the link rules for personal configuration. An entry that fails registration can't borrow a file ID from another project.
 
@@ -136,11 +136,11 @@ Layerglass also limits nesting depth when parsing JSON, YAML, TOML and plist fil
 [redact](../crates/layerglass-core/src/redact/mod.rs) treats the following as secrets.
 
 - Values whose keys suggest a secret, such as token, secret, password, api key, private key, authorization and cookie. This includes all strings under such keys in JSON, TOML, YAML and XML plists. JSON that sits inside a string counts too, however deep it's nested. Under `auth` in ordinary configuration, `mode` and `type` can show the authentication method. Inside a secret field, Layerglass still masks them. For connection objects, special rules apply only to known connection fields.
-- Strings that look like secrets, such as API keys, GitHub tokens, JWTs, Bearer credentials, Basic credentials and private key blocks.
+- Strings that look like secrets, such as API keys, GitHub tokens, JWTs, Bearer credentials, Basic credentials and private key blocks. A word that ends in `sk`, as in `task-list-for-the-next-release`, doesn't start an API key. Parts with 16 characters or more don't count as words.
 - The entire value of a sensitive key in `plutil -p` output, including multiline text, arrays, dictionaries and binary data. Layerglass recognizes the format by container openings on their own lines, indentation and double-quoted keys. A standalone string excerpt ends at the closing quote. If the quote is missing, masking continues to the next sibling field or the end of the container. Layerglass masks a binary plist stored as text in full.
 - String literals in code where `=>` pairs a quoted sensitive key with a value. For arrays and dictionaries, Layerglass matches opening and closing delimiters and masks string values inside them. It preserves function calls, enum cases, variables and code blocks.
 - Secrets in commands, such as `KEY="value"`, `--token <value>`, passwords in URLs and the `Cookie` and `Authorization` request headers.
-- Complete arguments that `defaults write` and `plutil -replace` write to sensitive keys, including adjacent fragments joined together, quoted line breaks and escape sequences. For commands inside a JSON string or quotes after `sh -c`, Layerglass checks through the closing outer quote. Even if `defaults write` omits the type, Layerglass checks the value after the key. For arrays, dictionaries or data, it checks through the end of the command.
+- Complete arguments that `defaults write` and `plutil -replace` write to sensitive keys, including adjacent fragments joined together, quoted line breaks and escape sequences. For commands inside a JSON string or quotes after `sh -c`, Layerglass checks through the closing outer quote. Even if `defaults write` omits the type, Layerglass checks the value after the key. For arrays, dictionaries or data, it checks through the end of the command. Up to four commands can overlap, such as one in the arguments of another.
 - Environment variables whose names end in `_HEADERS`.
 - Entire service URLs with credentials in the path or query parameters. For ordinary links, Layerglass checks only login credentials and query parameter names. It checks the names again after percent-decoding them.
 - The default value in `${name:-default}`.
