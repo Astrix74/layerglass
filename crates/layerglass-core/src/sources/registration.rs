@@ -57,14 +57,24 @@ pub(crate) fn private_path(path: &Path) -> bool {
 pub(super) const SKILL: &str = "SKILL.md";
 
 /// Prevents access to credentials, sessions, and private memory through other tools' extension
-/// entries. Skills can be named `memory` or `credentials`, so the immediate parent of `SKILL.md` is
-/// exempt from the name check.
+/// entries.
 pub(crate) fn private(path: &Path) -> bool {
-    let checked = match path.parent().and_then(Path::parent) {
-        Some(above) if path.ends_with(SKILL) => above,
-        _ => path,
-    };
-    text::sensitive(path) || private_path(checked)
+    text::sensitive(path) || private_path(path)
+}
+
+/// Checks an entry of this kind and the file it leads to. Skills can be named `memory` or
+/// `credentials`, so the folder around the `SKILL.md` of a skill is exempt from the name check.
+/// Skills without a folder of their own aren't.
+fn private_entry(path: &Path, real: &Path, kind: Category) -> bool {
+    let package = kind == Category::Skills && path.ends_with(SKILL);
+    [path, real]
+        .into_iter()
+        .any(|file| match file.parent().and_then(Path::parent) {
+            Some(above) if package && file.ends_with(SKILL) => {
+                text::sensitive(file) || private_path(above)
+            }
+            _ => private(file),
+        })
 }
 
 impl Registered {
@@ -86,28 +96,36 @@ impl Registered {
 }
 
 impl Discovery<'_> {
-    /// Only fixed entries and predefined extension trees in the personal directory allow sharing.
-    /// Import declarations can't grant new access.
-    fn personal(&self) -> bool {
-        matches!(self.scope, Scope::Personal | Scope::Compatibility)
+    /// Checks how far a link may lead from fixed entries and predefined extension trees. From the
+    /// personal directory, it can reach any folder on this computer. From a project, it can reach
+    /// the rest of that project.
+    fn reaches(&self, real: &Path) -> bool {
+        match self.scope {
+            Scope::Personal | Scope::Compatibility => true,
+            Scope::Project => self
+                .project
+                .is_some_and(|project| real.starts_with(project)),
+            _ => false,
+        }
     }
 
-    /// Rechecks the configuration root for each entry. The parent layer accepts only the original
-    /// path. Workspaces and projects remain within their original boundaries.
+    /// Rechecks the configuration root for each entry. Without `shared`, links stay within that
+    /// root because import declarations can't grant new access. The parent layer accepts only the
+    /// original path. Workspaces remain within their original boundaries.
     pub(super) fn boundary(
         &self,
         path: &Path,
         real: &Path,
+        kind: Category,
         shared: bool,
     ) -> Result<PathBuf, ReferenceProblem> {
         let root = self.valid_root().ok_or(ReferenceProblem::OutsideScope)?;
-        if !(real.starts_with(&root) || shared && self.personal())
+        if !(real.starts_with(&root) || shared && self.reaches(real))
             || self.scope == Scope::Parent && path != real
         {
             return Err(ReferenceProblem::OutsideScope);
         }
-        if private(path)
-            || private(real)
+        if private_entry(path, real, kind)
             || super::home_or_ancestor(&self.roots.home, real)
             || root != self.root && super::home_or_ancestor(&self.roots.home, &root)
         {
@@ -150,7 +168,7 @@ impl Discovery<'_> {
         let result = match paths::reference_file(&path) {
             Err((ReferenceProblem::Missing, _)) => return None,
             Err((problem, _)) => Err(problem),
-            Ok(real) => self.boundary(&path, &real, shared).and_then(|root| {
+            Ok(real) => self.boundary(&path, &real, kind, shared).and_then(|root| {
                 Ok(Registered {
                     root,
                     path: path.clone(),

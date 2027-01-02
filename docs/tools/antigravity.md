@@ -94,9 +94,9 @@ Sources · [Rules](https://antigravity.google/docs/rules/) · [Project reference
 - The order among directory levels within a scope isn't public. Layerglass marks all items with the same name at those levels as **Unconfirmed**.
 - A skill requires a `description`. If you omit its name, the CLI uses the directory name. Agents require both `name` and `description` and can't use a built-in agent's name.
 - The CLI uses only one version of a skill package. It chooses `stable` if available, otherwise the highest version number.
-- Skills and rules in personal directories can be symbolic links.
+- Skills and rules in personal directories can be symbolic links. In a project, the CLI loads a linked skill only if the target is in the same project.
 
-Sources · [Name precedence](https://antigravity.google/docs/customization-discovery/) · [Skills](https://antigravity.google/docs/skills/) · [Agents](https://antigravity.google/docs/subagents/) · [Skill packages](https://github.com/google-antigravity/antigravity-cli/blob/d7c413c43d8e5c2f995c7e4181aa473fb46fc652/CHANGELOG.md#L717) · [Symbolic links](https://github.com/google-antigravity/antigravity-cli/blob/d7c413c43d8e5c2f995c7e4181aa473fb46fc652/CHANGELOG.md#L217)
+Sources · [Name precedence](https://antigravity.google/docs/customization-discovery/) · [Skills](https://antigravity.google/docs/skills/) · [Agents](https://antigravity.google/docs/subagents/) · [Skill packages](https://github.com/google-antigravity/antigravity-cli/blob/d7c413c43d8e5c2f995c7e4181aa473fb46fc652/CHANGELOG.md#L717) · [Symbolic links](https://github.com/google-antigravity/antigravity-cli/blob/d7c413c43d8e5c2f995c7e4181aa473fb46fc652/CHANGELOG.md#L217) · Skills that `agy acp` in CLI 1.6.4 lists for links inside and outside a project
 
 ## Manifests
 

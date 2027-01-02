@@ -2,7 +2,8 @@
 //! original grant. Tools can't disable budgets or link checks.
 use super::registration::{SKILL, private_path};
 use super::{Discovery, ENTRY_LIMIT, MAX_DEPTH, ReferenceProblem};
-use crate::{fs::disk, fs::paths, model::declaration::Category};
+use crate::model::declaration::{Category, Scope};
+use crate::{fs::disk, fs::paths};
 use std::path::{Path, PathBuf};
 
 /// When a fixed prefix points to a missing directory, the tool can accept an empty result or report
@@ -119,8 +120,9 @@ pub(crate) struct TreeRules<'a> {
     pub package: Option<Package>,
     /// Whether the native loader allows following links.
     pub follow_links: bool,
-    /// Only fixed personal sources can allow sharing. Dynamic declarations and projects always stay
-    /// within the original grant.
+    /// Whether links can leave the source directory. Personal sources can then share files with
+    /// other folders on this computer and projects with the rest of the project. Directories that
+    /// personal configuration declares never do.
     pub allow_shared: bool,
     /// Files already registered from other directories. Skips them when directories overlap to
     /// avoid duplicate registration.
@@ -199,9 +201,12 @@ impl Discovery<'_> {
         if !directory.is_empty() && self.catalog.trees.len() < ENTRY_LIMIT {
             self.catalog.trees.push(start.clone());
         }
+        // A declared directory is walked from its own root. Its links can't grant new access, but
+        // the whole project is already open.
+        let declared = directory.is_empty() && self.scope != Scope::Project;
+        let shared = rules.allow_shared && !declared;
         // Check the current ancestor chain for cycles so sibling entries pointing to the same
         // object can both be registered.
-        let shared = !directory.is_empty() && rules.allow_shared;
         let mut todo = vec![(start, Vec::<PathBuf>::new(), false)];
         while let Some((path, mut ancestors, marker_only)) = todo.pop() {
             let depth = ancestors.len();
@@ -223,9 +228,9 @@ impl Discovery<'_> {
             // Verify skill folders named like private directories using their `SKILL.md` files.
             // Other contents remain off limits.
             let checked = if marker_only && private_path(Path::new(name_of(&path))) {
-                self.boundary(&path.join(SKILL), &dir.join(SKILL), shared)
+                self.boundary(&path.join(SKILL), &dir.join(SKILL), kind, shared)
             } else {
-                self.boundary(&path, &dir, shared)
+                self.boundary(&path, &dir, kind, shared)
             };
             if let Err(problem) = checked {
                 self.store(path, kind, None, Err(problem));

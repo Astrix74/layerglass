@@ -223,3 +223,4 @@ With a real account and a fictional project, we ran one review, accepted one sug
 | ZC-9 | Rejects the entire personal model file if a `map` expression is invalid | Checks all other structures but only checks that `map` has content |
 | ZC-10 | If a personal skill already has a `<plugin>:` prefix and matches a plugin skill's full name, ZCode sorts by original name before matching. The plugin skill may take precedence. | Compares full names and sources, giving the personal skill precedence |
 | ZC-11 | For a skill directory six levels below the plugin root, ZCode can't find the parent manifest and can use only the original name | Still shows the call name with the plugin prefix |
+| ZC-12 | Follows links to project skills and commands at any location | Reads targets inside the project. Marks entries that lead outside it as **Unconfirmed**. |

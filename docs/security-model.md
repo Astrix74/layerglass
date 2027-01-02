@@ -62,7 +62,7 @@ Other tools don't inherit the original tool's trust. Known projects use authoriz
 
 **Links in personal directories.** Files at fixed configuration paths and extension entry points can link to other local directories, except for credentials, sessions and private memory. Layerglass never expands your home folder or any of its ancestors as a whole.
 
-Links and command references in project, local, parent directory and workspace configuration must stay within the area that configuration has permission to read.
+Links and command references in project, local, parent directory and workspace configuration must stay within the area that configuration has permission to read. For a project, that area is the whole project folder, so `.claude/skills` can link to `.agents/skills` in the same project.
 
 In Claude Code and Codex, project and local commands can refer to files in the open project and in the configuration layer that declares the command. The declaring layer also matters when a worktree uses hooks from the main checkout. If the script path as written in the configuration falls inside the directory for this setup, the script follows the link rules for personal configuration. An entry that fails registration can't borrow a file ID from another project.
 
