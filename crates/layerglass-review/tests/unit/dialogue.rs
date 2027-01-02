@@ -329,7 +329,7 @@ fn a_new_global_draft_is_read_only_and_persists_with_masked_text() {
     assert!(!record.contains("synthetic_"));
     assert_eq!(updated.drafts[1].author, DraftAuthor::Tool);
     reopened
-        .reject(&id, updated.revision, Reach::Project)
+        .reject(&id, updated.revision, Reach::Global)
         .unwrap();
     assert_eq!(
         reopened.suggestion(&id).unwrap().status,

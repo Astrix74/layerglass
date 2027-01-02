@@ -300,6 +300,7 @@ impl Verdict<'_> {
                 changed_before,
                 recommended,
                 reach: recommended,
+                rejected_reach: None,
                 updated: self.now,
                 status: SuggestionStatus::Open,
             },

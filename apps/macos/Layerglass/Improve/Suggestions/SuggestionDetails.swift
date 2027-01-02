@@ -41,6 +41,9 @@ extension Suggestion {
         return choice ?? recommended
     }
 
+    /// The scope that the user accepted or rejected.
+    var decidedReach: Reach { rejectedReach ?? reach }
+
     /// The two scopes have independent file lists and proposed edits.
     func files(for reach: Reach) -> [PlannedFile] {
         switch reach {

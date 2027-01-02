@@ -32,7 +32,7 @@ struct SuggestionCard: View {
     private var expanded: Bool { model.place.suggestion == item.id }
     /// Shows the selected scope while a decision is pending. Afterward, shows the scope chosen at acceptance.
     private var reach: Reach {
-        item.status == .open ? model.reach(of: item) : item.reach
+        item.status == .open ? model.reach(of: item) : item.decidedReach
     }
 
     var body: some View {
