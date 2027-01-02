@@ -1,0 +1,44 @@
+name: Bug report
+description: Report incorrect results, slowdowns or crashes.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English or Chinese. Use fictional names, paths and credentials. Remove account details, project names and private messages from screenshots and excerpts. [Report security issues privately](https://github.com/Astrix74/layerglass/security/advisories/new).
+  - type: textarea
+    id: actual
+    attributes:
+      label: Expected and actual behavior
+      description: What did you expect to see? What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Which tool, project scope and actions led to the problem?
+    validations:
+      required: true
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Minimal configuration
+      description: If relevant, include just the files and lines needed to reproduce the bug.
+  - type: input
+    id: tool
+    attributes:
+      label: Coding tool and version
+      placeholder: Codex 0.180.0
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and version
+      placeholder: macOS 26.4 or Windows 11
+    validations:
+      required: true
+  - type: input
+    id: layerglass
+    attributes:
+      label: Layerglass version or commit
+    validations:
+      required: true

@@ -1,0 +1,5533 @@
+{
+  "context": {
+    "alternate": {
+      "files": [
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f1>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/.agents/skills/lint/SKILL.md",
+          "real": "<o2>",
+          "revision": "<r3>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f95>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/.agents/skills/lint/SKILL.md",
+          "real": "<o2>",
+          "revision": "<r3>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f96>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/.agents/skills/lint/SKILL.md",
+          "real": "<o2>",
+          "revision": "<r3>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 5,
+          "error": null,
+          "id": "<f97>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": "~/.kimi-code/guide.md",
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/.kimi-code/AGENTS.md",
+          "real": "<o7>",
+          "revision": "<r8>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 0,
+          "error": null,
+          "id": "<f98>",
+          "lang": "markdown",
+          "lines": 0,
+          "linkTo": null,
+          "name": "SYSTEM.md",
+          "origin": "disk",
+          "path": "~/.kimi-code/SYSTEM.md",
+          "real": "<f98>",
+          "revision": "<r10>",
+          "role": null,
+          "secrets": 0,
+          "state": "unreadable"
+        },
+        {
+          "bytes": 29,
+          "error": null,
+          "id": "<f99>",
+          "lang": "toml",
+          "lines": 1,
+          "linkTo": null,
+          "name": "config.toml",
+          "origin": "disk",
+          "path": "~/.kimi-code/config.toml",
+          "real": "<o12>",
+          "revision": "<r13>",
+          "role": null,
+          "secrets": 1,
+          "state": "text"
+        },
+        {
+          "bytes": 56,
+          "error": null,
+          "id": "<f100>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "mcp.json",
+          "origin": "disk",
+          "path": "~/.kimi-code/mcp.json",
+          "real": "<o15>",
+          "revision": "<r16>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 158,
+          "error": null,
+          "id": "<f101>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "installed.json",
+          "origin": "disk",
+          "path": "~/.kimi-code/plugins/installed.json",
+          "real": "<o18>",
+          "revision": "<r19>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 6,
+          "error": null,
+          "id": "<f102>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "tag.md",
+          "origin": "disk",
+          "path": "~/.kimi-code/plugins/managed/notes/commands/tag.md",
+          "real": "<o21>",
+          "revision": "<r22>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 235,
+          "error": null,
+          "id": "<f103>",
+          "lang": "json",
+          "lines": 2,
+          "linkTo": null,
+          "name": "kimi.plugin.json",
+          "origin": "disk",
+          "path": "~/.kimi-code/plugins/managed/notes/kimi.plugin.json",
+          "real": "<o24>",
+          "revision": "<r25>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f104>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/.kimi-code/plugins/managed/notes/skills/lint/SKILL.md",
+          "real": "<o27>",
+          "revision": "<r28>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 1,
+          "error": {
+            "code": "tomlSyntax",
+            "column": 2,
+            "line": 1
+          },
+          "id": "<f29>",
+          "lang": "toml",
+          "lines": 1,
+          "linkTo": null,
+          "name": "config.toml",
+          "origin": "disk",
+          "path": "~/broken/config.toml",
+          "real": "<o30>",
+          "revision": "<r31>",
+          "role": "codexConfig",
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 1,
+          "error": {
+            "code": "tomlSyntax",
+            "column": 2,
+            "line": 1
+          },
+          "id": "<f105>",
+          "lang": "toml",
+          "lines": 1,
+          "linkTo": null,
+          "name": "config.toml",
+          "origin": "disk",
+          "path": "~/broken/config.toml",
+          "real": "<o30>",
+          "revision": "<r31>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 0,
+          "error": null,
+          "id": "<f106>",
+          "lang": "toml",
+          "lines": 0,
+          "linkTo": null,
+          "name": "tui.toml",
+          "origin": "disk",
+          "path": "~/broken/tui.toml",
+          "real": "<o34>",
+          "revision": "<r35>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f36>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/repo/.agents/skills/lint/SKILL.md",
+          "real": "<o37>",
+          "revision": "<r38>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f107>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/repo/.agents/skills/lint/SKILL.md",
+          "real": "<o37>",
+          "revision": "<r38>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f108>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/repo/.agents/skills/lint/SKILL.md",
+          "real": "<o37>",
+          "revision": "<r38>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 41,
+          "error": null,
+          "id": "<f109>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "mcp.json",
+          "origin": "disk",
+          "path": "~/repo/.kimi-code/mcp.json",
+          "real": "<o42>",
+          "revision": "<r43>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 41,
+          "error": null,
+          "id": "<f110>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "mcp.json",
+          "origin": "disk",
+          "path": "~/repo/.kimi-code/mcp.json",
+          "real": "<o42>",
+          "revision": "<r43>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 7,
+          "error": null,
+          "id": "<f45>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/repo/AGENTS.md",
+          "real": "<o46>",
+          "revision": "<r47>",
+          "role": "codexInstructions",
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 7,
+          "error": null,
+          "id": "<f111>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/repo/AGENTS.md",
+          "real": "<o46>",
+          "revision": "<r47>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 7,
+          "error": null,
+          "id": "<f112>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/repo/AGENTS.md",
+          "real": "<o46>",
+          "revision": "<r47>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        }
+      ],
+      "folderLinks": [],
+      "registeredFolders": [
+        {
+          "id": "<d50>",
+          "path": "~/broken",
+          "setups": [
+            "<s51>",
+            "<s52>"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "id": "claudeCode",
+          "setups": [
+            {
+              "files": [],
+              "global": "~/.claude.json",
+              "home": "~/.claude",
+              "how": {
+                "k": "default"
+              },
+              "id": "<s53>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "claudeMd",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "outputStyles",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "skills",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codeIntelligence",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "mcp",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "subagents",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "workflows",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "messaging",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "hooks",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "plugins",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "settings",
+                  "items": [],
+                  "unread": []
+                }
+              ],
+              "login": {
+                "k": "missing"
+              },
+              "projects": [
+                {
+                  "files": [
+                    {
+                      "file": "<f45>",
+                      "idle": false,
+                      "kinds": [
+                        "claudeMd"
+                      ],
+                      "linked": false
+                    }
+                  ],
+                  "gone": false,
+                  "id": "<p54>",
+                  "inherited": [],
+                  "kinds": [
+                    {
+                      "files": [],
+                      "id": "claudeMd",
+                      "items": [
+                        {
+                          "detail": {
+                            "depth": 0,
+                            "hint": null,
+                            "k": "memory",
+                            "off": null,
+                            "onDemand": false,
+                            "parent": null,
+                            "paths": [],
+                            "uses": []
+                          },
+                          "file": "<f45>",
+                          "group": "claudeMd",
+                          "id": "<i55>",
+                          "lines": null,
+                          "name": "AGENTS.md",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    }
+                  ],
+                  "lastUsed": null,
+                  "name": "repo",
+                  "path": "~/repo",
+                  "pluginSwitches": [],
+                  "preview": true,
+                  "restated": [],
+                  "settings": {
+                    "apart": [],
+                    "count": 0,
+                    "layered": [],
+                    "merged": [],
+                    "notCounted": [],
+                    "unresolved": []
+                  },
+                  "trust": null,
+                  "used": false
+                }
+              ],
+              "provider": null,
+              "providerIssue": "noRecord"
+            }
+          ],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "codex",
+          "setups": [
+            {
+              "files": [
+                {
+                  "file": "<f29>",
+                  "idle": false,
+                  "kinds": [
+                    "codexConfig"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f1>",
+                  "idle": false,
+                  "kinds": [
+                    "codexSkills"
+                  ],
+                  "linked": false
+                }
+              ],
+              "global": "~/broken/config.toml",
+              "home": "~/broken",
+              "how": {
+                "k": "added"
+              },
+              "id": "<s51>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "codexInstructions",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codexMemories",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codexSkills",
+                  "items": [
+                    {
+                      "detail": {
+                        "blockedByPolicy": false,
+                        "claudeOnly": false,
+                        "command": "$lint",
+                        "description": "check code",
+                        "diagnostic": null,
+                        "fields": [],
+                        "folder": {
+                          "cut": false,
+                          "entries": [
+                            {
+                              "depth": 0,
+                              "file": "<f1>",
+                              "item": null,
+                              "name": "SKILL.md",
+                              "unlisted": false
+                            }
+                          ],
+                          "files": 1,
+                          "id": "<d56>",
+                          "linkTo": null,
+                          "path": "~/.agents/skills/lint"
+                        },
+                        "k": "skill",
+                        "manualOnly": false,
+                        "replacedBy": null,
+                        "uses": [],
+                        "visibility": null
+                      },
+                      "file": "<f1>",
+                      "group": "plain",
+                      "id": "<i57>",
+                      "lines": null,
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codexMcp",
+                  "items": [],
+                  "unread": [
+                    "<f29>"
+                  ]
+                },
+                {
+                  "files": [],
+                  "id": "codexSubagents",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codexPlugins",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codexHooks",
+                  "items": [],
+                  "unread": [
+                    "<f29>"
+                  ]
+                },
+                {
+                  "files": [],
+                  "id": "codexRules",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [
+                    "<f29>"
+                  ],
+                  "id": "codexConfig",
+                  "items": [],
+                  "unread": [
+                    "<f29>"
+                  ]
+                }
+              ],
+              "login": {
+                "k": "unreadable"
+              },
+              "projects": [
+                {
+                  "files": [
+                    {
+                      "file": "<f45>",
+                      "idle": false,
+                      "kinds": [
+                        "codexInstructions"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f36>",
+                      "idle": false,
+                      "kinds": [
+                        "codexSkills"
+                      ],
+                      "linked": false
+                    }
+                  ],
+                  "gone": false,
+                  "id": "<p54>",
+                  "inherited": [],
+                  "kinds": [
+                    {
+                      "files": [],
+                      "id": "codexInstructions",
+                      "items": [
+                        {
+                          "detail": {
+                            "depth": 0,
+                            "hint": null,
+                            "k": "memory",
+                            "off": null,
+                            "onDemand": false,
+                            "parent": null,
+                            "paths": [],
+                            "uses": []
+                          },
+                          "file": "<f45>",
+                          "group": "plain",
+                          "id": "<i58>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "AGENTS.md",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "codexSkills",
+                      "items": [
+                        {
+                          "detail": {
+                            "blockedByPolicy": false,
+                            "claudeOnly": false,
+                            "command": "$lint",
+                            "description": "check code",
+                            "diagnostic": null,
+                            "fields": [],
+                            "folder": {
+                              "cut": false,
+                              "entries": [
+                                {
+                                  "depth": 0,
+                                  "file": "<f36>",
+                                  "item": null,
+                                  "name": "SKILL.md",
+                                  "unlisted": false
+                                }
+                              ],
+                              "files": 1,
+                              "id": "<d59>",
+                              "linkTo": null,
+                              "path": "~/repo/.agents/skills/lint"
+                            },
+                            "k": "skill",
+                            "manualOnly": false,
+                            "replacedBy": null,
+                            "uses": [],
+                            "visibility": null
+                          },
+                          "file": "<f36>",
+                          "group": "plain",
+                          "id": "<i60>",
+                          "lines": null,
+                          "name": "lint",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    }
+                  ],
+                  "lastUsed": null,
+                  "name": "repo",
+                  "path": "~/repo",
+                  "pluginSwitches": [],
+                  "preview": true,
+                  "restated": [],
+                  "settings": {
+                    "apart": [],
+                    "count": 0,
+                    "layered": [
+                      {
+                        "file": "<f29>",
+                        "source": "user"
+                      }
+                    ],
+                    "merged": [],
+                    "notCounted": [],
+                    "unresolved": [
+                      "<f29>"
+                    ]
+                  },
+                  "trust": null,
+                  "used": false
+                }
+              ],
+              "provider": null,
+              "providerIssue": "unreadable"
+            }
+          ],
+          "status": "configurationOnly",
+          "version": null
+        },
+        {
+          "id": "openCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "zCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "kimiCode",
+          "setups": [
+            {
+              "files": [
+                {
+                  "file": "<f99>",
+                  "idle": false,
+                  "kinds": [
+                    "settings"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f98>",
+                  "idle": false,
+                  "kinds": [
+                    "codexInstructions"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f100>",
+                  "idle": false,
+                  "kinds": [
+                    "mcp"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f97>",
+                  "idle": false,
+                  "kinds": [
+                    "codexInstructions"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f95>",
+                  "idle": false,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f101>",
+                  "idle": false,
+                  "kinds": [
+                    "plugins"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f103>",
+                  "idle": false,
+                  "kinds": [
+                    "plugins",
+                    "hooks",
+                    "mcp",
+                    "codexInstructions"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f104>",
+                  "idle": false,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f102>",
+                  "idle": false,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                }
+              ],
+              "global": "~/.kimi-code",
+              "home": "~/.kimi-code",
+              "how": {
+                "k": "default"
+              },
+              "id": "<s61>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "codexInstructions",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Instructions",
+                        "description": null,
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.kimi-code"
+                        },
+                        "k": "declaration",
+                        "link": "~/.kimi-code/guide.md",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f97>",
+                      "group": "plain",
+                      "id": "<i113>",
+                      "lines": null,
+                      "name": "AGENTS.md",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "System prompt",
+                        "description": null,
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.kimi-code"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "problem": "brokenLink",
+                        "reason": "Incomplete source",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Unconfirmed",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f98>",
+                      "group": "plain",
+                      "id": "<i114>",
+                      "lines": null,
+                      "name": "SYSTEM.md",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "System prompt",
+                        "content": {
+                          "count": 0,
+                          "entries": [],
+                          "k": "value",
+                          "secret": null,
+                          "shape": "string",
+                          "text": "Be brief.",
+                          "written": {
+                            "file": "<f103>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f103>",
+                      "group": "plain",
+                      "id": "<i115>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "systemPrompt",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": [
+                    "<f98>"
+                  ]
+                },
+                {
+                  "files": [],
+                  "id": "skills",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d116>",
+                          "linkTo": null,
+                          "path": "~/.agents/skills/lint"
+                        },
+                        "description": "check code",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.agents/skills"
+                        },
+                        "invocation": {
+                          "automatic": true,
+                          "command": "/skill:lint",
+                          "fields": [],
+                          "manual": true
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Compatibility",
+                        "state": "Selected",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f95>",
+                      "group": "plain",
+                      "id": "<i117>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d118>",
+                          "linkTo": null,
+                          "path": "~/.kimi-code/plugins/managed/notes/skills/lint"
+                        },
+                        "description": "check code",
+                        "fields": [
+                          {
+                            "ignored": null,
+                            "name": "name",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "lint",
+                              "written": {
+                                "file": "<f104>",
+                                "lines": {
+                                  "from": 2,
+                                  "to": 2
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.kimi-code/plugins/managed/notes/skills"
+                        },
+                        "invocation": {
+                          "automatic": true,
+                          "command": "/skill:notes:lint",
+                          "fields": [],
+                          "manual": true
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [
+                          {
+                            "file": "<f103>",
+                            "item": null,
+                            "kind": "Imported by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f104>",
+                      "group": "plain",
+                      "id": "<i119>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "notes:lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Commands",
+                        "description": "Tag it",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.kimi-code/plugins/managed/notes/commands"
+                        },
+                        "invocation": {
+                          "automatic": null,
+                          "command": "/notes:tag",
+                          "fields": [],
+                          "manual": true
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [
+                          {
+                            "file": "<f103>",
+                            "item": null,
+                            "kind": "Imported by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f102>",
+                      "group": "plain",
+                      "id": "<i120>",
+                      "lines": null,
+                      "name": "notes:tag",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "mcp",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": null,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": null,
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Missing connection",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Invalid",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f100>",
+                      "group": "plain",
+                      "id": "<i121>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "invalid",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": "check",
+                          "defaultTransport": true,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": "stdio",
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f100>",
+                      "group": "plain",
+                      "id": "<i122>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": null,
+                          "defaultTransport": true,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": "http",
+                          "url": "https://example.org/mcp"
+                        },
+                        "description": null,
+                        "fields": [
+                          {
+                            "ignored": null,
+                            "name": "bearerTokenEnvVar",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "TOKEN",
+                              "written": {
+                                "file": "<f103>",
+                                "lines": {
+                                  "from": 2,
+                                  "to": 2
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f103>",
+                      "group": "plain",
+                      "id": "<i123>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "plugin-notes:lint",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "subagents",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "hooks",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Hooks",
+                        "content": {
+                          "event": "Stop",
+                          "handler": "command",
+                          "k": "hook",
+                          "matcher": null,
+                          "runs": "check"
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "hook",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f103>",
+                      "group": "plain",
+                      "id": "<i124>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "Stop",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "plugins",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Plugins",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d125>",
+                          "linkTo": null,
+                          "path": "~/.kimi-code/plugins/managed/notes"
+                        },
+                        "description": null,
+                        "fields": [
+                          {
+                            "ignored": null,
+                            "name": "version",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "1.0.0",
+                              "written": {
+                                "file": "<f103>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "ignored": null,
+                            "name": "skills",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "./skills",
+                              "written": {
+                                "file": "<f103>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "ignored": null,
+                            "name": "commands",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "./commands",
+                              "written": {
+                                "file": "<f103>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "ignored": null,
+                            "name": "systemPrompt",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "Be brief.",
+                              "written": {
+                                "file": "<f103>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "ignored": null,
+                            "name": "hooks",
+                            "value": {
+                              "count": 1,
+                              "entries": [
+                                {
+                                  "count": 2,
+                                  "depth": 0,
+                                  "id": "<v126>",
+                                  "name": null,
+                                  "secret": null,
+                                  "shape": "map",
+                                  "text": "",
+                                  "written": {
+                                    "file": "<f103>",
+                                    "lines": {
+                                      "from": 2,
+                                      "to": 2
+                                    }
+                                  }
+                                },
+                                {
+                                  "count": 0,
+                                  "depth": 1,
+                                  "id": "<v127>",
+                                  "name": "event",
+                                  "secret": null,
+                                  "shape": "string",
+                                  "text": "Stop",
+                                  "written": {
+                                    "file": "<f103>",
+                                    "lines": {
+                                      "from": 2,
+                                      "to": 2
+                                    }
+                                  }
+                                },
+                                {
+                                  "count": 0,
+                                  "depth": 1,
+                                  "id": "<v128>",
+                                  "name": "command",
+                                  "secret": null,
+                                  "shape": "string",
+                                  "text": "check",
+                                  "written": {
+                                    "file": "<f103>",
+                                    "lines": {
+                                      "from": 2,
+                                      "to": 2
+                                    }
+                                  }
+                                }
+                              ],
+                              "secret": null,
+                              "shape": "list",
+                              "text": "",
+                              "written": {
+                                "file": "<f103>",
+                                "lines": {
+                                  "from": 2,
+                                  "to": 2
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "ignored": null,
+                            "name": "mcpServers",
+                            "value": {
+                              "count": 1,
+                              "entries": [
+                                {
+                                  "count": 2,
+                                  "depth": 0,
+                                  "id": "<v129>",
+                                  "name": "lint",
+                                  "secret": null,
+                                  "shape": "map",
+                                  "text": "",
+                                  "written": {
+                                    "file": "<f103>",
+                                    "lines": {
+                                      "from": 2,
+                                      "to": 2
+                                    }
+                                  }
+                                },
+                                {
+                                  "count": 0,
+                                  "depth": 1,
+                                  "id": "<v130>",
+                                  "name": "url",
+                                  "secret": null,
+                                  "shape": "string",
+                                  "text": "https://example.org/mcp",
+                                  "written": {
+                                    "file": "<f103>",
+                                    "lines": {
+                                      "from": 2,
+                                      "to": 2
+                                    }
+                                  }
+                                },
+                                {
+                                  "count": 0,
+                                  "depth": 1,
+                                  "id": "<v131>",
+                                  "name": "bearerTokenEnvVar",
+                                  "secret": null,
+                                  "shape": "string",
+                                  "text": "TOKEN",
+                                  "written": {
+                                    "file": "<f103>",
+                                    "lines": {
+                                      "from": 2,
+                                      "to": 2
+                                    }
+                                  }
+                                }
+                              ],
+                              "secret": null,
+                              "shape": "map",
+                              "text": "",
+                              "written": {
+                                "file": "<f103>",
+                                "lines": {
+                                  "from": 2,
+                                  "to": 2
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.kimi-code/plugins/managed"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "plugin",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "kimiCode",
+                        "value": "1.0.0"
+                      },
+                      "file": "<f103>",
+                      "group": "plain",
+                      "id": "<i132>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "notes",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "settings",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": null,
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": null,
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": 0,
+                            "shape": "string",
+                            "text": "••••••••",
+                            "written": {
+                              "file": "<f99>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Loading not checked",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Declared",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f99>",
+                      "group": "plain",
+                      "id": "<i133>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "api_key",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                }
+              ],
+              "projects": [
+                {
+                  "files": [
+                    {
+                      "file": "<f109>",
+                      "idle": false,
+                      "kinds": [
+                        "mcp"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f111>",
+                      "idle": false,
+                      "kinds": [
+                        "codexInstructions"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f107>",
+                      "idle": false,
+                      "kinds": [
+                        "skills"
+                      ],
+                      "linked": false
+                    }
+                  ],
+                  "gone": false,
+                  "id": "<p54>",
+                  "inherited": [
+                    "<i117>",
+                    "<i119>",
+                    "<i120>",
+                    "<i121>",
+                    "<i122>",
+                    "<i123>",
+                    "<i124>",
+                    "<i132>",
+                    "<i133>"
+                  ],
+                  "kinds": [
+                    {
+                      "files": [],
+                      "id": "codexInstructions",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "Instructions",
+                            "description": null,
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/.kimi-code"
+                            },
+                            "k": "declaration",
+                            "link": "~/.kimi-code/guide.md",
+                            "problem": null,
+                            "reason": "Declared here",
+                            "relations": [],
+                            "scope": "Personal",
+                            "state": "Selected",
+                            "tool": "kimiCode",
+                            "value": null
+                          },
+                          "file": "<f97>",
+                          "group": "plain",
+                          "id": "<i113>",
+                          "lines": null,
+                          "name": "AGENTS.md",
+                          "plugin": null,
+                          "source": "user"
+                        },
+                        {
+                          "detail": {
+                            "category": "Instructions",
+                            "description": null,
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/repo"
+                            },
+                            "k": "declaration",
+                            "link": null,
+                            "problem": null,
+                            "reason": "Declared here",
+                            "relations": [],
+                            "scope": "Project",
+                            "state": "Selected",
+                            "tool": "kimiCode",
+                            "value": null
+                          },
+                          "file": "<f111>",
+                          "group": "plain",
+                          "id": "<i134>",
+                          "lines": null,
+                          "name": "AGENTS.md",
+                          "plugin": null,
+                          "source": "project"
+                        },
+                        {
+                          "detail": {
+                            "category": "System prompt",
+                            "description": null,
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/.kimi-code"
+                            },
+                            "k": "declaration",
+                            "link": null,
+                            "problem": "brokenLink",
+                            "reason": "Incomplete source",
+                            "relations": [],
+                            "scope": "Personal",
+                            "state": "Unconfirmed",
+                            "tool": "kimiCode",
+                            "value": null
+                          },
+                          "file": "<f98>",
+                          "group": "plain",
+                          "id": "<i114>",
+                          "lines": null,
+                          "name": "SYSTEM.md",
+                          "plugin": null,
+                          "source": "user"
+                        },
+                        {
+                          "detail": {
+                            "category": "System prompt",
+                            "content": {
+                              "count": 0,
+                              "entries": [],
+                              "k": "value",
+                              "secret": null,
+                              "shape": "string",
+                              "text": "Be brief.",
+                              "written": {
+                                "file": "<f103>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            },
+                            "description": null,
+                            "folder": null,
+                            "k": "declaration",
+                            "link": null,
+                            "problem": null,
+                            "reason": "Declared here",
+                            "relations": [],
+                            "scope": "Personal",
+                            "state": "Selected",
+                            "tool": "kimiCode",
+                            "value": null
+                          },
+                          "file": "<f103>",
+                          "group": "plain",
+                          "id": "<i115>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "systemPrompt",
+                          "plugin": null,
+                          "source": "user"
+                        }
+                      ],
+                      "unread": [
+                        "<f98>"
+                      ]
+                    },
+                    {
+                      "files": [],
+                      "id": "skills",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "Skills",
+                            "contents": {
+                              "cut": true,
+                              "entries": [],
+                              "files": 0,
+                              "id": "<d135>",
+                              "linkTo": null,
+                              "path": "~/repo/.agents/skills/lint"
+                            },
+                            "description": "check code",
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/repo/.agents/skills"
+                            },
+                            "invocation": {
+                              "automatic": true,
+                              "command": "/skill:lint",
+                              "fields": [],
+                              "manual": true
+                            },
+                            "k": "declaration",
+                            "link": null,
+                            "owner": "skill",
+                            "problem": null,
+                            "reason": "Higher priority",
+                            "relations": [
+                              {
+                                "file": "<f95>",
+                                "item": "<i117>",
+                                "kind": "Overrides"
+                              }
+                            ],
+                            "scope": "Project",
+                            "state": "Selected",
+                            "tool": "kimiCode",
+                            "value": null
+                          },
+                          "file": "<f107>",
+                          "group": "plain",
+                          "id": "<i136>",
+                          "lines": {
+                            "from": 2,
+                            "to": 2
+                          },
+                          "name": "lint",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "mcp",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "MCP",
+                            "content": {
+                              "command": null,
+                              "env": null,
+                              "headers": null,
+                              "k": "server",
+                              "transport": null,
+                              "url": null
+                            },
+                            "description": null,
+                            "fields": [
+                              {
+                                "ignored": null,
+                                "name": "enabled",
+                                "value": {
+                                  "count": 0,
+                                  "entries": [],
+                                  "secret": null,
+                                  "shape": "literal",
+                                  "text": "false",
+                                  "written": {
+                                    "file": "<f109>",
+                                    "lines": {
+                                      "from": 1,
+                                      "to": 1
+                                    }
+                                  }
+                                }
+                              }
+                            ],
+                            "folder": null,
+                            "k": "declaration",
+                            "link": null,
+                            "owner": "mcpServer",
+                            "problem": null,
+                            "reason": "Trust required",
+                            "relations": [
+                              {
+                                "file": "<f100>",
+                                "item": "<i122>",
+                                "kind": "Same name"
+                              }
+                            ],
+                            "scope": "Project",
+                            "state": "Unconfirmed",
+                            "tool": "kimiCode",
+                            "value": null
+                          },
+                          "file": "<f109>",
+                          "group": "plain",
+                          "id": "<i137>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "lint",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "subagents",
+                      "items": [],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "hooks",
+                      "items": [],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "plugins",
+                      "items": [],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "settings",
+                      "items": [],
+                      "unread": []
+                    }
+                  ],
+                  "lastUsed": null,
+                  "name": "repo",
+                  "path": "~/repo",
+                  "pluginSwitches": [],
+                  "preview": true,
+                  "restated": [
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d116>",
+                          "linkTo": null,
+                          "path": "~/.agents/skills/lint"
+                        },
+                        "description": "check code",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.agents/skills"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f107>",
+                            "item": "<i136>",
+                            "kind": "Overridden by"
+                          }
+                        ],
+                        "scope": "Compatibility",
+                        "state": "Overridden",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f95>",
+                      "group": "plain",
+                      "id": "<i117>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": "check",
+                          "defaultTransport": true,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": "stdio",
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [
+                          {
+                            "file": "<f109>",
+                            "item": "<i137>",
+                            "kind": "Same name"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f100>",
+                      "group": "plain",
+                      "id": "<i122>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "settings": {
+                    "apart": [],
+                    "count": 0,
+                    "layered": [],
+                    "merged": [],
+                    "notCounted": [
+                      {
+                        "item": "<i133>",
+                        "reason": {
+                          "k": "rule",
+                          "reason": "Loading not checked",
+                          "state": "Declared"
+                        }
+                      }
+                    ],
+                    "unresolved": []
+                  },
+                  "trust": null,
+                  "used": false,
+                  "withoutItems": [
+                    "<f101>"
+                  ]
+                }
+              ],
+              "provider": null,
+              "providerIssue": null
+            },
+            {
+              "files": [
+                {
+                  "file": "<f105>",
+                  "idle": false,
+                  "kinds": [
+                    "settings"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f106>",
+                  "idle": false,
+                  "kinds": [
+                    "settings"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f96>",
+                  "idle": false,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                }
+              ],
+              "global": "~/broken",
+              "home": "~/broken",
+              "how": {
+                "k": "added"
+              },
+              "id": "<s52>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "codexInstructions",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "skills",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d138>",
+                          "linkTo": null,
+                          "path": "~/.agents/skills/lint"
+                        },
+                        "description": "check code",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.agents/skills"
+                        },
+                        "invocation": {
+                          "automatic": true,
+                          "command": "/skill:lint",
+                          "fields": [],
+                          "manual": true
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Compatibility",
+                        "state": "Selected",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f96>",
+                      "group": "plain",
+                      "id": "<i139>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "mcp",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "subagents",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "hooks",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "plugins",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "settings",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Invalid declaration",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Invalid",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f105>",
+                      "group": "plain",
+                      "id": "<i140>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "config.toml",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Terminal settings",
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Loading not checked",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Declared",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f106>",
+                      "group": "plain",
+                      "id": "<i141>",
+                      "lines": null,
+                      "name": "tui.toml",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                }
+              ],
+              "projects": [
+                {
+                  "files": [
+                    {
+                      "file": "<f110>",
+                      "idle": false,
+                      "kinds": [
+                        "mcp"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f112>",
+                      "idle": false,
+                      "kinds": [
+                        "codexInstructions"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f108>",
+                      "idle": false,
+                      "kinds": [
+                        "skills"
+                      ],
+                      "linked": false
+                    }
+                  ],
+                  "gone": false,
+                  "id": "<p54>",
+                  "inherited": [
+                    "<i139>",
+                    "<i140>",
+                    "<i141>"
+                  ],
+                  "kinds": [
+                    {
+                      "files": [],
+                      "id": "codexInstructions",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "Instructions",
+                            "description": null,
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/repo"
+                            },
+                            "k": "declaration",
+                            "link": null,
+                            "problem": null,
+                            "reason": "Declared here",
+                            "relations": [],
+                            "scope": "Project",
+                            "state": "Selected",
+                            "tool": "kimiCode",
+                            "value": null
+                          },
+                          "file": "<f112>",
+                          "group": "plain",
+                          "id": "<i142>",
+                          "lines": null,
+                          "name": "AGENTS.md",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "skills",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "Skills",
+                            "contents": {
+                              "cut": true,
+                              "entries": [],
+                              "files": 0,
+                              "id": "<d143>",
+                              "linkTo": null,
+                              "path": "~/repo/.agents/skills/lint"
+                            },
+                            "description": "check code",
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/repo/.agents/skills"
+                            },
+                            "invocation": {
+                              "automatic": true,
+                              "command": "/skill:lint",
+                              "fields": [],
+                              "manual": true
+                            },
+                            "k": "declaration",
+                            "link": null,
+                            "owner": "skill",
+                            "problem": null,
+                            "reason": "Higher priority",
+                            "relations": [
+                              {
+                                "file": "<f96>",
+                                "item": "<i139>",
+                                "kind": "Overrides"
+                              }
+                            ],
+                            "scope": "Project",
+                            "state": "Selected",
+                            "tool": "kimiCode",
+                            "value": null
+                          },
+                          "file": "<f108>",
+                          "group": "plain",
+                          "id": "<i144>",
+                          "lines": {
+                            "from": 2,
+                            "to": 2
+                          },
+                          "name": "lint",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "mcp",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "MCP",
+                            "content": {
+                              "command": null,
+                              "env": null,
+                              "headers": null,
+                              "k": "server",
+                              "transport": null,
+                              "url": null
+                            },
+                            "description": null,
+                            "fields": [
+                              {
+                                "ignored": null,
+                                "name": "enabled",
+                                "value": {
+                                  "count": 0,
+                                  "entries": [],
+                                  "secret": null,
+                                  "shape": "literal",
+                                  "text": "false",
+                                  "written": {
+                                    "file": "<f110>",
+                                    "lines": {
+                                      "from": 1,
+                                      "to": 1
+                                    }
+                                  }
+                                }
+                              }
+                            ],
+                            "folder": null,
+                            "k": "declaration",
+                            "link": null,
+                            "owner": "mcpServer",
+                            "problem": null,
+                            "reason": "Trust required",
+                            "relations": [],
+                            "scope": "Project",
+                            "state": "Unconfirmed",
+                            "tool": "kimiCode",
+                            "value": null
+                          },
+                          "file": "<f110>",
+                          "group": "plain",
+                          "id": "<i145>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "lint",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "subagents",
+                      "items": [],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "settings",
+                      "items": [],
+                      "unread": []
+                    }
+                  ],
+                  "lastUsed": null,
+                  "name": "repo",
+                  "path": "~/repo",
+                  "pluginSwitches": [],
+                  "preview": true,
+                  "restated": [
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d138>",
+                          "linkTo": null,
+                          "path": "~/.agents/skills/lint"
+                        },
+                        "description": "check code",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.agents/skills"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f108>",
+                            "item": "<i144>",
+                            "kind": "Overridden by"
+                          }
+                        ],
+                        "scope": "Compatibility",
+                        "state": "Overridden",
+                        "tool": "kimiCode",
+                        "value": null
+                      },
+                      "file": "<f96>",
+                      "group": "plain",
+                      "id": "<i139>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "settings": {
+                    "apart": [
+                      "<f106>"
+                    ],
+                    "count": 0,
+                    "layered": [],
+                    "merged": [],
+                    "notCounted": [
+                      {
+                        "item": "<i140>",
+                        "reason": {
+                          "k": "rule",
+                          "reason": "Invalid declaration",
+                          "state": "Invalid"
+                        }
+                      }
+                    ],
+                    "unresolved": []
+                  },
+                  "trust": null,
+                  "used": false
+                }
+              ],
+              "provider": null,
+              "providerIssue": null
+            }
+          ],
+          "status": "installed",
+          "version": "2.3.4"
+        },
+        {
+          "id": "openClaw",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "antigravityCli",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        }
+      ]
+    },
+    "clients": [
+      [
+        "kimiCode",
+        "Homebrew",
+        "1.2.3",
+        false,
+        "/opt/homebrew/Cellar/kimi-code/1.2.3"
+      ],
+      [
+        "kimiCode",
+        "Homebrew",
+        "2.3.4",
+        false,
+        "/usr/local/Caskroom/kimi-code/2.3.4"
+      ]
+    ],
+    "diagnostics": [
+      {
+        "diagnostics": [],
+        "facts": {
+          "incomplete": [],
+          "order": {
+            "idle": [],
+            "later": [],
+            "now": []
+          },
+          "skills": {}
+        },
+        "setup": "<s53>",
+        "tool": "claudeCode"
+      },
+      {
+        "diagnostics": [
+          {
+            "affected": [
+              "codexMcp",
+              "codexHooks",
+              "codexMemories",
+              "codexSkills",
+              "codexPlugins"
+            ],
+            "aliases": [],
+            "blocksConfiguration": true,
+            "id": "<d146>",
+            "kind": "codexConfig",
+            "reason": {
+              "error": {
+                "code": "tomlSyntax",
+                "column": 2,
+                "line": 1
+              },
+              "k": "syntax"
+            },
+            "related": [],
+            "source": {
+              "file": "<f29>",
+              "item": null,
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem"
+          }
+        ],
+        "facts": {
+          "incomplete": [
+            "codexMemories",
+            "codexSkills",
+            "codexMcp",
+            "codexPlugins",
+            "codexHooks",
+            "codexConfig"
+          ],
+          "order": {
+            "idle": [],
+            "later": [],
+            "now": []
+          },
+          "skills": {
+            "<i57>": "both"
+          }
+        },
+        "setup": "<s51>",
+        "tool": "codex"
+      },
+      {
+        "diagnostics": [
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d147>",
+            "kind": "codexInstructions",
+            "reason": {
+              "k": "reference",
+              "problem": "brokenLink"
+            },
+            "related": [],
+            "source": {
+              "file": "<f9>",
+              "item": null,
+              "lines": null
+            },
+            "state": "unknown"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d148>",
+            "kind": "mcp",
+            "reason": {
+              "k": "invalidSetting"
+            },
+            "related": [],
+            "source": {
+              "file": "<f14>",
+              "item": "<i70>",
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem"
+          }
+        ],
+        "facts": {
+          "incomplete": [
+            "codexInstructions"
+          ],
+          "order": {
+            "idle": [],
+            "later": [],
+            "now": [
+              {
+                "item": "<i62>",
+                "number": 1
+              },
+              {
+                "item": "<i63>",
+                "number": 2
+              },
+              {
+                "item": "<i64>",
+                "number": 3
+              }
+            ]
+          },
+          "skills": {
+            "<i66>": "both",
+            "<i68>": "both"
+          }
+        },
+        "setup": "<s61>",
+        "tool": "kimiCode"
+      }
+    ],
+    "masked": [
+      "~/.kimi-code/config.toml"
+    ],
+    "personal": {
+      "shared": [
+        {
+          "by": "codex",
+          "file": "<f1>",
+          "item": "<i57>",
+          "kind": "codexSkills",
+          "target": "<f4>",
+          "tool": "kimiCode"
+        },
+        {
+          "by": "codex",
+          "file": "<f1>",
+          "item": "<i57>",
+          "kind": "codexSkills",
+          "target": "<i66>",
+          "tool": "kimiCode"
+        },
+        {
+          "by": "kimiCode",
+          "file": "<f4>",
+          "item": "<i66>",
+          "kind": "skills",
+          "target": "<f1>",
+          "tool": "codex"
+        },
+        {
+          "by": "kimiCode",
+          "file": "<f4>",
+          "item": "<i66>",
+          "kind": "skills",
+          "target": "<i57>",
+          "tool": "codex"
+        }
+      ],
+      "sources": [
+        {
+          "applicable": true,
+          "entries": [
+            {
+              "file": "<f1>",
+              "item": "<i57>",
+              "kind": "codexSkills",
+              "selected": true,
+              "tool": "codex"
+            },
+            {
+              "file": "<f4>",
+              "item": "<i66>",
+              "kind": "skills",
+              "selected": true,
+              "tool": "kimiCode"
+            }
+          ],
+          "real": "<o2>"
+        }
+      ],
+      "used_by": []
+    },
+    "project": {
+      "shared": [
+        {
+          "by": "codex",
+          "file": "<f36>",
+          "item": "<i60>",
+          "kind": "codexSkills",
+          "target": "<f39>",
+          "tool": "kimiCode"
+        },
+        {
+          "by": "codex",
+          "file": "<f36>",
+          "item": "<i60>",
+          "kind": "codexSkills",
+          "target": "<i85>",
+          "tool": "kimiCode"
+        },
+        {
+          "by": "codex",
+          "file": "<f45>",
+          "item": "<i58>",
+          "kind": "codexInstructions",
+          "target": "<f48>",
+          "tool": "kimiCode"
+        },
+        {
+          "by": "codex",
+          "file": "<f45>",
+          "item": "<i58>",
+          "kind": "codexInstructions",
+          "target": "<i83>",
+          "tool": "kimiCode"
+        },
+        {
+          "by": "kimiCode",
+          "file": "<f39>",
+          "item": "<i85>",
+          "kind": "skills",
+          "target": "<f36>",
+          "tool": "codex"
+        },
+        {
+          "by": "kimiCode",
+          "file": "<f39>",
+          "item": "<i85>",
+          "kind": "skills",
+          "target": "<i60>",
+          "tool": "codex"
+        },
+        {
+          "by": "kimiCode",
+          "file": "<f48>",
+          "item": "<i83>",
+          "kind": "codexInstructions",
+          "target": "<f45>",
+          "tool": "codex"
+        },
+        {
+          "by": "kimiCode",
+          "file": "<f48>",
+          "item": "<i83>",
+          "kind": "codexInstructions",
+          "target": "<i58>",
+          "tool": "codex"
+        }
+      ],
+      "sources": [
+        {
+          "applicable": false,
+          "entries": [
+            {
+              "file": "<f1>",
+              "item": "<i57>",
+              "kind": "codexSkills",
+              "selected": true,
+              "tool": "codex"
+            },
+            {
+              "file": "<f4>",
+              "item": "<i66>",
+              "kind": "skills",
+              "selected": false,
+              "tool": "kimiCode"
+            }
+          ],
+          "real": "<o2>"
+        },
+        {
+          "applicable": true,
+          "entries": [
+            {
+              "file": "<f36>",
+              "item": "<i60>",
+              "kind": "codexSkills",
+              "selected": true,
+              "tool": "codex"
+            },
+            {
+              "file": "<f39>",
+              "item": "<i85>",
+              "kind": "skills",
+              "selected": true,
+              "tool": "kimiCode"
+            }
+          ],
+          "real": "<o37>"
+        },
+        {
+          "applicable": true,
+          "entries": [
+            {
+              "file": "<f45>",
+              "item": "<i58>",
+              "kind": "codexInstructions",
+              "selected": true,
+              "tool": "codex"
+            },
+            {
+              "file": "<f48>",
+              "item": "<i83>",
+              "kind": "codexInstructions",
+              "selected": true,
+              "tool": "kimiCode"
+            }
+          ],
+          "real": "<o46>"
+        }
+      ],
+      "used_by": []
+    },
+    "projectDiagnostics": [
+      [
+        "codex",
+        [
+          {
+            "affected": [
+              "codexMcp",
+              "codexHooks",
+              "codexInstructions",
+              "codexMemories",
+              "codexSkills",
+              "codexPlugins"
+            ],
+            "aliases": [],
+            "blocksConfiguration": true,
+            "id": "<d146>",
+            "kind": "codexConfig",
+            "reason": {
+              "error": {
+                "code": "tomlSyntax",
+                "column": 2,
+                "line": 1
+              },
+              "k": "syntax"
+            },
+            "related": [],
+            "source": {
+              "file": "<f29>",
+              "item": null,
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem"
+          }
+        ]
+      ],
+      [
+        "kimiCode",
+        [
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d147>",
+            "kind": "codexInstructions",
+            "reason": {
+              "k": "reference",
+              "problem": "brokenLink"
+            },
+            "related": [],
+            "source": {
+              "file": "<f9>",
+              "item": null,
+              "lines": null
+            },
+            "state": "unknown"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d148>",
+            "kind": "mcp",
+            "reason": {
+              "k": "invalidSetting"
+            },
+            "related": [],
+            "source": {
+              "file": "<f14>",
+              "item": "<i70>",
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem"
+          }
+        ]
+      ]
+    ]
+  },
+  "report": {
+    "files": [
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f1>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/.agents/skills/lint/SKILL.md",
+        "real": "<o2>",
+        "revision": "<r3>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f4>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/.agents/skills/lint/SKILL.md",
+        "real": "<o2>",
+        "revision": "<r3>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f5>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/.agents/skills/lint/SKILL.md",
+        "real": "<o2>",
+        "revision": "<r3>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 5,
+        "error": null,
+        "id": "<f6>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": "~/.kimi-code/guide.md",
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/.kimi-code/AGENTS.md",
+        "real": "<o7>",
+        "revision": "<r8>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 0,
+        "error": null,
+        "id": "<f9>",
+        "lang": "markdown",
+        "lines": 0,
+        "linkTo": null,
+        "name": "SYSTEM.md",
+        "origin": "disk",
+        "path": "~/.kimi-code/SYSTEM.md",
+        "real": "<f9>",
+        "revision": "<r10>",
+        "role": null,
+        "secrets": 0,
+        "state": "unreadable"
+      },
+      {
+        "bytes": 29,
+        "error": null,
+        "id": "<f11>",
+        "lang": "toml",
+        "lines": 1,
+        "linkTo": null,
+        "name": "config.toml",
+        "origin": "disk",
+        "path": "~/.kimi-code/config.toml",
+        "real": "<o12>",
+        "revision": "<r13>",
+        "role": null,
+        "secrets": 1,
+        "state": "text"
+      },
+      {
+        "bytes": 56,
+        "error": null,
+        "id": "<f14>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "mcp.json",
+        "origin": "disk",
+        "path": "~/.kimi-code/mcp.json",
+        "real": "<o15>",
+        "revision": "<r16>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 158,
+        "error": null,
+        "id": "<f17>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "installed.json",
+        "origin": "disk",
+        "path": "~/.kimi-code/plugins/installed.json",
+        "real": "<o18>",
+        "revision": "<r19>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 6,
+        "error": null,
+        "id": "<f20>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "tag.md",
+        "origin": "disk",
+        "path": "~/.kimi-code/plugins/managed/notes/commands/tag.md",
+        "real": "<o21>",
+        "revision": "<r22>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 235,
+        "error": null,
+        "id": "<f23>",
+        "lang": "json",
+        "lines": 2,
+        "linkTo": null,
+        "name": "kimi.plugin.json",
+        "origin": "disk",
+        "path": "~/.kimi-code/plugins/managed/notes/kimi.plugin.json",
+        "real": "<o24>",
+        "revision": "<r25>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f26>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/.kimi-code/plugins/managed/notes/skills/lint/SKILL.md",
+        "real": "<o27>",
+        "revision": "<r28>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 1,
+        "error": {
+          "code": "tomlSyntax",
+          "column": 2,
+          "line": 1
+        },
+        "id": "<f29>",
+        "lang": "toml",
+        "lines": 1,
+        "linkTo": null,
+        "name": "config.toml",
+        "origin": "disk",
+        "path": "~/broken/config.toml",
+        "real": "<o30>",
+        "revision": "<r31>",
+        "role": "codexConfig",
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 1,
+        "error": {
+          "code": "tomlSyntax",
+          "column": 2,
+          "line": 1
+        },
+        "id": "<f32>",
+        "lang": "toml",
+        "lines": 1,
+        "linkTo": null,
+        "name": "config.toml",
+        "origin": "disk",
+        "path": "~/broken/config.toml",
+        "real": "<o30>",
+        "revision": "<r31>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 0,
+        "error": null,
+        "id": "<f33>",
+        "lang": "toml",
+        "lines": 0,
+        "linkTo": null,
+        "name": "tui.toml",
+        "origin": "disk",
+        "path": "~/broken/tui.toml",
+        "real": "<o34>",
+        "revision": "<r35>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f36>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/repo/.agents/skills/lint/SKILL.md",
+        "real": "<o37>",
+        "revision": "<r38>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f39>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/repo/.agents/skills/lint/SKILL.md",
+        "real": "<o37>",
+        "revision": "<r38>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f40>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/repo/.agents/skills/lint/SKILL.md",
+        "real": "<o37>",
+        "revision": "<r38>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 41,
+        "error": null,
+        "id": "<f41>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "mcp.json",
+        "origin": "disk",
+        "path": "~/repo/.kimi-code/mcp.json",
+        "real": "<o42>",
+        "revision": "<r43>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 41,
+        "error": null,
+        "id": "<f44>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "mcp.json",
+        "origin": "disk",
+        "path": "~/repo/.kimi-code/mcp.json",
+        "real": "<o42>",
+        "revision": "<r43>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 7,
+        "error": null,
+        "id": "<f45>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/repo/AGENTS.md",
+        "real": "<o46>",
+        "revision": "<r47>",
+        "role": "codexInstructions",
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 7,
+        "error": null,
+        "id": "<f48>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/repo/AGENTS.md",
+        "real": "<o46>",
+        "revision": "<r47>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 7,
+        "error": null,
+        "id": "<f49>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/repo/AGENTS.md",
+        "real": "<o46>",
+        "revision": "<r47>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      }
+    ],
+    "folderLinks": [],
+    "registeredFolders": [
+      {
+        "id": "<d50>",
+        "path": "~/broken",
+        "setups": [
+          "<s51>",
+          "<s52>"
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "id": "claudeCode",
+        "setups": [
+          {
+            "files": [],
+            "global": "~/.claude.json",
+            "home": "~/.claude",
+            "how": {
+              "k": "default"
+            },
+            "id": "<s53>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "claudeMd",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "outputStyles",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "skills",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codeIntelligence",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "mcp",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "subagents",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "workflows",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "messaging",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "hooks",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "plugins",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "settings",
+                "items": [],
+                "unread": []
+              }
+            ],
+            "login": {
+              "k": "missing"
+            },
+            "projects": [
+              {
+                "files": [
+                  {
+                    "file": "<f45>",
+                    "idle": false,
+                    "kinds": [
+                      "claudeMd"
+                    ],
+                    "linked": false
+                  }
+                ],
+                "gone": false,
+                "id": "<p54>",
+                "inherited": [],
+                "kinds": [
+                  {
+                    "files": [],
+                    "id": "claudeMd",
+                    "items": [
+                      {
+                        "detail": {
+                          "depth": 0,
+                          "hint": null,
+                          "k": "memory",
+                          "off": null,
+                          "onDemand": false,
+                          "parent": null,
+                          "paths": [],
+                          "uses": []
+                        },
+                        "file": "<f45>",
+                        "group": "claudeMd",
+                        "id": "<i55>",
+                        "lines": null,
+                        "name": "AGENTS.md",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  }
+                ],
+                "lastUsed": null,
+                "name": "repo",
+                "path": "~/repo",
+                "pluginSwitches": [],
+                "preview": true,
+                "restated": [],
+                "settings": {
+                  "apart": [],
+                  "count": 0,
+                  "layered": [],
+                  "merged": [],
+                  "notCounted": [],
+                  "unresolved": []
+                },
+                "trust": null,
+                "used": false
+              }
+            ],
+            "provider": null,
+            "providerIssue": "noRecord"
+          }
+        ],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "codex",
+        "setups": [
+          {
+            "files": [
+              {
+                "file": "<f29>",
+                "idle": false,
+                "kinds": [
+                  "codexConfig"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f1>",
+                "idle": false,
+                "kinds": [
+                  "codexSkills"
+                ],
+                "linked": false
+              }
+            ],
+            "global": "~/broken/config.toml",
+            "home": "~/broken",
+            "how": {
+              "k": "added"
+            },
+            "id": "<s51>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "codexInstructions",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codexMemories",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codexSkills",
+                "items": [
+                  {
+                    "detail": {
+                      "blockedByPolicy": false,
+                      "claudeOnly": false,
+                      "command": "$lint",
+                      "description": "check code",
+                      "diagnostic": null,
+                      "fields": [],
+                      "folder": {
+                        "cut": false,
+                        "entries": [
+                          {
+                            "depth": 0,
+                            "file": "<f1>",
+                            "item": null,
+                            "name": "SKILL.md",
+                            "unlisted": false
+                          }
+                        ],
+                        "files": 1,
+                        "id": "<d56>",
+                        "linkTo": null,
+                        "path": "~/.agents/skills/lint"
+                      },
+                      "k": "skill",
+                      "manualOnly": false,
+                      "replacedBy": null,
+                      "uses": [],
+                      "visibility": null
+                    },
+                    "file": "<f1>",
+                    "group": "plain",
+                    "id": "<i57>",
+                    "lines": null,
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codexMcp",
+                "items": [],
+                "unread": [
+                  "<f29>"
+                ]
+              },
+              {
+                "files": [],
+                "id": "codexSubagents",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codexPlugins",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codexHooks",
+                "items": [],
+                "unread": [
+                  "<f29>"
+                ]
+              },
+              {
+                "files": [],
+                "id": "codexRules",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [
+                  "<f29>"
+                ],
+                "id": "codexConfig",
+                "items": [],
+                "unread": [
+                  "<f29>"
+                ]
+              }
+            ],
+            "login": {
+              "k": "unreadable"
+            },
+            "projects": [
+              {
+                "files": [
+                  {
+                    "file": "<f45>",
+                    "idle": false,
+                    "kinds": [
+                      "codexInstructions"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f36>",
+                    "idle": false,
+                    "kinds": [
+                      "codexSkills"
+                    ],
+                    "linked": false
+                  }
+                ],
+                "gone": false,
+                "id": "<p54>",
+                "inherited": [],
+                "kinds": [
+                  {
+                    "files": [],
+                    "id": "codexInstructions",
+                    "items": [
+                      {
+                        "detail": {
+                          "depth": 0,
+                          "hint": null,
+                          "k": "memory",
+                          "off": null,
+                          "onDemand": false,
+                          "parent": null,
+                          "paths": [],
+                          "uses": []
+                        },
+                        "file": "<f45>",
+                        "group": "plain",
+                        "id": "<i58>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "AGENTS.md",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "codexSkills",
+                    "items": [
+                      {
+                        "detail": {
+                          "blockedByPolicy": false,
+                          "claudeOnly": false,
+                          "command": "$lint",
+                          "description": "check code",
+                          "diagnostic": null,
+                          "fields": [],
+                          "folder": {
+                            "cut": false,
+                            "entries": [
+                              {
+                                "depth": 0,
+                                "file": "<f36>",
+                                "item": null,
+                                "name": "SKILL.md",
+                                "unlisted": false
+                              }
+                            ],
+                            "files": 1,
+                            "id": "<d59>",
+                            "linkTo": null,
+                            "path": "~/repo/.agents/skills/lint"
+                          },
+                          "k": "skill",
+                          "manualOnly": false,
+                          "replacedBy": null,
+                          "uses": [],
+                          "visibility": null
+                        },
+                        "file": "<f36>",
+                        "group": "plain",
+                        "id": "<i60>",
+                        "lines": null,
+                        "name": "lint",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  }
+                ],
+                "lastUsed": null,
+                "name": "repo",
+                "path": "~/repo",
+                "pluginSwitches": [],
+                "preview": true,
+                "restated": [],
+                "settings": {
+                  "apart": [],
+                  "count": 0,
+                  "layered": [
+                    {
+                      "file": "<f29>",
+                      "source": "user"
+                    }
+                  ],
+                  "merged": [],
+                  "notCounted": [],
+                  "unresolved": [
+                    "<f29>"
+                  ]
+                },
+                "trust": null,
+                "used": false
+              }
+            ],
+            "provider": null,
+            "providerIssue": "unreadable"
+          }
+        ],
+        "status": "configurationOnly",
+        "version": null
+      },
+      {
+        "id": "openCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "zCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "kimiCode",
+        "setups": [
+          {
+            "files": [
+              {
+                "file": "<f11>",
+                "idle": false,
+                "kinds": [
+                  "settings"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f9>",
+                "idle": false,
+                "kinds": [
+                  "codexInstructions"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f14>",
+                "idle": false,
+                "kinds": [
+                  "mcp"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f6>",
+                "idle": false,
+                "kinds": [
+                  "codexInstructions"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f4>",
+                "idle": false,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f17>",
+                "idle": false,
+                "kinds": [
+                  "plugins"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f23>",
+                "idle": false,
+                "kinds": [
+                  "plugins",
+                  "hooks",
+                  "mcp",
+                  "codexInstructions"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f26>",
+                "idle": false,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f20>",
+                "idle": false,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              }
+            ],
+            "global": "~/.kimi-code",
+            "home": "~/.kimi-code",
+            "how": {
+              "k": "default"
+            },
+            "id": "<s61>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "codexInstructions",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Instructions",
+                      "description": null,
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.kimi-code"
+                      },
+                      "k": "declaration",
+                      "link": "~/.kimi-code/guide.md",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f6>",
+                    "group": "plain",
+                    "id": "<i62>",
+                    "lines": null,
+                    "name": "AGENTS.md",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "System prompt",
+                      "description": null,
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.kimi-code"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "problem": "brokenLink",
+                      "reason": "Incomplete source",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Unconfirmed",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f9>",
+                    "group": "plain",
+                    "id": "<i63>",
+                    "lines": null,
+                    "name": "SYSTEM.md",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "System prompt",
+                      "content": {
+                        "count": 0,
+                        "entries": [],
+                        "k": "value",
+                        "secret": null,
+                        "shape": "string",
+                        "text": "Be brief.",
+                        "written": {
+                          "file": "<f23>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f23>",
+                    "group": "plain",
+                    "id": "<i64>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "systemPrompt",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": [
+                  "<f9>"
+                ]
+              },
+              {
+                "files": [],
+                "id": "skills",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d65>",
+                        "linkTo": null,
+                        "path": "~/.agents/skills/lint"
+                      },
+                      "description": "check code",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.agents/skills"
+                      },
+                      "invocation": {
+                        "automatic": true,
+                        "command": "/skill:lint",
+                        "fields": [],
+                        "manual": true
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Compatibility",
+                      "state": "Selected",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f4>",
+                    "group": "plain",
+                    "id": "<i66>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d67>",
+                        "linkTo": null,
+                        "path": "~/.kimi-code/plugins/managed/notes/skills/lint"
+                      },
+                      "description": "check code",
+                      "fields": [
+                        {
+                          "ignored": null,
+                          "name": "name",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "lint",
+                            "written": {
+                              "file": "<f26>",
+                              "lines": {
+                                "from": 2,
+                                "to": 2
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.kimi-code/plugins/managed/notes/skills"
+                      },
+                      "invocation": {
+                        "automatic": true,
+                        "command": "/skill:notes:lint",
+                        "fields": [],
+                        "manual": true
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [
+                        {
+                          "file": "<f23>",
+                          "item": null,
+                          "kind": "Imported by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f26>",
+                    "group": "plain",
+                    "id": "<i68>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "notes:lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Commands",
+                      "description": "Tag it",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.kimi-code/plugins/managed/notes/commands"
+                      },
+                      "invocation": {
+                        "automatic": null,
+                        "command": "/notes:tag",
+                        "fields": [],
+                        "manual": true
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [
+                        {
+                          "file": "<f23>",
+                          "item": null,
+                          "kind": "Imported by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f20>",
+                    "group": "plain",
+                    "id": "<i69>",
+                    "lines": null,
+                    "name": "notes:tag",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "mcp",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": null,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": null,
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Missing connection",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Invalid",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f14>",
+                    "group": "plain",
+                    "id": "<i70>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "invalid",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": "check",
+                        "defaultTransport": true,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": "stdio",
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f14>",
+                    "group": "plain",
+                    "id": "<i71>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": null,
+                        "defaultTransport": true,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": "http",
+                        "url": "https://example.org/mcp"
+                      },
+                      "description": null,
+                      "fields": [
+                        {
+                          "ignored": null,
+                          "name": "bearerTokenEnvVar",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "TOKEN",
+                            "written": {
+                              "file": "<f23>",
+                              "lines": {
+                                "from": 2,
+                                "to": 2
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f23>",
+                    "group": "plain",
+                    "id": "<i72>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "plugin-notes:lint",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "subagents",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "hooks",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Hooks",
+                      "content": {
+                        "event": "Stop",
+                        "handler": "command",
+                        "k": "hook",
+                        "matcher": null,
+                        "runs": "check"
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "hook",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f23>",
+                    "group": "plain",
+                    "id": "<i73>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "Stop",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "plugins",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Plugins",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d74>",
+                        "linkTo": null,
+                        "path": "~/.kimi-code/plugins/managed/notes"
+                      },
+                      "description": null,
+                      "fields": [
+                        {
+                          "ignored": null,
+                          "name": "version",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "1.0.0",
+                            "written": {
+                              "file": "<f23>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "ignored": null,
+                          "name": "skills",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "./skills",
+                            "written": {
+                              "file": "<f23>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "ignored": null,
+                          "name": "commands",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "./commands",
+                            "written": {
+                              "file": "<f23>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "ignored": null,
+                          "name": "systemPrompt",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "Be brief.",
+                            "written": {
+                              "file": "<f23>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "ignored": null,
+                          "name": "hooks",
+                          "value": {
+                            "count": 1,
+                            "entries": [
+                              {
+                                "count": 2,
+                                "depth": 0,
+                                "id": "<v75>",
+                                "name": null,
+                                "secret": null,
+                                "shape": "map",
+                                "text": "",
+                                "written": {
+                                  "file": "<f23>",
+                                  "lines": {
+                                    "from": 2,
+                                    "to": 2
+                                  }
+                                }
+                              },
+                              {
+                                "count": 0,
+                                "depth": 1,
+                                "id": "<v76>",
+                                "name": "event",
+                                "secret": null,
+                                "shape": "string",
+                                "text": "Stop",
+                                "written": {
+                                  "file": "<f23>",
+                                  "lines": {
+                                    "from": 2,
+                                    "to": 2
+                                  }
+                                }
+                              },
+                              {
+                                "count": 0,
+                                "depth": 1,
+                                "id": "<v77>",
+                                "name": "command",
+                                "secret": null,
+                                "shape": "string",
+                                "text": "check",
+                                "written": {
+                                  "file": "<f23>",
+                                  "lines": {
+                                    "from": 2,
+                                    "to": 2
+                                  }
+                                }
+                              }
+                            ],
+                            "secret": null,
+                            "shape": "list",
+                            "text": "",
+                            "written": {
+                              "file": "<f23>",
+                              "lines": {
+                                "from": 2,
+                                "to": 2
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "ignored": null,
+                          "name": "mcpServers",
+                          "value": {
+                            "count": 1,
+                            "entries": [
+                              {
+                                "count": 2,
+                                "depth": 0,
+                                "id": "<v78>",
+                                "name": "lint",
+                                "secret": null,
+                                "shape": "map",
+                                "text": "",
+                                "written": {
+                                  "file": "<f23>",
+                                  "lines": {
+                                    "from": 2,
+                                    "to": 2
+                                  }
+                                }
+                              },
+                              {
+                                "count": 0,
+                                "depth": 1,
+                                "id": "<v79>",
+                                "name": "url",
+                                "secret": null,
+                                "shape": "string",
+                                "text": "https://example.org/mcp",
+                                "written": {
+                                  "file": "<f23>",
+                                  "lines": {
+                                    "from": 2,
+                                    "to": 2
+                                  }
+                                }
+                              },
+                              {
+                                "count": 0,
+                                "depth": 1,
+                                "id": "<v80>",
+                                "name": "bearerTokenEnvVar",
+                                "secret": null,
+                                "shape": "string",
+                                "text": "TOKEN",
+                                "written": {
+                                  "file": "<f23>",
+                                  "lines": {
+                                    "from": 2,
+                                    "to": 2
+                                  }
+                                }
+                              }
+                            ],
+                            "secret": null,
+                            "shape": "map",
+                            "text": "",
+                            "written": {
+                              "file": "<f23>",
+                              "lines": {
+                                "from": 2,
+                                "to": 2
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.kimi-code/plugins/managed"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "plugin",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "kimiCode",
+                      "value": "1.0.0"
+                    },
+                    "file": "<f23>",
+                    "group": "plain",
+                    "id": "<i81>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "notes",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "settings",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": null,
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": null,
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": 0,
+                          "shape": "string",
+                          "text": "••••••••",
+                          "written": {
+                            "file": "<f11>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Loading not checked",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Declared",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f11>",
+                    "group": "plain",
+                    "id": "<i82>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "api_key",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              }
+            ],
+            "projects": [
+              {
+                "files": [
+                  {
+                    "file": "<f41>",
+                    "idle": false,
+                    "kinds": [
+                      "mcp"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f48>",
+                    "idle": false,
+                    "kinds": [
+                      "codexInstructions"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f39>",
+                    "idle": false,
+                    "kinds": [
+                      "skills"
+                    ],
+                    "linked": false
+                  }
+                ],
+                "gone": false,
+                "id": "<p54>",
+                "inherited": [
+                  "<i66>",
+                  "<i68>",
+                  "<i69>",
+                  "<i70>",
+                  "<i71>",
+                  "<i72>",
+                  "<i73>",
+                  "<i81>",
+                  "<i82>"
+                ],
+                "kinds": [
+                  {
+                    "files": [],
+                    "id": "codexInstructions",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "Instructions",
+                          "description": null,
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/.kimi-code"
+                          },
+                          "k": "declaration",
+                          "link": "~/.kimi-code/guide.md",
+                          "problem": null,
+                          "reason": "Declared here",
+                          "relations": [],
+                          "scope": "Personal",
+                          "state": "Selected",
+                          "tool": "kimiCode",
+                          "value": null
+                        },
+                        "file": "<f6>",
+                        "group": "plain",
+                        "id": "<i62>",
+                        "lines": null,
+                        "name": "AGENTS.md",
+                        "plugin": null,
+                        "source": "user"
+                      },
+                      {
+                        "detail": {
+                          "category": "Instructions",
+                          "description": null,
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/repo"
+                          },
+                          "k": "declaration",
+                          "link": null,
+                          "problem": null,
+                          "reason": "Declared here",
+                          "relations": [],
+                          "scope": "Project",
+                          "state": "Selected",
+                          "tool": "kimiCode",
+                          "value": null
+                        },
+                        "file": "<f48>",
+                        "group": "plain",
+                        "id": "<i83>",
+                        "lines": null,
+                        "name": "AGENTS.md",
+                        "plugin": null,
+                        "source": "project"
+                      },
+                      {
+                        "detail": {
+                          "category": "System prompt",
+                          "description": null,
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/.kimi-code"
+                          },
+                          "k": "declaration",
+                          "link": null,
+                          "problem": "brokenLink",
+                          "reason": "Incomplete source",
+                          "relations": [],
+                          "scope": "Personal",
+                          "state": "Unconfirmed",
+                          "tool": "kimiCode",
+                          "value": null
+                        },
+                        "file": "<f9>",
+                        "group": "plain",
+                        "id": "<i63>",
+                        "lines": null,
+                        "name": "SYSTEM.md",
+                        "plugin": null,
+                        "source": "user"
+                      },
+                      {
+                        "detail": {
+                          "category": "System prompt",
+                          "content": {
+                            "count": 0,
+                            "entries": [],
+                            "k": "value",
+                            "secret": null,
+                            "shape": "string",
+                            "text": "Be brief.",
+                            "written": {
+                              "file": "<f23>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          },
+                          "description": null,
+                          "folder": null,
+                          "k": "declaration",
+                          "link": null,
+                          "problem": null,
+                          "reason": "Declared here",
+                          "relations": [],
+                          "scope": "Personal",
+                          "state": "Selected",
+                          "tool": "kimiCode",
+                          "value": null
+                        },
+                        "file": "<f23>",
+                        "group": "plain",
+                        "id": "<i64>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "systemPrompt",
+                        "plugin": null,
+                        "source": "user"
+                      }
+                    ],
+                    "unread": [
+                      "<f9>"
+                    ]
+                  },
+                  {
+                    "files": [],
+                    "id": "skills",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "Skills",
+                          "contents": {
+                            "cut": true,
+                            "entries": [],
+                            "files": 0,
+                            "id": "<d84>",
+                            "linkTo": null,
+                            "path": "~/repo/.agents/skills/lint"
+                          },
+                          "description": "check code",
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/repo/.agents/skills"
+                          },
+                          "invocation": {
+                            "automatic": true,
+                            "command": "/skill:lint",
+                            "fields": [],
+                            "manual": true
+                          },
+                          "k": "declaration",
+                          "link": null,
+                          "owner": "skill",
+                          "problem": null,
+                          "reason": "Higher priority",
+                          "relations": [
+                            {
+                              "file": "<f4>",
+                              "item": "<i66>",
+                              "kind": "Overrides"
+                            }
+                          ],
+                          "scope": "Project",
+                          "state": "Selected",
+                          "tool": "kimiCode",
+                          "value": null
+                        },
+                        "file": "<f39>",
+                        "group": "plain",
+                        "id": "<i85>",
+                        "lines": {
+                          "from": 2,
+                          "to": 2
+                        },
+                        "name": "lint",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "mcp",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "MCP",
+                          "content": {
+                            "command": null,
+                            "env": null,
+                            "headers": null,
+                            "k": "server",
+                            "transport": null,
+                            "url": null
+                          },
+                          "description": null,
+                          "fields": [
+                            {
+                              "ignored": null,
+                              "name": "enabled",
+                              "value": {
+                                "count": 0,
+                                "entries": [],
+                                "secret": null,
+                                "shape": "literal",
+                                "text": "false",
+                                "written": {
+                                  "file": "<f41>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "folder": null,
+                          "k": "declaration",
+                          "link": null,
+                          "owner": "mcpServer",
+                          "problem": null,
+                          "reason": "Trust required",
+                          "relations": [
+                            {
+                              "file": "<f14>",
+                              "item": "<i71>",
+                              "kind": "Same name"
+                            }
+                          ],
+                          "scope": "Project",
+                          "state": "Unconfirmed",
+                          "tool": "kimiCode",
+                          "value": null
+                        },
+                        "file": "<f41>",
+                        "group": "plain",
+                        "id": "<i86>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "lint",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "subagents",
+                    "items": [],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "hooks",
+                    "items": [],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "plugins",
+                    "items": [],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "settings",
+                    "items": [],
+                    "unread": []
+                  }
+                ],
+                "lastUsed": null,
+                "name": "repo",
+                "path": "~/repo",
+                "pluginSwitches": [],
+                "preview": true,
+                "restated": [
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d65>",
+                        "linkTo": null,
+                        "path": "~/.agents/skills/lint"
+                      },
+                      "description": "check code",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.agents/skills"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f39>",
+                          "item": "<i85>",
+                          "kind": "Overridden by"
+                        }
+                      ],
+                      "scope": "Compatibility",
+                      "state": "Overridden",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f4>",
+                    "group": "plain",
+                    "id": "<i66>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": "check",
+                        "defaultTransport": true,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": "stdio",
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [
+                        {
+                          "file": "<f41>",
+                          "item": "<i86>",
+                          "kind": "Same name"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f14>",
+                    "group": "plain",
+                    "id": "<i71>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "settings": {
+                  "apart": [],
+                  "count": 0,
+                  "layered": [],
+                  "merged": [],
+                  "notCounted": [
+                    {
+                      "item": "<i82>",
+                      "reason": {
+                        "k": "rule",
+                        "reason": "Loading not checked",
+                        "state": "Declared"
+                      }
+                    }
+                  ],
+                  "unresolved": []
+                },
+                "trust": null,
+                "used": false,
+                "withoutItems": [
+                  "<f17>"
+                ]
+              }
+            ],
+            "provider": null,
+            "providerIssue": null
+          },
+          {
+            "files": [
+              {
+                "file": "<f32>",
+                "idle": false,
+                "kinds": [
+                  "settings"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f33>",
+                "idle": false,
+                "kinds": [
+                  "settings"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f5>",
+                "idle": false,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              }
+            ],
+            "global": "~/broken",
+            "home": "~/broken",
+            "how": {
+              "k": "added"
+            },
+            "id": "<s52>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "codexInstructions",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "skills",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d87>",
+                        "linkTo": null,
+                        "path": "~/.agents/skills/lint"
+                      },
+                      "description": "check code",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.agents/skills"
+                      },
+                      "invocation": {
+                        "automatic": true,
+                        "command": "/skill:lint",
+                        "fields": [],
+                        "manual": true
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Compatibility",
+                      "state": "Selected",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f5>",
+                    "group": "plain",
+                    "id": "<i88>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "mcp",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "subagents",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "hooks",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "plugins",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "settings",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Invalid declaration",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Invalid",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f32>",
+                    "group": "plain",
+                    "id": "<i89>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "config.toml",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Terminal settings",
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Loading not checked",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Declared",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f33>",
+                    "group": "plain",
+                    "id": "<i90>",
+                    "lines": null,
+                    "name": "tui.toml",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              }
+            ],
+            "projects": [
+              {
+                "files": [
+                  {
+                    "file": "<f44>",
+                    "idle": false,
+                    "kinds": [
+                      "mcp"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f49>",
+                    "idle": false,
+                    "kinds": [
+                      "codexInstructions"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f40>",
+                    "idle": false,
+                    "kinds": [
+                      "skills"
+                    ],
+                    "linked": false
+                  }
+                ],
+                "gone": false,
+                "id": "<p54>",
+                "inherited": [
+                  "<i88>",
+                  "<i89>",
+                  "<i90>"
+                ],
+                "kinds": [
+                  {
+                    "files": [],
+                    "id": "codexInstructions",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "Instructions",
+                          "description": null,
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/repo"
+                          },
+                          "k": "declaration",
+                          "link": null,
+                          "problem": null,
+                          "reason": "Declared here",
+                          "relations": [],
+                          "scope": "Project",
+                          "state": "Selected",
+                          "tool": "kimiCode",
+                          "value": null
+                        },
+                        "file": "<f49>",
+                        "group": "plain",
+                        "id": "<i91>",
+                        "lines": null,
+                        "name": "AGENTS.md",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "skills",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "Skills",
+                          "contents": {
+                            "cut": true,
+                            "entries": [],
+                            "files": 0,
+                            "id": "<d92>",
+                            "linkTo": null,
+                            "path": "~/repo/.agents/skills/lint"
+                          },
+                          "description": "check code",
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/repo/.agents/skills"
+                          },
+                          "invocation": {
+                            "automatic": true,
+                            "command": "/skill:lint",
+                            "fields": [],
+                            "manual": true
+                          },
+                          "k": "declaration",
+                          "link": null,
+                          "owner": "skill",
+                          "problem": null,
+                          "reason": "Higher priority",
+                          "relations": [
+                            {
+                              "file": "<f5>",
+                              "item": "<i88>",
+                              "kind": "Overrides"
+                            }
+                          ],
+                          "scope": "Project",
+                          "state": "Selected",
+                          "tool": "kimiCode",
+                          "value": null
+                        },
+                        "file": "<f40>",
+                        "group": "plain",
+                        "id": "<i93>",
+                        "lines": {
+                          "from": 2,
+                          "to": 2
+                        },
+                        "name": "lint",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "mcp",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "MCP",
+                          "content": {
+                            "command": null,
+                            "env": null,
+                            "headers": null,
+                            "k": "server",
+                            "transport": null,
+                            "url": null
+                          },
+                          "description": null,
+                          "fields": [
+                            {
+                              "ignored": null,
+                              "name": "enabled",
+                              "value": {
+                                "count": 0,
+                                "entries": [],
+                                "secret": null,
+                                "shape": "literal",
+                                "text": "false",
+                                "written": {
+                                  "file": "<f44>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "folder": null,
+                          "k": "declaration",
+                          "link": null,
+                          "owner": "mcpServer",
+                          "problem": null,
+                          "reason": "Trust required",
+                          "relations": [],
+                          "scope": "Project",
+                          "state": "Unconfirmed",
+                          "tool": "kimiCode",
+                          "value": null
+                        },
+                        "file": "<f44>",
+                        "group": "plain",
+                        "id": "<i94>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "lint",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "subagents",
+                    "items": [],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "settings",
+                    "items": [],
+                    "unread": []
+                  }
+                ],
+                "lastUsed": null,
+                "name": "repo",
+                "path": "~/repo",
+                "pluginSwitches": [],
+                "preview": true,
+                "restated": [
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d87>",
+                        "linkTo": null,
+                        "path": "~/.agents/skills/lint"
+                      },
+                      "description": "check code",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.agents/skills"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f40>",
+                          "item": "<i93>",
+                          "kind": "Overridden by"
+                        }
+                      ],
+                      "scope": "Compatibility",
+                      "state": "Overridden",
+                      "tool": "kimiCode",
+                      "value": null
+                    },
+                    "file": "<f5>",
+                    "group": "plain",
+                    "id": "<i88>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "settings": {
+                  "apart": [
+                    "<f33>"
+                  ],
+                  "count": 0,
+                  "layered": [],
+                  "merged": [],
+                  "notCounted": [
+                    {
+                      "item": "<i89>",
+                      "reason": {
+                        "k": "rule",
+                        "reason": "Invalid declaration",
+                        "state": "Invalid"
+                      }
+                    }
+                  ],
+                  "unresolved": []
+                },
+                "trust": null,
+                "used": false
+              }
+            ],
+            "provider": null,
+            "providerIssue": null
+          }
+        ],
+        "status": "installed",
+        "version": "1.2.3"
+      },
+      {
+        "id": "openClaw",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "antigravityCli",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      }
+    ]
+  }
+}

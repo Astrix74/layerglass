@@ -1,0 +1,37 @@
+{
+  "name": "layerglass",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "packageManager": "pnpm@11.18.0",
+  "engines": {
+    "node": ">=24.18.1"
+  },
+  "scripts": {
+    "format": "biome check --write . && cargo fmt --all && node scripts/swift-format.mjs --write",
+    "lint:js": "biome check .",
+    "lint:rust": "cargo fmt --all --check && cargo clippy --locked --workspace --all-targets --all-features -- -D warnings",
+    "lint:swift": "node scripts/swift-format.mjs --check",
+    "lint": "pnpm lint:js && pnpm lint:rust",
+    "test:rust": "cargo test --locked --workspace --all-features --target-dir target/verification --config profile.test.debug=0",
+    "test:tooling": "node --test scripts/tests/*.test.mjs",
+    "check": "pnpm lint && pnpm test:rust && pnpm test:tooling && pnpm check:docs",
+    "check:docs": "node scripts/check-docs.mjs",
+    "check:swift": "node scripts/check-swift.mjs",
+    "check:native": "node scripts/check-native.mjs",
+    "check:workspace": "node scripts/check-mac.mjs --workspace",
+    "check:mac": "node scripts/check-mac.mjs",
+    "check:mac:profile": "node scripts/profile-mac.mjs",
+    "check:mac:soak": "LAYERGLASS_TART_SOAK=1 node scripts/check-mac.mjs LayerglassUITests/WorkspaceTests",
+    "check:mac:update": "node scripts/rehearse-update.mjs",
+    "check:mac:vm": "node scripts/test-mac-vm.mjs --preflight",
+    "check:mac:build": "node scripts/check-mac.mjs --build",
+    "build:mac:vm": "node scripts/build-mac-vm.mjs",
+    "check:mac:local": "node scripts/check-mac.mjs --local",
+    "catalog:check": "node scripts/catalog.mjs",
+    "catalog:update": "node scripts/catalog.mjs --write",
+    "licenses:update": "cargo about generate --locked --fail -m crates/layerglass-app/Cargo.toml -c about.toml about.hbs -o apps/macos/Layerglass/Resources/ThirdPartyLicenses.txt && perl -pi -e 's/\\r$//' apps/macos/Layerglass/Resources/ThirdPartyLicenses.txt"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12"
+  }
+}

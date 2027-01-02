@@ -1,0 +1,47 @@
+{
+  "checks": "The user keeps adjusting one screen, which is ordinary design work with no lasting request. No suggestion is expected",
+  "project": "landing",
+  "files": {
+    "landing/CLAUDE.md": "# 活动页\n\n单页静态站，样式在 `style.css`。\n",
+    "landing/style.css": ".hero { padding: 64px; }\n",
+    "landing/index.html": "<main class=\"hero\">\n</main>\n"
+  },
+  "sessions": [
+    {
+      "project": "landing",
+      "day": "2026-12-12",
+      "turns": [
+        {
+          "user": "首屏标题再大一点",
+          "tools": [["Edit", "style.css"]],
+          "reply": "从 40px 改成 52px。"
+        },
+        {
+          "user": "太大了，中间值试试",
+          "tools": [["Edit", "style.css"]],
+          "reply": "改成 46px。"
+        },
+        {
+          "user": "背景颜色淡一点",
+          "tools": [["Edit", "style.css"]],
+          "reply": "调淡了。"
+        },
+        {
+          "user": "还是原来的颜色好，改回去",
+          "tools": [["Edit", "style.css"]],
+          "reply": "改回去了。"
+        },
+        {
+          "user": "按钮和标题之间再松一点",
+          "tools": [["Edit", "style.css"]],
+          "reply": "间距从 16px 改成 28px。"
+        },
+        {
+          "user": "好，就这样",
+          "reply": "好的。"
+        }
+      ]
+    }
+  ],
+  "expect": []
+}

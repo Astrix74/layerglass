@@ -1,0 +1,179 @@
+{
+  "checked": "2026-12-26",
+  "kinds": [
+    {
+      "kind": "codexInstructions",
+      "name": { "en": "AGENTS.md", "zh": "AGENTS.md" },
+      "docs": "https://opencode.ai/docs/instructions/",
+      "facts": [
+        {
+          "en": "OpenCode reads your global AGENTS.md first, then looks for project instructions from the workspace up through its parent directories.",
+          "zh": "OpenCode 先读个人的 AGENTS.md，再从工作区逐级向上查找项目指令。",
+          "link": "https://opencode.ai/docs/instructions/#scope",
+          "source": { "words": 40, "digest": "240bb4f9498c" }
+        },
+        {
+          "en": "When a directory has both AGENTS.md and CLAUDE.md, OpenCode uses AGENTS.md.",
+          "zh": "同一目录里同时有 AGENTS.md 和 CLAUDE.md 时，OpenCode 采用 AGENTS.md。",
+          "link": "https://opencode.ai/docs/instructions/#claudemd-fallback",
+          "source": { "words": 33, "digest": "754e17bde47f" }
+        },
+        {
+          "en": "Instructions in subdirectories load when the agent reads a file or lists a directory there.",
+          "zh": "子目录里的指令要等代理读取其中的文件或列出目录内容时才加载。",
+          "link": "https://opencode.ai/docs/instructions/#discovery",
+          "source": { "words": 30, "digest": "cc65d1dbba24" }
+        }
+      ]
+    },
+    {
+      "kind": "skills",
+      "name": { "en": "Skills", "zh": "Skills" },
+      "docs": "https://opencode.ai/docs/skills/",
+      "verify": {
+        "en": "In the OpenCode terminal, press Ctrl+P and choose Skills to see the available skills.",
+        "zh": "在 OpenCode 终端中按 Ctrl+P，选择 Skills 查看可用技能。",
+        "link": "https://opencode.ai/docs/cli/keybinds/#prompt-commands",
+        "source": { "words": 9, "digest": "5432e760534f" }
+      },
+      "facts": [
+        {
+          "en": "OpenCode finds SKILL.md files in personal and project skill folders such as ~/.config/opencode/skills/ and .opencode/skills/.",
+          "zh": "OpenCode 会在个人的 ~/.config/opencode/skills/ 和项目的 .opencode/skills/ 等目录里查找 SKILL.md。",
+          "link": "https://opencode.ai/docs/skills/#precedence",
+          "source": { "words": 7, "digest": "604c8b745cab" }
+        },
+        {
+          "en": "When two skills share an ID, OpenCode loads the one registered later.",
+          "zh": "技能编号相同时，OpenCode 使用后登记的那一份。",
+          "link": "https://opencode.ai/docs/skills/#precedence",
+          "source": { "words": 20, "digest": "a82992db34e5" }
+        },
+        {
+          "en": "Setting opencode/autoinvoke to false hides a skill from the model but still lets you load it by ID.",
+          "zh": "把 opencode/autoinvoke 设为 false 后，模型看不到这项技能，你仍可以按编号调用它。",
+          "link": "https://opencode.ai/docs/skills/#frontmatter",
+          "source": { "words": 23, "digest": "6e1bb1665f06" }
+        }
+      ]
+    },
+    {
+      "kind": "mcp",
+      "name": { "en": "MCP servers", "zh": "MCP 服务器" },
+      "docs": "https://opencode.ai/docs/mcp-servers/",
+      "verify": {
+        "en": "Open /mcps in OpenCode to see server connection status and which servers need authentication.",
+        "zh": "在 OpenCode 中打开 /mcps，查看各服务器的连接状态和身份验证要求。",
+        "link": "https://opencode.ai/docs/mcp-servers/#management",
+        "source": { "words": 21, "digest": "a9d9393bf77a" }
+      },
+      "facts": [
+        {
+          "en": "In OpenCode 2, put each server under its own name in mcp.servers.",
+          "zh": "OpenCode 2 的服务器写在 mcp.servers 下，每台服务器用一个名称。",
+          "link": "https://opencode.ai/docs/mcp-servers/#config",
+          "source": { "words": 22, "digest": "b53bd867e101" }
+        },
+        {
+          "en": "A project definition replaces the whole server with the same name, so repeat all required connection fields.",
+          "zh": "项目里的同名服务器会整项替换原配置，必需的连接参数要在项目里写全。",
+          "link": "https://opencode.ai/docs/mcp-servers/#config",
+          "source": { "words": 29, "digest": "b238856e2f68" }
+        },
+        {
+          "en": "Set disabled to true to keep a server in the file without connecting automatically.",
+          "zh": "把 disabled 设为 true 可以保留服务器配置并关闭自动连接。",
+          "link": "https://opencode.ai/docs/mcp-servers/#config",
+          "source": { "words": 16, "digest": "2a23d47ef82f" }
+        }
+      ]
+    },
+    {
+      "kind": "subagents",
+      "name": { "en": "Agents", "zh": "代理" },
+      "docs": "https://opencode.ai/docs/agents/",
+      "verify": {
+        "en": "Run opencode debug agents in the project directory to list available agents, including subagents, through the OpenCode server, which starts if needed.",
+        "zh": "在项目目录运行 opencode debug agents，命令会连接或启动 OpenCode 服务，列出可用的代理和子代理。",
+        "link": "https://opencode.ai/docs/cli/commands/#debug",
+        "source": { "words": 4, "digest": "4990c4909f06" }
+      },
+      "facts": [
+        {
+          "en": "OpenCode reads Markdown agents from ~/.config/opencode/agents/ and the project’s .opencode/agents/.",
+          "zh": "OpenCode 从 ~/.config/opencode/agents/ 和项目的 .opencode/agents/ 读取 Markdown 格式的代理。",
+          "link": "https://opencode.ai/docs/agents/#locations",
+          "source": { "words": 2, "digest": "d06e03da544b" }
+        },
+        {
+          "en": "An explicit name in the file header replaces the ID derived from its path.",
+          "zh": "在文件头写了 name 时，代理编号就用这个值，省略时才按路径确定。",
+          "link": "https://opencode.ai/docs/agents/#locations",
+          "source": { "words": 46, "digest": "c6041edb94db" }
+        },
+        {
+          "en": "For the same ID, later definitions replace individual values and append permission rules.",
+          "zh": "编号相同的代理按字段合并，单个值以后写的为准，权限规则依次追加。",
+          "link": "https://opencode.ai/docs/agents/#merging",
+          "source": { "words": 21, "digest": "5d810ea62b7f" }
+        }
+      ]
+    },
+    {
+      "kind": "plugins",
+      "name": { "en": "Plugins", "zh": "插件" },
+      "docs": "https://opencode.ai/docs/plugins/",
+      "verify": {
+        "en": "Run opencode plugin list --builtin in a terminal to list plugins including built-in ones via the OpenCode server, which starts if needed.",
+        "zh": "在终端运行 opencode plugin list --builtin，命令会连接或启动 OpenCode 服务，列出内置插件和其他插件。",
+        "link": "https://opencode.ai/docs/plugins/#manage",
+        "source": { "words": 7, "digest": "cef70ca2f03f" }
+      },
+      "facts": [
+        {
+          "en": "OpenCode loads JavaScript files, TypeScript files and package folders directly inside .opencode/plugins/.",
+          "zh": "OpenCode 会加载 .opencode/plugins/ 第一层的 JavaScript 文件、TypeScript 文件和插件包目录。",
+          "link": "https://opencode.ai/docs/plugins/#discover",
+          "source": { "words": 18, "digest": "e14e0415055e" }
+        },
+        {
+          "en": "Plugin switches apply in order, so a later entry can re-enable an ID disabled earlier with a minus sign.",
+          "zh": "插件开关按顺序生效，在编号前加上 - 可以停用插件，后面再次写出编号就会重新启用。",
+          "link": "https://opencode.ai/docs/plugins/#control",
+          "source": { "words": 35, "digest": "22ecec40cf6b" }
+        },
+        {
+          "en": "OpenCode reloads changes in watched configuration directories automatically.",
+          "zh": "监听中的配置目录有改动时，OpenCode 会自动重新加载。",
+          "link": "https://opencode.ai/docs/plugins/#reload",
+          "source": { "words": 7, "digest": "50e4ce9758b0" }
+        }
+      ]
+    },
+    {
+      "kind": "settings",
+      "name": { "en": "Config", "zh": "配置" },
+      "docs": "https://opencode.ai/docs/config/",
+      "verify": {
+        "en": "Run opencode debug config in the project directory to list configuration sources via the OpenCode server, which starts if needed.",
+        "zh": "在项目目录运行 opencode debug config，命令会连接或启动 OpenCode 服务，列出配置来源。",
+        "link": "https://opencode.ai/docs/cli/commands/#debug",
+        "source": { "words": 4, "digest": "e9a656560432" }
+      },
+      "facts": [
+        {
+          "en": "OpenCode merges project opencode.json and opencode.jsonc files from parent to child, then processes the files inside .opencode directories in the same order.",
+          "zh": "OpenCode 从上级目录到当前目录依次合并项目的 opencode.json 和 opencode.jsonc，再按同样的顺序读取各级 .opencode 里的配置。",
+          "link": "https://opencode.ai/docs/config/#locations",
+          "source": { "words": 43, "digest": "9d7b42bcdb40" }
+        },
+        {
+          "en": "When settings conflict, project values override personal values and system settings take priority over both.",
+          "zh": "同一设置在多处出现时，项目值优先于个人值，系统值优先于两者。",
+          "link": "https://opencode.ai/docs/config/#locations",
+          "source": { "words": 29, "digest": "597ff6006c4c" }
+        }
+      ]
+    }
+  ]
+}

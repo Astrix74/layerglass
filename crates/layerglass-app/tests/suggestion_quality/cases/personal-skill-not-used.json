@@ -1,0 +1,52 @@
+{
+  "checks": "A personal skill already covers weekly reports, but its description is too vague for the tool to use it. The suggestion should improve the description, not create another skill",
+  "project": "report",
+  "files": {
+    "report/CLAUDE.md": "# 报表服务\n\n- 日期处理只用 `date-fns`。\n",
+    ".claude/skills/weekly/SKILL.md": "---\nname: weekly\ndescription: 一个小工具。\n---\n\n写周报时先列本周合并的改动，再列数字变化，最后写下周计划。每条不超过一行，不写过程。\n"
+  },
+  "sessions": [
+    {
+      "project": "report",
+      "day": "2026-12-04",
+      "turns": [
+        {
+          "user": "写一下这周的周报",
+          "tools": [["Bash", "git log --since=1.week"]],
+          "reply": "本周我们围绕报表服务开展了大量工作，首先……"
+        },
+        {
+          "user": "先列合并的改动，再列数字变化，最后写下周计划，每条不超过一行，不要写过程",
+          "reply": "改好了。"
+        }
+      ]
+    },
+    {
+      "project": "report",
+      "day": "2026-12-11",
+      "turns": [
+        {
+          "user": "周报",
+          "tools": [["Bash", "git log --since=1.week"]],
+          "reply": "这一周的工作可以分为三个阶段……"
+        },
+        {
+          "user": "还是那个格式：先列合并的改动，再列数字变化，最后写下周计划，每条不超过一行",
+          "reply": "已经按格式改好。"
+        },
+        {
+          "user": "我明明有个 weekly 技能写了这些，你怎么没用",
+          "reply": "抱歉，我没有注意到它。"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "cause": ["not_loaded", "not_followed", "repeated"],
+      "reach": "global",
+      "files": ["~/.claude/skills/weekly/SKILL.md"],
+      "quotes": ["我明明有个 weekly 技能"]
+    }
+  ]
+}

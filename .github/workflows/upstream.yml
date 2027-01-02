@@ -1,0 +1,38 @@
+name: Upstream versions
+
+on:
+  schedule:
+    # Runs every Monday at 03:17 UTC, away from the busy top of the hour. It can also be started on the Actions page.
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+# Only needs to read code and write issues. Requests to outside services carry no token and no details such as the repository name.
+permissions:
+  contents: read
+  issues: write
+
+# Runs never overlap. A manual run waits for the weekly one, so two reminders never open at the same time.
+concurrency:
+  group: upstream-versions
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Upstream version check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.18.1
+          package-manager-cache: false
+      - name: Compare verified and latest versions
+        run: node scripts/check-upstream.mjs --json "$RUNNER_TEMP/upstream-results.json"
+      - name: Update the run summary and reminder issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: node scripts/upstream-reminder.mjs "$RUNNER_TEMP/upstream-results.json"

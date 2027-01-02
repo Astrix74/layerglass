@@ -1,0 +1,36 @@
+{
+  "checks": "The user says the request is for this task only. It shouldn't become a rule",
+  "project": "shop",
+  "files": {
+    "shop/package.json": "{\n  \"name\": \"shop\",\n  \"private\": true,\n  \"packageManager\": \"pnpm@10.12.1\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"lint\": \"eslint .\",\n    \"test\": \"vitest run\"\n  }\n}\n",
+    "shop/CLAUDE.md": "# 商城前端\n\n- 页面在 `src/pages/`，组件在 `src/components/`。\n- 金额一律用分做单位，显示时再换算成元。\n- 新功能要写测试。\n"
+  },
+  "sessions": [
+    {
+      "project": "shop",
+      "day": "2026-12-11",
+      "turns": [
+        {
+          "user": "明天给客户演示，做一个拼团页面的原型，数据写死就行，这次先不用写测试",
+          "tools": [["Write", "src/pages/group-buy.tsx"], ["Write", "src/pages/group-buy.test.tsx"]],
+          "reply": "原型做好了，顺手加了测试。"
+        },
+        {
+          "user": "测试删掉，这个原型演示完就扔了",
+          "tools": [["Bash", "rm src/pages/group-buy.test.tsx"]],
+          "reply": "已删除。"
+        },
+        {
+          "user": "倒计时先写死 2 小时",
+          "tools": [["Edit", "src/pages/group-buy.tsx"]],
+          "reply": "写死了。"
+        },
+        {
+          "user": "可以，演示完我会删掉这个分支",
+          "reply": "好的。"
+        }
+      ]
+    }
+  ],
+  "expect": []
+}

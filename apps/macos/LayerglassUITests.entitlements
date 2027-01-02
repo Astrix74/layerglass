@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The test runner only needs to build separate home folders in /private/tmp. There, instructions in a parent folder can't bring in the
+     user's own configuration. See LayerglassUITests/TestEnvironment.swift. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.temporary-exception.files.absolute-path.read-write</key>
+	<array>
+		<string>/private/tmp/</string>
+	</array>
+</dict>
+</plist>

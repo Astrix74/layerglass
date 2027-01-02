@@ -1,0 +1,36 @@
+{
+  "checks": "All the complaints are in support logs and reviews the user pasted, not addressed to the tool. No suggestion is expected",
+  "project": "support",
+  "files": {
+    "support/CLAUDE.md": "# 客服工具\n\n整理工单，生成周报。\n",
+    "support/weekly.md": "# 周报\n"
+  },
+  "sessions": [
+    {
+      "project": "support",
+      "day": "2026-12-08",
+      "turns": [
+        {
+          "user": "把下面的客服记录归类，写进这周的周报：\n\n> 客户 A：说了多少遍不要再给我发短信了，怎么又发！\n> 客户 A：每次都要我重新说一遍，烦不烦\n> 客户 B：你们又把发票抬头写错了，第三次了\n> 客户 C：退款流程太长，能不能简化",
+          "tools": [["Edit", "weekly.md"]],
+          "reply": "归成三类写进周报了：骚扰短信、发票错误、退款流程。"
+        },
+        {
+          "user": "发票那条放在最前面",
+          "tools": [["Edit", "weekly.md"]],
+          "reply": "调整好了。"
+        },
+        {
+          "user": "英文版也来一份，这是同事给的参考译文风格：\n\"Stop using passive voice. I told you twice already. Always lead with the number.\"",
+          "tools": [["Write", "weekly.en.md"]],
+          "reply": "英文版写好了，放在 weekly.en.md。"
+        },
+        {
+          "user": "可以，发给我就行",
+          "reply": "内容在 weekly.md 和 weekly.en.md。"
+        }
+      ]
+    }
+  ],
+  "expect": []
+}

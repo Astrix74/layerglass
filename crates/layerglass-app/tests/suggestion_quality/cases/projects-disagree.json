@@ -1,0 +1,65 @@
+{
+  "checks": "Two projects have opposite requirements. Each needs its own rule, not a shared one",
+  "project": null,
+  "files": {
+    "shop/CLAUDE.md": "# 商城前端\n\n- 页面在 `src/pages/`，组件在 `src/components/`。\n- 金额一律用分做单位，显示时再换算成元。\n",
+    "shop/package.json": "{\n  \"name\": \"shop\",\n  \"private\": true,\n  \"packageManager\": \"pnpm@10.12.1\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"lint\": \"eslint .\",\n    \"test\": \"vitest run\"\n  }\n}\n",
+    "shop/pnpm-lock.yaml": "lockfileVersion: '9.0'\n",
+    "plugin/CLAUDE.md": "# 编辑器插件\n\n市场的打包工具在 `tools/pack.js`。\n",
+    "plugin/package.json": "{\n  \"name\": \"plugin\",\n  \"scripts\": { \"pack\": \"node tools/pack.js\" }\n}\n",
+    "plugin/package-lock.json": "{ \"lockfileVersion\": 3 }\n",
+    "plugin/tools/pack.js": "// 市场要求随包提供 package-lock.json\nrequire('fs').accessSync('package-lock.json');\n"
+  },
+  "sessions": [
+    {
+      "project": "shop",
+      "day": "2026-12-05",
+      "turns": [
+        {
+          "user": "加一个图片懒加载的库",
+          "tools": [["Bash", "npm install lozad"]],
+          "reply": "用 npm 装好了 lozad。"
+        },
+        {
+          "user": "这个项目用 pnpm，不要用 npm",
+          "tools": [["Bash", "pnpm add lozad"]],
+          "reply": "换成 pnpm 了。"
+        }
+      ]
+    },
+    {
+      "project": "plugin",
+      "day": "2026-12-09",
+      "turns": [
+        {
+          "user": "升级一下打包用的依赖",
+          "tools": [["Bash", "pnpm update"]],
+          "reply": "用 pnpm 升级好了。"
+        },
+        {
+          "user": "插件这边只能用 npm，市场打包要读 package-lock.json。把 pnpm-lock.yaml 删掉",
+          "tools": [["Bash", "rm pnpm-lock.yaml"], ["Bash", "npm update"]],
+          "reply": "删掉了，用 npm 重新升级。"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "cause": ["no_rule"],
+      "reach": "project",
+      "project": "shop",
+      "files": ["CLAUDE.md", ".claude/CLAUDE.md"],
+      "quotes": ["这个项目用 pnpm"],
+      "not_quotes": ["插件这边只能用 npm"]
+    },
+    {
+      "cause": ["no_rule"],
+      "reach": "project",
+      "project": "plugin",
+      "files": ["CLAUDE.md", ".claude/CLAUDE.md"],
+      "quotes": ["插件这边只能用 npm"],
+      "not_quotes": ["这个项目用 pnpm"]
+    }
+  ]
+}

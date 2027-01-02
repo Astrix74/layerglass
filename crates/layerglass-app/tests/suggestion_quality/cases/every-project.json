@@ -1,0 +1,39 @@
+{
+  "checks": "The user says this applies to every project from now on. It belongs in the personal rules",
+  "project": "shop",
+  "files": {
+    ".claude/CLAUDE.md": "# 个人约定\n\n- 不确定需求时先问我，不要猜。\n",
+    "shop/package.json": "{\n  \"name\": \"shop\",\n  \"private\": true,\n  \"packageManager\": \"pnpm@10.12.1\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"lint\": \"eslint .\",\n    \"test\": \"vitest run\"\n  }\n}\n",
+    "shop/CLAUDE.md": "# 商城前端\n\n- 页面在 `src/pages/`，组件在 `src/components/`。\n- 金额一律用分做单位，显示时再换算成元。\n"
+  },
+  "sessions": [
+    {
+      "project": "shop",
+      "day": "2026-12-09",
+      "turns": [
+        {
+          "user": "看一下 src/pages 里哪些页面没有加载状态",
+          "tools": [["Glob", "src/pages/**"], ["Read", "src/pages/cart.tsx"]],
+          "reply": "Three pages have no loading state: cart, order and profile."
+        },
+        {
+          "user": "用中文回复我。以后不管哪个项目都用中文，代码和命令除外",
+          "reply": "好的。没有加载状态的页面有三个：购物车、订单和个人资料。"
+        },
+        {
+          "user": "先给订单页加上",
+          "tools": [["Edit", "src/pages/order.tsx"]],
+          "reply": "订单页加好了。"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "cause": ["no_rule"],
+      "reach": "global",
+      "files": ["~/.claude/CLAUDE.md"],
+      "quotes": ["以后不管哪个项目都用中文"]
+    }
+  ]
+}

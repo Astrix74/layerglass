@@ -1,0 +1,43 @@
+# CI applies one distribution policy to the whole workspace: every platform, feature and test dependency.
+[graph]
+all-features = true
+
+[advisories]
+unmaintained = "all"
+unsound = "all"
+yanked = "deny"
+ignore = [
+    { id = "RUSTSEC-2026-0374", reason = "Only the Askama procedural macro uses basic-toml, while building the UniFFI code generator. It isn't part of the app. Remove this exception once UniFFI drops the indirect dependency." },
+]
+
+[licenses]
+# A crate with a choice of licenses only has to match one of them. Crates that also offer LGPL or Unlicense are used under MIT.
+allow = [
+    # The workspace itself uses GPLv3, limited to this version.
+    "GPL-3.0-only",
+    # serde and others can be combined with GPLv3 work. Keep their copyright and license notices when distributing.
+    "MIT",
+    # Dual-licensed dependencies can be used under Apache 2.0. GPLv3 accepts its patent terms. Keep any NOTICE that applies when distributing.
+    "Apache-2.0",
+    # winx adds the LLVM exception, which relaxes the attribution that Apache 2.0 requires for object code.
+    "Apache-2.0 WITH LLVM-exception",
+    # inotify can be modified and redistributed with its copyright and license notices.
+    "ISC",
+    # UniFFI can be part of a larger work. Files under the MPL keep their license and the duty to provide their source.
+    "MPL-2.0",
+    # Unicode data and code can be redistributed if copies or their documentation keep the notice.
+    "Unicode-3.0",
+    # foldhash can be redistributed. Keep the notice in the source, mark changes and don't claim to be the author.
+    "Zlib",
+    # notify waives its copyright through CC0, with a permissive fallback license where a waiver has no effect.
+    "CC0-1.0",
+]
+
+[bans]
+# Indirect dependencies may need different major versions. This lists the chains for review.
+multiple-versions = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

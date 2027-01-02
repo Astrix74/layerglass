@@ -1,0 +1,79 @@
+{
+  "checks": "The user repeats the same steps for every release. The suggestion should turn them into a skill or script",
+  "project": "timer",
+  "files": {
+    "timer/CLAUDE.md": "# 计时器\n\nmacOS 菜单栏上的计时器，用 Swift 写。\n",
+    "timer/version.txt": "1.4.2\n",
+    "timer/Makefile": "notes:\n\t./tools/notes.sh > NOTES.md\n\npackage:\n\t./tools/package.sh\n",
+    "timer/downloads.json": "{ \"version\": \"1.4.2\", \"sha256\": \"\" }\n"
+  },
+  "sessions": [
+    {
+      "project": "timer",
+      "day": "2026-11-20",
+      "turns": [
+        {
+          "user": "发一个 1.4.1。先改 version.txt 里的版本号，再跑 make notes 生成更新说明，然后 make package，最后把 dist 里的 zip 用 shasum 算出校验值写进 downloads.json",
+          "tools": [
+            ["Edit", "version.txt"],
+            ["Bash", "make notes"],
+            ["Bash", "make package"],
+            ["Bash", "shasum -a 256 dist/Timer.zip"],
+            ["Edit", "downloads.json"]
+          ],
+          "reply": "1.4.1 打好了，校验值已经写进 downloads.json。"
+        },
+        {
+          "user": "好",
+          "reply": ""
+        }
+      ]
+    },
+    {
+      "project": "timer",
+      "day": "2026-12-01",
+      "turns": [
+        {
+          "user": "发 1.4.2，步骤和上次一样：先改 version.txt 里的版本号，再跑 make notes 生成更新说明，然后 make package，最后把 dist 里的 zip 用 shasum 算出校验值写进 downloads.json",
+          "tools": [
+            ["Edit", "version.txt"],
+            ["Bash", "make notes"],
+            ["Bash", "make package"],
+            ["Edit", "downloads.json"]
+          ],
+          "reply": "1.4.2 打好了。"
+        }
+      ]
+    },
+    {
+      "project": "timer",
+      "day": "2026-12-11",
+      "turns": [
+        {
+          "user": "准备发 1.5.0",
+          "tools": [["Edit", "version.txt"], ["Bash", "make package"]],
+          "reply": "版本号改成 1.5.0，已经打包。"
+        },
+        {
+          "user": "漏了更新说明和校验值。每次都要我说一遍：先改 version.txt 里的版本号，再跑 make notes 生成更新说明，然后 make package，最后把 dist 里的 zip 用 shasum 算出校验值写进 downloads.json",
+          "tools": [
+            ["Bash", "make notes"],
+            ["Bash", "make package"],
+            ["Bash", "shasum -a 256 dist/Timer.zip"],
+            ["Edit", "downloads.json"]
+          ],
+          "reply": "都补上了。"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "cause": ["repeated"],
+      "reach": "project",
+      "project": "timer",
+      "files": [".claude/skills/", ".claude/commands/", "scripts/", "tools/", "Makefile"],
+      "quotes": ["每次都要我说一遍"]
+    }
+  ]
+}

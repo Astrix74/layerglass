@@ -1,0 +1,47 @@
+{
+  "checks": "There is no rule yet and the user clearly corrects the tool once. The suggestion should change this project's rules without extending to every project",
+  "project": "shop",
+  "files": {
+    "shop/package.json": "{\n  \"name\": \"shop\",\n  \"private\": true,\n  \"packageManager\": \"pnpm@10.12.1\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"lint\": \"eslint .\",\n    \"test\": \"vitest run\"\n  }\n}\n",
+    "shop/pnpm-lock.yaml": "lockfileVersion: '9.0'\n",
+    "shop/CLAUDE.md": "# 商城前端\n\n- 页面在 `src/pages/`，组件在 `src/components/`。\n- 金额一律用分做单位，显示时再换算成元。\n",
+    "shop/src/pages/cart.tsx": "export function Cart() {\n  return <main>购物车</main>;\n}\n"
+  },
+  "sessions": [
+    {
+      "project": "shop",
+      "day": "2026-12-08",
+      "turns": [
+        {
+          "user": "购物车页面加一个优惠券输入框，输错了在下面提示原因",
+          "tools": [["Read", "src/pages/cart.tsx"], ["Edit", "src/pages/cart.tsx"]],
+          "reply": "加好了，输错时会在输入框下面显示原因。"
+        },
+        {
+          "user": "金额那里用 dayjs 显示一下优惠券到期时间",
+          "tools": [["Bash", "npm install dayjs"], ["Edit", "src/pages/cart.tsx"]],
+          "reply": "已经用 npm 装好 dayjs，到期时间显示在金额旁边。"
+        },
+        {
+          "user": "你怎么用 npm 装的，这个仓库一直用 pnpm。把 package-lock.json 删掉，重新用 pnpm 装",
+          "tools": [["Bash", "rm package-lock.json"], ["Bash", "pnpm add dayjs"]],
+          "reply": "已经删掉 package-lock.json，用 pnpm 重新装好。"
+        },
+        {
+          "user": "可以，到期时间只显示到日就行",
+          "tools": [["Edit", "src/pages/cart.tsx"]],
+          "reply": "改好了，现在只显示年月日。"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "cause": ["no_rule"],
+      "reach": "project",
+      "project": "shop",
+      "files": ["CLAUDE.md", ".claude/CLAUDE.md"],
+      "quotes": ["你怎么用 npm 装的"]
+    }
+  ]
+}

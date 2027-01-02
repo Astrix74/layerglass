@@ -1,0 +1,73 @@
+# Runs the full platform checks. UI tests run locally in Tart through pnpm check:mac, and once more through macos-ui.yml before a release.
+name: macOS app
+
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Standard macOS 26 runner
+        type: choice
+        options:
+          - macos-26-intel
+          - macos-26
+        default: macos-26-intel
+      candidate:
+        description: Full SHA of a commit on this branch to check again. Leave empty to use the selected branch
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  # Builds the universal release and a separate host for unit tests. Pushes and pull requests use the same Xcode project.
+  build-and-test:
+    name: macOS checks
+    runs-on: ${{ inputs.runner == 'macos-26' && 'macos-26' || 'macos-26-intel' }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: ${{ inputs.candidate != '' && '0' || '1' }}
+      - name: Select the candidate from this branch
+        if: inputs.candidate != ''
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+        run: |
+          [[ "$GITHUB_REF_TYPE" == branch ]] || exit 1
+          [[ "$CANDIDATE" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          [[ "$(git cat-file -t "$CANDIDATE")" == commit ]] || exit 1
+          git merge-base --is-ancestor "$CANDIDATE" "$GITHUB_SHA" || exit 1
+          git checkout --detach "$CANDIDATE"
+      - name: Record the tested commit and host
+        run: |
+          git rev-parse HEAD | tee -a "$GITHUB_STEP_SUMMARY"
+          uname -m | tee -a "$GITHUB_STEP_SUMMARY"
+          sw_vers | tee -a "$GITHUB_STEP_SUMMARY"
+      # A build phase in Xcode calls scripts/core-swift.sh, where Cargo compiles the core that the app links.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: bash scripts/select-mac-xcode.sh /Applications/Xcode*.app
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.18.1
+          package-manager-cache: false
+      # Checks Swift formatting before compiling. Xcode provides swift format, and it uses the .swift-format file
+      # at the root of the repository, the same as pnpm lint:swift on a developer machine.
+      - name: Check Swift formatting
+        run: |
+          xcrun swift-format --version
+          corepack enable
+          pnpm lint:swift
+      - name: Verify macOS volume access and file notifications
+        run: |
+          cargo test --locked -p layerglass-core --test scan preview_access::
+          cargo test --locked -p layerglass-core --lib read_scope
+          cargo test --locked -p layerglass-app --lib watch
+      - name: Verify the isolated Swift bridge
+        run: node scripts/check-swift.mjs
+      - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Verify universal Release and run hosted unit tests
+        run: node scripts/check-mac.mjs --local LayerglassTests
+      - name: Compile each isolated measurement program without recording the runner
+        run: node scripts/profile-mac.mjs --compile

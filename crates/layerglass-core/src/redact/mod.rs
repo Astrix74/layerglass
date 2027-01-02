@@ -1,0 +1,354 @@
+//! Finds secret values so they can be masked before any text leaves the core. Recognizes the
+//! following forms.
+//!
+//! - Values of sensitive keys wherever the key starts, including at the start of a line, in a list
+//!   item, link, JSON, TOML, YAML, or an environment variable assignment. Values may be quoted,
+//!   enclosed in escaped quotes inside a string, or unquoted.
+//! - Values after sensitive `<key>` elements in XML plists and entire binary plists in command
+//!   output.
+//! - Values following sensitive command arguments.
+//! - Passwords in URLs.
+//! - Strings that look like secrets anywhere they appear, including API keys, GitHub tokens, JWTs,
+//!   and Bearer and Basic credentials.
+//! - Private key block contents, masked one line at a time.
+//!
+//! Excludes references such as `${GITHUB_TOKEN}`, Booleans, and numbers under count keys
+//! (`maxTokens: 4096`). Each range stays within one line. Masking errs on the side of caution
+//! because a click can reveal a value masked by mistake (docs/security-model.md).
+//!
+//! JSON, TOML, YAML, and Markdown front matter share a configuration tree format. In that tree,
+//! `secrets` checks strings at any depth under a sensitive key, including API key fragments stored
+//! in a list in `~/.claude.json`. Counting, masking, and revealing secrets use the same ranges for
+//! a given text and format, so each index identifies the same value. `patterns.rs`
+//! contains the regular expressions and word lists used for detection.
+
+mod comments;
+/// Secrets revealed only after processing escapes or line folding in TOML and YAML.
+mod decoded;
+/// Values that look like secrets but don't need masking.
+mod harmless;
+pub(crate) use comments::commented_json;
+/// Finds secrets by JSON structure.
+mod json;
+/// Escape positions in JSON strings and sensitive fields still recognizable in malformed files.
+mod json_text;
+/// The regular expression type used for masking. Limits how many copies of the match cache are
+/// retained.
+mod pattern;
+/// Regular expressions and word lists for identifying secrets.
+mod patterns;
+/// Arguments that supply values for `defaults` and `plutil` to write.
+mod plist_command;
+/// Fields printed by `plutil` and key-value pairs separated by arrows.
+mod plist_print;
+/// Keys and values written separately in plists.
+mod plist_text;
+/// Explicit defaults in shell variable references.
+mod reference;
+#[cfg(test)]
+#[path = "../../tests/unit/redact.rs"]
+mod tests;
+mod toml_text;
+/// Sensitive fields and multiline values still recognizable in malformed YAML files.
+mod yaml_text;
+pub(crate) use plist_text::BINARY as BINARY_PLIST;
+pub(crate) use toml_text::damaged_toml;
+
+use std::ops::Range;
+
+use crate::{format::json::Node, model::Lang};
+
+use harmless::{harmless, looks_encoded, plainly_not_a_secret_argument};
+use json::in_json;
+use pattern::{Captures, Pattern, Present};
+use patterns::{
+    BARE, CURL, CURL_USER, CUT_SINGLE_QUOTED, ESCAPED_QUOTED, FIND_SET, FLAG, HEADER, PEM_BEGIN,
+    PEM_END, QUOTED, SCHEME, SINGLE_QUOTED, TOKENS, URL_PASSWORD, WHOLE_LINE, place,
+};
+
+/// The same mask hides every value so its original length stays private.
+pub(crate) const MASK: &str = "••••••••";
+
+/// Returns sorted, nonoverlapping secret ranges in the file's text, each within a single line. When
+/// parsing succeeds, `json` supplies the tree for additional checks by key name. `is_json`
+/// indicates JSON source syntax, which also enables checks for escaped strings and sensitive fields
+/// in malformed files.
+pub(crate) fn secrets(text: &str, json: Option<&Node>, is_json: bool) -> Vec<Range<usize>> {
+    let lang = if is_json { Lang::Json } else { Lang::Text };
+    let mut found = Vec::new();
+    collect(text, json, lang, &mut found);
+    ordered(text, found)
+}
+
+/// Collects secrets in configuration. Uses the configuration tree to identify fields in valid JSON
+/// and falls back to whole-line and multiline rules for malformed input.
+fn collect(text: &str, json: Option<&Node>, lang: Lang, found: &mut Vec<Range<usize>>) {
+    let strict_strings = matches!(lang, Lang::Json | Lang::Jsonc);
+    let json_syntax = strict_strings || lang == Lang::Json5;
+    if json_syntax && json.is_none() {
+        // A malformed object's first field may immediately follow the opening brace. Start
+        // line-anchored matching at the field.
+        let fields = text.trim_start().strip_prefix('{').unwrap_or(text);
+        let offset = text.len() - fields.len();
+        found.extend(
+            find_text(fields, Some(false))
+                .into_iter()
+                .map(|r| r.start + offset..r.end + offset),
+        );
+    } else {
+        found.extend(find_text(text, (!json_syntax).then_some(json.is_none())));
+    }
+    if let Some(node) = json {
+        in_json(node, None, found);
+        if !strict_strings {
+            decoded::find(text, node, found);
+        }
+    }
+    if strict_strings {
+        json_text::find(text, json.is_none(), found);
+    }
+}
+
+/// Merges overlapping ranges, then splits multiline values into segments that can be shown
+/// separately.
+fn ordered(text: &str, found: Vec<Range<usize>>) -> Vec<Range<usize>> {
+    merge(found)
+        .into_iter()
+        .flat_map(|range| line_by_line(text, range))
+        .collect()
+}
+
+/// Splits a multiline secret in a TOML `"""` string into one segment per line because the full file
+/// view masks each line separately. Drops empty segments.
+fn line_by_line(text: &str, range: Range<usize>) -> Vec<Range<usize>> {
+    let mut out = Vec::new();
+    // The start of this segment.
+    let mut start = range.start;
+    let inside = text.get(range.clone()).unwrap_or("");
+    for (at, _) in inside.match_indices('\n') {
+        // End the segment before the newline and start the next one after it.
+        let end = range.start + at;
+        if end > start {
+            out.push(start..end);
+        }
+        start = end + 1;
+    }
+    // The last segment.
+    if range.end > start {
+        out.push(start..range.end);
+    }
+    out
+}
+
+/// Returns sorted, nonoverlapping byte ranges of secrets in `text`. Checks the original text,
+/// including multiline values, without using a JSON parse tree.
+pub(crate) fn find(text: &str) -> Vec<Range<usize>> {
+    find_text(text, Some(true))
+}
+
+/// Finds secrets in the source text. Also masks YAML flow containers when no configuration tree is
+/// available. Parsed containers keep a separate index for each leaf.
+fn find_text(text: &str, yaml_containers: Option<bool>) -> Vec<Range<usize>> {
+    let mut found = plist_text::find(text);
+    // Scan once for patterns present in the text. Stop if none match.
+    let present = FIND_SET.present(text);
+    if !present.any() {
+        return merge(found);
+    }
+    // Each key-value pattern has `key` and `value` groups. Count only values that fail the
+    // `harmless` check. `&*QUOTED` dereferences first.
+    for (at, pattern) in [
+        (place::QUOTED, &*QUOTED),
+        (place::SINGLE_QUOTED, &*SINGLE_QUOTED),
+        (place::CUT_SINGLE_QUOTED, &*CUT_SINGLE_QUOTED),
+        (place::ESCAPED_QUOTED, &*ESCAPED_QUOTED),
+        (place::BARE, &*BARE),
+        (place::WHOLE_LINE, &*WHOLE_LINE),
+        (place::HEADER, &*HEADER),
+    ] {
+        if yaml_containers.is_none() && at == place::WHOLE_LINE {
+            continue;
+        }
+        for caps in captures_if(&present, at, pattern, text) {
+            let (Some(key), Some(value)) = (caps.name("key"), caps.name("value")) else {
+                continue;
+            };
+            // A key after `${` names a variable in a reference. The following colon and equals sign
+            // are reference operators, so this isn't a key-value pair. Check explicit defaults
+            // separately below.
+            if text[..key.range.start].ends_with("${") {
+                continue;
+            }
+            if !harmless(key.text, value.text) {
+                found.push(value.range);
+            }
+        }
+    }
+    if let Some(yaml_containers) = yaml_containers
+        && present.has(place::YAML_VALUE)
+    {
+        found.extend(yaml_text::find(text, yaml_containers));
+    }
+    // Defaults written in variable references, such as `${API_TOKEN:-abc}`.
+    found.extend(reference::defaults(text, &present));
+    if present.has(place::PLIST_WRITE) {
+        plist_command::find(text, &mut found);
+    }
+    // Only one of the three capture groups matches the value after a flag each time.
+    for caps in captures_if(&present, place::FLAG, &FLAG, text) {
+        let argument = caps
+            .name("double")
+            .or_else(|| caps.name("single"))
+            .or_else(|| caps.name("value"));
+        if let (Some(key), Some(value)) = (caps.name("key"), argument)
+            && !plainly_not_a_secret_argument(key.text, value.text)
+        {
+            found.push(value.range);
+        }
+    }
+    // Treat a URL password as the value of a `password` key so references such as `${TOKEN}` stay
+    // visible.
+    for caps in captures_if(&present, place::URL_PASSWORD, &URL_PASSWORD, text) {
+        if let Some(value) = caps.name("value")
+            && !harmless("password", value.text)
+        {
+            found.push(value.range);
+        }
+    }
+    // Find the password after the colon in a `curl` account argument. One command can supply both
+    // server and proxy accounts.
+    for curl in captures_if(&present, place::CURL, &CURL, text) {
+        let Some(command) = curl.whole() else {
+            continue;
+        };
+        for caps in CURL_USER.captures_iter(command.text) {
+            let password = ["double", "single", "value"]
+                .into_iter()
+                .find_map(|name| caps.name(name));
+            if let Some(value) = password
+                && !harmless("password", value.text)
+            {
+                let at = command.range.start;
+                found.push(at + value.range.start..at + value.range.end);
+            }
+        }
+    }
+    for caps in captures_if(&present, place::SCHEME, &SCHEME, text) {
+        // Always mask the token after `Bearer`.
+        if let Some(value) = caps.name("value") {
+            found.push(value.range);
+        }
+        // Ordinary words follow `basic` far more often than credentials do. Mask only values that
+        // look encoded.
+        if let Some(value) = caps.name("basic")
+            && looks_encoded(value.text)
+        {
+            found.push(value.range);
+        }
+    }
+    // Find strings that look like secrets and each line in a private key block.
+    if present.has(place::TOKENS) {
+        found.extend(TOKENS.find_iter(text));
+    }
+    if present.has(place::PEM_BEGIN) {
+        found.extend(private_key_lines(text));
+    }
+    // Merge overlapping matches when different patterns find parts of the same value.
+    merge(found)
+}
+
+/// Returns every match of `pattern` in `text` with its capture groups. `present` records which
+/// patterns matched, and `at` is the index of this pattern in the set. If it didn't match, returns
+/// an empty iterator without running the pattern.
+fn captures_if<'t>(
+    present: &Present,
+    at: usize,
+    pattern: &'static Pattern,
+    text: &'t str,
+) -> impl Iterator<Item = Captures<'t>> {
+    present
+        .has(at)
+        .then(|| pattern.captures_iter(text))
+        .into_iter()
+        .flatten()
+}
+
+/// Returns the first heading in the Markdown body with secrets masked. All report headings come
+/// from here, so a full scan and rereading one file produce the same result.
+pub(crate) fn heading(text: &str) -> Option<String> {
+    crate::format::markdown::first_heading(text).map(|heading| mask(&heading))
+}
+
+/// Masks recognizable secrets in headings and other short text. Structured files also use
+/// format-specific rules to locate sensitive fields.
+pub fn mask(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    // The end of the previous secret.
+    let mut last = 0;
+    for r in find(text) {
+        out.push_str(&text[last..r.start]);
+        out.push_str(MASK);
+        last = r.end;
+    }
+    out.push_str(&text[last..]);
+    out
+}
+
+/// Returns each nonempty line between BEGIN and END in a private key block, trimmed on both ends. A
+/// key can also fit on one line with literal `\n` separators (a backslash and an n, as in a JSON
+/// string). In that case, the text between BEGIN and END counts as one range.
+fn private_key_lines(text: &str) -> Vec<Range<usize>> {
+    let mut out = Vec::new();
+    // Whether we're between BEGIN and END.
+    let mut inside = None;
+    // The byte offset of this line in the full text.
+    let mut start = 0;
+    for line in text.split('\n') {
+        let begin = PEM_BEGIN.find(line);
+        let end = PEM_END.find(line);
+        if let Some(begin) = begin {
+            // Start after BEGIN and stop at END on the same line or at the end of the line if END
+            // is missing.
+            let stop = end.as_ref().map_or(line.len(), |end| end.start);
+            if stop > begin.end {
+                out.push(start + begin.end..start + stop);
+            }
+            // Without END on this line, the block continues on the following lines.
+            if end.is_none() {
+                inside.get_or_insert(start + begin.start);
+            } else {
+                inside = None;
+            }
+        } else if end.is_some() {
+            inside = None;
+        } else if inside.is_some() {
+            let body = line.trim();
+            if !body.is_empty() {
+                // Start at the first non-whitespace character.
+                let at = start + (line.len() - line.trim_start().len());
+                out.push(at..at + body.len());
+            }
+        }
+        // The next line starts after this line's `\n`.
+        start += line.len() + 1;
+    }
+    // If a truncated private key has no end marker, mask the start marker too.
+    if let Some(begin) = inside {
+        out.extend(line_by_line(text, begin..text.len()));
+    }
+    out
+}
+
+/// Sorts the ranges and merges any that overlap or touch.
+pub(crate) fn merge(mut ranges: Vec<Range<usize>>) -> Vec<Range<usize>> {
+    ranges.sort_by_key(|r| (r.start, r.end));
+    let mut out: Vec<Range<usize>> = Vec::with_capacity(ranges.len());
+    for r in ranges {
+        match out.last_mut() {
+            // If this range starts at or before the end of the previous range, merge the two.
+            Some(last) if r.start <= last.end => last.end = last.end.max(r.end),
+            _ => out.push(r),
+        }
+    }
+    out
+}

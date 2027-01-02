@@ -1,0 +1,96 @@
+[workspace]
+resolver = "3"
+members = ["crates/layerglass-core", "crates/layerglass-review", "crates/layerglass-app", "crates/uniffi-bindgen", "apps/windows"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-only"
+publish = false
+
+# The workspace sets every dependency version in one place. Each note says what the crate is for and gives its license.
+[workspace.dependencies]
+# Native Windows controls and notifications when a worker thread finishes. Enables only the Win32 controls that browsing configuration needs (MIT).
+native-windows-gui = { version = "1.0.13", default-features = false, features = ["listbox", "combobox", "textbox", "notice", "file-dialog"] }
+# Check that a Windows drive is fixed before access, and get the volume serial number and file ID from the open handle (MIT / MIT or Unlicense).
+winsafe = { version = "0.0.29", default-features = false, features = ["kernel"] }
+winapi-util = "0.1.11"
+# Opens entries one at a time below a directory handle on a local volume, so a path can't escape or follow a reparse point by accident (MIT or Apache-2.0).
+cap-std = "4.0.3"
+cap-fs-ext = "4.0.3"
+layerglass-core = { path = "crates/layerglass-core" }
+layerglass-review = { path = "crates/layerglass-review" }
+# The core reads JSON configuration and the catalog. Rules compare displayed content as JSON to ignore where an item is written. The app saves preferences and added folders with it.
+# `raw_value` lets session reading parse only the parts of a line it needs.
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["raw_value"] }
+# Recognizes credential fields and token formats, so the core can mask them before text reaches a window or the search index.
+regex = "1.13.1"
+# Masking patterns use the library underneath regex directly, to limit how many match caches each pattern keeps. The features match the defaults of regex (MIT or Apache-2.0).
+regex-automata = { version = "0.4.18", default-features = false, features = ["std", "syntax", "perf", "unicode", "meta", "nfa-backtrack", "hybrid", "dfa-onepass"] }
+# Reads local configuration through a verified file descriptor (MIT, can be distributed with GPL-3.0).
+rustix = { version = "1.1.7", features = ["fs"] }
+# Matches instruction files and their excluded paths in memory (MIT/Unlicense, can be distributed with GPL-3.0).
+globset = "0.4.21"
+# Parses the Git index in memory to tell whether local settings are tracked (MIT/Apache-2.0, can be distributed with GPL-3.0).
+gix-index = { version = "0.59.0", default-features = false, features = ["sha1", "sha256"] }
+# Compares standard versions in the Codex plugin cache by the rules Codex uses (MIT or Apache-2.0).
+semver = "1.0.28"
+# Parses the TOML of Codex and keeps the position of keys and values, so the details pane can jump to the line of a declaration.
+toml_edit = { version = "0.25.18", default-features = false, features = ["parse"] }
+# Reads the full YAML structure of Markdown front matter with positions (MIT/Apache-2.0).
+yaml-rust2 = { version = "0.13.0", default-features = false }
+# Reads the XML and binary property lists that administrators deploy, with an established parser (MIT).
+plist = "1.10.3"
+# Strictly decodes the system preferences of Codex as standard Base64, in the same stable version that plist uses (MIT/Apache-2.0).
+base64 = "0.23.1"
+# Generates typed error messages for core errors and for the results exported to Swift.
+thiserror = "2.0.21"
+# Watches the sources the last scan registered and tells the app to read again when a file changes (CC0-1.0).
+notify = "8.2.2"
+# Receives immediate kernel events on macOS for verified main configuration files, in a version compatible with the kqueue dependency of notify (MIT).
+kqueue = "1.2.1"
+# Generates Swift bindings from the Rust interface and report types, so Xcode uses the same types as the static library (MPL-2.0).
+uniffi = { version = "0.32.2", default-features = false }
+# Folds case and decomposes Unicode in macOS mount paths the way Foundation does, using string methods only (MIT).
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString", "NSLocale", "NSPathUtilities"] }
+# Reads two fixed Codex preference keys and whether they are forced, through the read-only Core Foundation API (MIT).
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["std", "CFPreferences", "CFPropertyList", "CFString"] }
+# Stores suggestions and file backups, and reads session databases and the session summary index. Compiled into the app, so every platform uses the same version (MIT, SQLite itself is in the public domain).
+rusqlite = { version = "0.44.0", default-features = false, features = ["bundled"] }
+# Reads the session events that OpenClaw stores compressed (MIT).
+ruzstd = { version = "0.9.1", default-features = false, features = ["std"] }
+# Shows the diff of a change and performs the three-way merge for undo (MIT or Apache-2.0).
+diffy = "0.5.2"
+# Isolated home folders for tests (MIT/Apache-2.0).
+tempfile = "3.27.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Optimizes scanning and regular expressions in development builds.
+[profile.dev.package.layerglass-core]
+opt-level = 1
+[profile.dev.package.regex]
+opt-level = 3
+[profile.dev.package.regex-automata]
+opt-level = 3
+[profile.dev.package.regex-syntax]
+opt-level = 3
+[profile.dev.package.aho-corasick]
+opt-level = 3
+[profile.dev.package.memchr]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = true
+strip = true
+
+# The build machine loads procedural macros. With a deployment target set, macOS 27 has failed to load stripped ones with "mis-aligned LINKEDIT string pool", so build dependencies keep their symbols.
+[profile.release.build-override]
+strip = false

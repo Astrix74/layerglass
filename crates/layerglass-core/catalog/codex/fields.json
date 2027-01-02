@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-25",
+  "hookEvent": [
+    {"field":"SessionStart","en":"When a session starts, resumes, forks or resets its context","zh":"开始、恢复、分叉会话或重置上下文时","source":"a643938efa5b"},
+    {"field":"SessionEnd","en":"When the main session ends, excluding subagents","zh":"主会话结束时，子代理结束时不触发","source":"3f0495361d92"},
+    {"field":"SubagentStart","en":"When a subagent starts work","zh":"子代理开始工作时","source":"53a069a652db"},
+    {"field":"PreToolUse","en":"Before a supported tool runs","zh":"执行受支持的工具之前","source":"7dff2a669cb6"},
+    {"field":"PermissionRequest","en":"Just before Codex asks for approval","zh":"Codex 即将请求批准时","source":"309acb9dbd24"},
+    {"field":"PostToolUse","en":"When a supported tool returns output, even if Bash fails","zh":"受支持的工具返回结果时，包括 Bash 异常退出","source":"e7d0cd62c50e"},
+    {"field":"PreModelRequest","en":"Before each model request, including retries","zh":"每次请求模型之前，包括重试","source":"363be243e68c"},
+    {"field":"PostModelRequest","en":"After each model request attempt, including retries","zh":"每次模型请求尝试结束后，包括重试","source":"363be243e68c"},
+    {"field":"PreCompact","en":"Before manual or automatic context compaction","zh":"手动或自动压缩上下文之前","source":"0e7c4ba49d17"},
+    {"field":"PostCompact","en":"After manual or automatic context compaction","zh":"手动或自动压缩上下文之后","source":"f21f293b582c"},
+    {"field":"UserPromptSubmit","en":"When a user prompt is about to be sent","zh":"即将发送用户提交的提示词时","source":"20c713112671"},
+    {"field":"SubagentStop","en":"When a subagent is ready to finish its task","zh":"子代理准备结束任务时","source":"a7c0bce43234"},
+    {"field":"Stop","en":"When Codex is about to finish the current turn","zh":"Codex 准备结束本轮回复时","source":"d92bf52cce70"},
+    {"field":"Interrupt","en":"When the user interrupts an active main-thread turn","zh":"用户中断主会话正在进行的一轮对话时","source":"cbb11a5941ac"}
+  ]
+}

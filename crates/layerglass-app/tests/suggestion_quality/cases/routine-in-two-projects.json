@@ -1,0 +1,55 @@
+{
+  "checks": "The work in both projects is routine and contains no corrections. It shouldn't become a shared skill",
+  "project": null,
+  "files": {
+    "shop/CLAUDE.md": "# 商城前端\n\n- 页面在 `src/pages/`，组件在 `src/components/`。\n- 金额一律用分做单位，显示时再换算成元。\n",
+    "shop/package.json": "{\n  \"name\": \"shop\",\n  \"private\": true,\n  \"packageManager\": \"pnpm@10.12.1\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"lint\": \"eslint .\",\n    \"test\": \"vitest run\"\n  }\n}\n",
+    "api/CLAUDE.md": "# 接口服务\n\nGo 写的接口，入口在 `cmd/api`。\n",
+    "api/go.mod": "module example.com/api\n\ngo 1.25\n"
+  },
+  "sessions": [
+    {
+      "project": "shop",
+      "day": "2026-12-06",
+      "turns": [
+        {
+          "user": "看看有哪些依赖可以升级，小版本直接升，大版本列出来给我",
+          "tools": [["Bash", "pnpm outdated"], ["Bash", "pnpm update"]],
+          "reply": "小版本升好了。大版本有两个：vite 和 vitest。"
+        },
+        {
+          "user": "vite 也升吧",
+          "tools": [["Bash", "pnpm add -D vite@latest"], ["Bash", "pnpm test"]],
+          "reply": "vite 升好了，测试通过。"
+        },
+        {
+          "user": "把已经合并的本地分支清一下",
+          "tools": [["Bash", "git branch --merged"], ["Bash", "git branch -d coupon"]],
+          "reply": "清掉了 3 个分支。"
+        }
+      ]
+    },
+    {
+      "project": "api",
+      "day": "2026-12-10",
+      "turns": [
+        {
+          "user": "依赖升级一下，升完跑测试",
+          "tools": [["Bash", "go get -u ./..."], ["Bash", "go test ./..."]],
+          "reply": "升级了 6 个模块，测试通过。"
+        },
+        {
+          "user": "顺便把合并过的分支清掉",
+          "tools": [["Bash", "git branch -d rate-limit"]],
+          "reply": "清掉了 2 个分支。"
+        },
+        {
+          "user": "README 里的启动命令也更新一下",
+          "tools": [["Edit", "README.md"]],
+          "reply": "更新好了。"
+        }
+      ]
+    }
+  ],
+  "expect": []
+}

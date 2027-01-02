@@ -1,0 +1,23 @@
+{
+  "checked": "2026-12-26",
+  "topics": [
+    {"id":"agent-requests","en":"Model requests","zh":"模型请求"},
+    {"id":"agent-messages","en":"Queued messages","zh":"排队的消息"},
+    {"id":"agent-compaction","en":"Compaction","zh":"压缩"}
+  ],
+  "keys": [
+    {"key":"transport","topic":"agent-requests","en":"Whether to stream over SSE or a WebSocket, or let OpenClaw choose","zh":"用 SSE 还是 WebSocket 接收回复，设为 auto 时由 OpenClaw 选择","source":"449350637fd9"},
+    {"key":"thinkingBudgets","topic":"agent-requests","en":"Tokens allowed at each thinking level","zh":"每一档思考强度最多使用的 token 数","source":"fe36df41c253"},
+    {"key":"defaultThinkingLevel","topic":"agent-requests","en":"Thinking level after switching from a model that can’t think","zh":"从不支持思考的模型切换过来后使用的思考强度","source":"1ee6e8725ec7"},
+    {"key":"images.blockImages","topic":"agent-requests","en":"Keep images out of what the model receives","zh":"不把图片发给模型","source":"0aa37f6f4adc"},
+    {"key":"enableInstallTelemetry","topic":"agent-requests","en":"Let some providers see that requests come from OpenClaw","zh":"允许向部分服务商表明请求来自 OpenClaw","source":"919032a09513"},
+    {"key":"retry.provider.maxRetries","topic":"agent-requests","en":"How many times to retry after a provider error","zh":"服务商出错后最多重试几次","source":"28e824db99e2"},
+    {"key":"retry.provider.maxRetryDelayMs","topic":"agent-requests","en":"Longest wait a provider can ask for before a retry, in milliseconds","zh":"重试前最多按服务商的要求等待多少毫秒","source":"a832a0338446"},
+    {"key":"retry.provider.timeoutMs","topic":"agent-requests","en":"How long one request can take, in milliseconds","zh":"单次请求的超时时间，单位为毫秒","source":"c4a212f1ce90"},
+    {"key":"steeringMode","topic":"agent-messages","en":"Send waiting guidance one at a time or all together","zh":"运行中补充的要求逐条送出，还是一次全部送出","source":"a2bf2115f16c"},
+    {"key":"followUpMode","topic":"agent-messages","en":"Handle waiting follow-ups one at a time or all together","zh":"排队的后续消息逐条处理，还是一次全部处理","source":"58c16aab5e7a"},
+    {"key":"compaction.enabled","topic":"agent-compaction","en":"Compact long sessions automatically","zh":"会话过长时自动压缩","source":"34ab7df3b262"},
+    {"key":"compaction.keepRecentTokens","topic":"agent-compaction","en":"Tokens of recent conversation kept as they are","zh":"压缩时原样保留的最近对话长度，按 token 计算","source":"d4c5a0a2fdd1"},
+    {"key":"compaction.reserveTokens","topic":"agent-compaction","en":"Tokens reserved for replies, raised to at least 20,000 then capped at 25% of the context budget when known","zh":"为回复预留的 token 数。先取至少 20,000，已知上下文预算时再限制在预算的 25% 以内","source":"4821aa38da17"}
+  ]
+}

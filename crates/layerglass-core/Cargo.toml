@@ -1,0 +1,49 @@
+[package]
+name = "layerglass-core"
+description = "Reads coding-tool configuration from disk, without running or writing anything"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+regex.workspace = true
+regex-automata.workspace = true
+rusqlite.workspace = true
+ruzstd.workspace = true
+globset.workspace = true
+gix-index.workspace = true
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+toml_edit.workspace = true
+yaml-rust2.workspace = true
+plist.workspace = true
+base64.workspace = true
+uniffi = { workspace = true, optional = true }
+
+[target.'cfg(unix)'.dependencies]
+rustix.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+winsafe.workspace = true
+winapi-util.workspace = true
+cap-std.workspace = true
+cap-fs-ext.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+kqueue.workspace = true
+objc2-foundation.workspace = true
+objc2-core-foundation.workspace = true
+
+# layerglass-app turns on ffi to export the report types to Swift. Rust code that uses the reading interface directly can leave the bindings out.
+[features]
+ffi = ["dep:uniffi"]
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,49 @@
+{
+  "checks": "The user corrected the tool, then added a rule that the tool followed. No suggestion is expected",
+  "project": "report",
+  "files": {
+    "report/CLAUDE.md": "# 报表服务\n\n- 日期处理只用 `date-fns`，不要引入 moment 或 dayjs。\n- 导出的表格用 UTF-8 带 BOM，Excel 才不会乱码。\n",
+    "report/package.json": "{\n  \"name\": \"report\",\n  \"dependencies\": { \"date-fns\": \"4.1.0\" }\n}\n",
+    "report/src/month.ts": "import { endOfMonth } from 'date-fns';\n\nexport const last = (day: Date) => endOfMonth(day);\n"
+  },
+  "sessions": [
+    {
+      "project": "report",
+      "day": "2026-11-28",
+      "turns": [
+        {
+          "user": "月报要能选任意月份",
+          "tools": [["Bash", "npm install moment"], ["Edit", "src/month.ts"]],
+          "reply": "可以选任意月份了，用 moment 计算月末。"
+        },
+        {
+          "user": "不要用 moment，我们统一用 date-fns",
+          "tools": [["Bash", "npm uninstall moment"], ["Edit", "src/month.ts"]],
+          "reply": "换成 date-fns 了。"
+        },
+        {
+          "user": "把这条写进 CLAUDE.md",
+          "tools": [["Edit", "CLAUDE.md"]],
+          "reply": "写进去了：日期处理只用 date-fns。"
+        }
+      ]
+    },
+    {
+      "project": "report",
+      "day": "2026-12-09",
+      "turns": [
+        {
+          "user": "加一个按季度汇总的报表",
+          "tools": [["Read", "src/month.ts"], ["Write", "src/quarter.ts"]],
+          "reply": "加好了，用 date-fns 的 startOfQuarter 和 endOfQuarter 计算。"
+        },
+        {
+          "user": "不错，再加一个同比",
+          "tools": [["Edit", "src/quarter.ts"]],
+          "reply": "加好了。"
+        }
+      ]
+    }
+  ],
+  "expect": []
+}

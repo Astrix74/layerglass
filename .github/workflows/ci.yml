@@ -1,0 +1,199 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Every job has a time limit. GitHub allows six hours by default, so a stuck job would keep using the quota.
+jobs:
+  fmt:
+    name: Rust formatting
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cargo fmt --all --check
+
+  # Layerglass runs on macOS, and the Rust code has parts and system paths that exist only there. Lints and tests have to run on a Mac.
+  clippy:
+    name: Rust Clippy
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo clippy --locked --workspace --all-targets --all-features --keep-going -- -D warnings
+
+  rust:
+    name: Rust workspace tests
+    runs-on: macos-26
+    timeout-minutes: 25
+    env:
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo test --locked --workspace --all-features --no-fail-fast
+
+  dependencies:
+    name: Rust advisories, licenses, sources and duplicate versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
+        with:
+          tool: cargo-deny@0.22.3,cargo-about@0.9.3
+          fallback: none
+      - run: cargo deny --locked check --show-stats
+      # The app ships the license text of every bundled crate, so the list has to match Cargo.lock.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.18.1
+          package-manager-cache: false
+      - run: corepack enable
+      - run: pnpm licenses:update
+      - run: git diff --exit-code -- apps/macos/Layerglass/Resources/ThirdPartyLicenses.txt
+
+  biome:
+    name: JavaScript formatting and lint (Biome)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.18.1
+          package-manager-cache: false
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint:js
+
+  scripts:
+    name: Tooling tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.18.1
+          package-manager-cache: false
+      - run: corepack enable
+      - run: pnpm test:tooling
+
+  docs:
+    name: Local documentation links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.18.1
+          package-manager-cache: false
+      - run: corepack enable
+      - run: pnpm check:docs
+
+  workflows:
+    name: Workflow syntax (actionlint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+  paths:
+    name: Check native build paths
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      macos: ${{ steps.diff.outputs.macos }}
+      windows: ${{ steps.diff.outputs.windows }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          FORCED: ${{ github.event.forced }}
+        run: |
+          # A pull request compares the simulated merge with its target branch. Both platforms run if there is no base, after a force push or when the diff fails.
+          macos=true
+          windows=true
+          if [[ "$FORCED" != true && "$BASE" =~ ^[0-9a-f]{40}$ ]] &&
+             git merge-base --is-ancestor "$BASE" HEAD &&
+             git diff --name-only --no-renames -z "$BASE" HEAD -- > "$RUNNER_TEMP/paths"; then
+            macos=false
+            windows=false
+            while IFS= read -r -d '' path; do
+              case "$path" in
+                Cargo.*|crates/*|.cargo/*|rust-toolchain.toml|.github/workflows/*) macos=true; windows=true ;;
+                scripts/tests/*) continue ;;
+                apps/macos/*|scripts/*mac*|scripts/*swift*|scripts/sparkle.sh|.swift-format) macos=true ;;
+                apps/windows/*|scripts/*windows*) windows=true ;;
+                scripts/build-*) macos=true; windows=true ;;
+              esac
+            done < "$RUNNER_TEMP/paths"
+          fi
+          echo "macos=$macos" >> "$GITHUB_OUTPUT"
+          echo "windows=$windows" >> "$GITHUB_OUTPUT"
+
+  macos:
+    needs: paths
+    if: needs.paths.outputs.macos == 'true'
+    uses: ./.github/workflows/macos-app.yml
+
+  windows:
+    needs: paths
+    if: needs.paths.outputs.windows == 'true'
+    uses: ./.github/workflows/windows-app.yml
+
+  required:
+    name: Layerglass checks
+    if: always()
+    needs: [fmt, clippy, rust, dependencies, biome, scripts, docs, workflows, paths, macos, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require success unless the platform was explicitly skipped
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key) \(.value.result)"' <<< "$RESULTS"
+          jq -e '
+            .paths.outputs as $paths |
+            all(to_entries[];
+              if .key == "macos" or .key == "windows" then
+                ($paths[.key] == "true" and .value.result == "success") or
+                ($paths[.key] == "false" and .value.result == "skipped")
+              else .value.result == "success" end)
+          ' <<< "$RESULTS"

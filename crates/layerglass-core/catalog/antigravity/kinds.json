@@ -1,0 +1,235 @@
+{
+  "checked": "2026-12-26",
+  "kinds": [
+    {
+      "kind": "codexInstructions",
+      "name": { "en": "GEMINI.md", "zh": "GEMINI.md" },
+      "docs": "https://antigravity.google/docs/rules/?tab=cli",
+      "verify": {
+        "en": "Run /context and check System files for the paths of automatically detected rules and GEMINI.md.",
+        "zh": "用 /context 打开上下文面板，在 System files 中核对自动发现的规则和 GEMINI.md 路径。",
+        "link": "https://antigravity.google/docs/cli/commands/context/?tab=cli#checkpoints-and-tracked-files",
+        "source": { "words": 53, "digest": "78a0c52afd45" }
+      },
+      "facts": [
+        {
+          "en": "Personal files such as ~/.gemini/GEMINI.md stay active without a YAML header.",
+          "zh": "~/.gemini/GEMINI.md 等个人指令文件不用写 YAML 文件头也会一直生效。",
+          "link": "https://antigravity.google/docs/rules/?tab=cli#global-rules",
+          "source": { "words": 14, "digest": "a42592b64af9" }
+        },
+        {
+          "en": "Antigravity looks for GEMINI.md and AGENTS.md from the workspace up to the repository root.",
+          "zh": "Antigravity 从工作区逐级向上查找 GEMINI.md 和 AGENTS.md，直到仓库根目录。",
+          "link": "https://antigravity.google/docs/rules/?tab=cli#directory-scoped-rules",
+          "source": { "words": 32, "digest": "56a3555d498d" }
+        },
+        {
+          "en": "Rules from different locations apply together, so a project rule does not replace a personal one.",
+          "zh": "各处的规则一起生效，项目规则不会取代个人规则。",
+          "link": "https://antigravity.google/docs/customization-discovery/?tab=cli#which-customization-wins",
+          "source": { "words": 11, "digest": "2261428f6848" }
+        }
+      ]
+    },
+    {
+      "kind": "skills",
+      "name": { "en": "Skills", "zh": "Skills" },
+      "docs": "https://antigravity.google/docs/skills/?tab=cli",
+      "verify": {
+        "en": "Run /skills in Antigravity CLI to see available skills grouped by source.",
+        "zh": "在 Antigravity CLI 中输入 /skills，按来源查看可用技能。",
+        "link": "https://antigravity.google/docs/customization-discovery/?tab=cli#check-what-antigravity-loaded",
+        "source": { "words": 13, "digest": "76078f80a664" }
+      },
+      "facts": [
+        {
+          "en": "Put project skills in .agents/skills/ and skills shared with the app in ~/.gemini/config/skills/.",
+          "zh": "项目技能放在 .agents/skills/，与桌面应用共用的个人技能放在 ~/.gemini/config/skills/。",
+          "link": "https://antigravity.google/docs/skills/?tab=cli#cli-skill-locations",
+          "source": { "words": 21, "digest": "8ea3cdd32db1" }
+        },
+        {
+          "en": "For a name conflict, the CLI checks ~/.gemini/antigravity-cli/skills/ and ~/.gemini/skills/ before project and shared folders.",
+          "zh": "技能同名时，命令行优先采用 ~/.gemini/antigravity-cli/skills/ 和 ~/.gemini/skills/ 里的版本。",
+          "link": "https://antigravity.google/docs/customization-discovery/?tab=cli#which-customization-wins",
+          "source": { "words": 22, "digest": "b330917bc0e2" }
+        },
+        {
+          "en": "After editing skills, run /skills reload or start a conversation to refresh the available commands.",
+          "zh": "改过技能后，输入 /skills reload 或新建对话就能更新可用命令。",
+          "link": "https://antigravity.google/docs/customization-discovery/?tab=cli#when-changes-take-effect",
+          "source": { "words": 28, "digest": "f64c969d1002" }
+        }
+      ]
+    },
+    {
+      "kind": "mcp",
+      "name": { "en": "MCP", "zh": "MCP" },
+      "docs": "https://antigravity.google/docs/mcp/?tab=cli",
+      "verify": {
+        "en": "Open /mcp in Antigravity CLI to see each server’s connection status, authentication status, and enabled tools.",
+        "zh": "在 Antigravity CLI 中打开 /mcp，查看各服务器的连接状态、授权情况和已启用的工具。",
+        "link": "https://antigravity.google/docs/mcp/?tab=cli#interactive-mcp-manager",
+        "source": { "words": 53, "digest": "c7bcfc46b2e0" }
+      },
+      "facts": [
+        {
+          "en": "The CLI reads shared servers from ~/.gemini/config/mcp_config.json and project servers from .agents/mcp_config.json.",
+          "zh": "命令行从 ~/.gemini/config/mcp_config.json 读取个人服务器，从 .agents/mcp_config.json 读取项目服务器。",
+          "link": "https://antigravity.google/docs/mcp/?tab=cli#global-and-workspace-server-configs",
+          "source": { "words": 20, "digest": "9ca49238c160" }
+        },
+        {
+          "en": "When two servers share a name, the one already running keeps it.",
+          "zh": "两份配置里的服务器同名时，已经运行的服务器保留这个名称。",
+          "link": "https://antigravity.google/docs/settings/?tab=cli#other-configuration-files",
+          "source": { "words": 23, "digest": "6d6dbb1d001f" }
+        }
+      ]
+    },
+    {
+      "kind": "subagents",
+      "name": { "en": "Custom agents", "zh": "自定义代理" },
+      "docs": "https://antigravity.google/docs/subagents/?tab=cli",
+      "verify": {
+        "en": "Open /agents in Antigravity CLI to see available custom agents.",
+        "zh": "在 Antigravity CLI 中打开 /agents，查看可用的自定义代理。",
+        "link": "https://antigravity.google/docs/customization-discovery/?tab=cli#check-what-antigravity-loaded",
+        "source": { "words": 25, "digest": "6fc0e827eba6" }
+      },
+      "facts": [
+        {
+          "en": "The CLI reads custom agents from .agents/agents/ in a project and ~/.gemini/config/agents/ for all projects.",
+          "zh": "命令行从 .agents/agents/ 读取项目代理，从 ~/.gemini/config/agents/ 读取各项目共用的代理。",
+          "link": "https://antigravity.google/docs/subagents/?tab=cli#custom-agents-markdown-format",
+          "source": { "words": 10, "digest": "8c4fc4c38548" }
+        },
+        {
+          "en": "For the same name, a personal folder in the repository comes first, then workspace agents, then global agents.",
+          "zh": "代理同名时，仓库指定的个人目录优先，其次是工作区，最后才是全局目录。",
+          "link": "https://antigravity.google/docs/customization-discovery/?tab=cli#which-customization-wins",
+          "source": { "words": 61, "digest": "afbc7c20de09" }
+        },
+        {
+          "en": "Set subagent to true in the file header so the primary agent can call this agent.",
+          "zh": "在文件头把 subagent 设为 true，主代理就可以把它当作子代理调用。",
+          "link": "https://antigravity.google/docs/subagents/?tab=cli#custom-agents-markdown-format",
+          "source": { "words": 36, "digest": "1923d2050b20" }
+        }
+      ]
+    },
+    {
+      "kind": "workflows",
+      "name": { "en": "Workflows", "zh": "工作流" },
+      "docs": "https://antigravity.google/docs/migration/workflows-to-skills/",
+      "verify": {
+        "en": "Open /context and look for Workflows in the token breakdown. This shows the total for loaded workflows, without individual names.",
+        "zh": "在 /context 面板里查看 Workflows 的用量。这里只显示已加载工作流占用的词元总数，无法逐个核对名称。",
+        "link": "https://antigravity.google/docs/cli/commands/context/?tab=cli#token-usage-categories",
+        "source": { "words": 15, "digest": "e1ae659721f1" }
+      },
+      "facts": [
+        {
+          "en": "Legacy workflows are Markdown files in .agents/workflows/ for a project or ~/.gemini/config/global_workflows/ for all projects.",
+          "zh": "旧式工作流是 Markdown 文件，项目的放在 .agents/workflows/，个人的放在 ~/.gemini/config/global_workflows/。",
+          "link": "https://antigravity.google/docs/migration/workflows-to-skills/#comparison-workflows-and-skills",
+          "source": { "words": 16, "digest": "52f8dd6087d2" }
+        },
+        {
+          "en": "When a skill and workflow have the same name, the command runs the skill.",
+          "zh": "技能和工作流同名时，调用命令会执行技能。",
+          "link": "https://antigravity.google/docs/migration/workflows-to-skills/#what-happens-if-i-have-both-a-workflow-and-a-skill-with-the-same-name",
+          "source": { "words": 16, "digest": "d581e6f37b89" }
+        }
+      ]
+    },
+    {
+      "kind": "hooks",
+      "name": { "en": "Hooks", "zh": "Hooks" },
+      "docs": "https://antigravity.google/docs/hooks/?tab=cli",
+      "verify": {
+        "en": "Run /hooks in Antigravity CLI to see which hooks are loaded and active.",
+        "zh": "在 Antigravity CLI 中输入 /hooks，查看已加载并启用的钩子。",
+        "link": "https://antigravity.google/docs/hooks/?tab=cli#managing-hooks-in-antigravity-cli",
+        "source": { "words": 14, "digest": "164933f085df" }
+      },
+      "facts": [
+        {
+          "en": "The CLI reads hooks.json from the project’s .agents/ folder, ~/.gemini/config/ and installed plugins.",
+          "zh": "命令行从项目的 .agents/、个人的 ~/.gemini/config/ 和已安装插件中读取 hooks.json。",
+          "link": "https://antigravity.google/docs/hooks/?tab=cli#managing-hooks-in-antigravity-cli",
+          "source": { "words": 27, "digest": "951c06ac17c7" }
+        },
+        {
+          "en": "Hooks written in the CLI’s settings.json never run.",
+          "zh": "写在命令行 settings.json 里的钩子不会生效。",
+          "link": "https://antigravity.google/docs/hooks/?tab=cli#managing-hooks-in-antigravity-cli",
+          "source": { "words": 9, "digest": "5c53de3b1b08" }
+        },
+        {
+          "en": "For PreToolUse and PostToolUse, matcher limits the hook to tools whose names match the pattern.",
+          "zh": "PreToolUse 和 PostToolUse 可以用 matcher 限定哪些工具会触发钩子。",
+          "link": "https://antigravity.google/docs/hooks/?tab=cli#matcher",
+          "source": { "words": 21, "digest": "8f22d97f2596" }
+        }
+      ]
+    },
+    {
+      "kind": "plugins",
+      "name": { "en": "Plugins", "zh": "插件" },
+      "docs": "https://antigravity.google/docs/plugins/?tab=cli",
+      "verify": {
+        "en": "Open /plugin in Antigravity CLI and check the Installed tab to see which plugins are enabled.",
+        "zh": "在 Antigravity CLI 中打开 /plugin，在 Installed 标签页查看已安装的插件及其启用状态。",
+        "link": "https://antigravity.google/docs/plugins/?tab=cli#interactive-plugins-manager-plugin",
+        "source": { "words": 42, "digest": "0dcd2bded4cc" }
+      },
+      "facts": [
+        {
+          "en": "Use ~/.gemini/config/plugins/ for shared plugins and .agents/plugins/ for one workspace.",
+          "zh": "各项目共用的插件放在 ~/.gemini/config/plugins/，工作区专用的放在 .agents/plugins/。",
+          "link": "https://antigravity.google/docs/settings/?tab=cli#other-configuration-files",
+          "source": { "words": 27, "digest": "778bb5d5ebd6" }
+        },
+        {
+          "en": "The CLI keeps plugins that require variables disabled until you supply those values.",
+          "zh": "插件需要填写变量时，命令行会先停用它，填好变量后才能启用。",
+          "link": "https://antigravity.google/docs/plugins/?tab=cli#mcp-tools-and-credential-setup",
+          "source": { "words": 37, "digest": "11d29d935c06" }
+        }
+      ]
+    },
+    {
+      "kind": "settings",
+      "name": { "en": "Settings", "zh": "设置" },
+      "docs": "https://antigravity.google/docs/settings/?tab=cli",
+      "verify": {
+        "en": "Open /config in Antigravity CLI to see current values in the Settings panel.",
+        "zh": "在 Antigravity CLI 中打开 /config，查看 Settings 面板中各项设置的当前值。",
+        "link": "https://antigravity.google/docs/settings/?tab=cli#the-interactive-settings-panel",
+        "source": { "words": 29, "digest": "ba84c58d974c" }
+      },
+      "facts": [
+        {
+          "en": "The CLI stores your preferences in ~/.gemini/antigravity-cli/settings.json.",
+          "zh": "命令行的个人设置保存在 ~/.gemini/antigravity-cli/settings.json。",
+          "link": "https://antigravity.google/docs/settings/?tab=cli#configuration-file-location",
+          "source": { "words": 12, "digest": "c143e0ca17f1" }
+        },
+        {
+          "en": "Restoring a default value removes its key from the file.",
+          "zh": "把设置恢复为默认值后，对应的键会从文件里移除。",
+          "link": "https://antigravity.google/docs/settings/?tab=cli#how-the-cli-reads-and-saves-settingsjson",
+          "source": { "words": 10, "digest": "7429d6d90129" }
+        },
+        {
+          "en": "The CLI preserves unknown keys when saving but ignores them when applying settings.",
+          "zh": "命令行保存时会保留不认识的键，应用设置时会忽略它们。",
+          "link": "https://antigravity.google/docs/settings/?tab=cli#how-the-cli-reads-and-saves-settingsjson",
+          "source": { "words": 30, "digest": "d9aa0fc94aaf" }
+        }
+      ]
+    }
+  ]
+}

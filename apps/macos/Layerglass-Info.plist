@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Settings for the app's Info.plist. Only keys without an option in the project belong here. The build settings generate the name,
+     version and category, and the build merges them with this file. -->
+<plist version="1.0">
+<dict>
+	<!-- Don't offer codes from messages and mail in regular text fields. The app has nowhere to enter one.
+	     By default, macOS prepares a hidden code menu for the search field in use and adjusts it on every keystroke, so results
+	     appear about one frame later.
+	     https://developer.apple.com/documentation/bundleresources/information-property-list/nsautofillrequirestextcontenttypeforonetimecodeonmac -->
+	<key>NSAutoFillRequiresTextContentTypeForOneTimeCodeOnMac</key>
+	<true/>
+	<!-- Update settings, read by Sparkle in the updater: https://sparkle-project.org/documentation/customization/ -->
+	<!-- The feed of the latest release -->
+	<key>SUFeedURL</key>
+	<string>https://github.com/Astrix74/layerglass/releases/latest/download/appcast.xml</string>
+	<!-- Checks only when the user chooses Check for Updates… in the menu, never in the background -->
+	<key>SUEnableAutomaticChecks</key>
+	<false/>
+	<!-- The public key that verifies update signatures. The maintainer keeps the private key. docs/releasing.md covers backup and signing.
+	     Installed versions stop receiving updates if this key changes. -->
+	<key>SUPublicEDKey</key>
+	<string>/ABVgp6QtPzJvID5CENP7xZG6FghiclIrkJhSNh/S60=</string>
+	<!-- The feed, the release notes and the package all need a signature from the matching private key. The package is verified before extraction. -->
+	<key>SURequireSignedFeed</key>
+	<true/>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<!-- The feed has to name this app -->
+	<key>SURequireFeedBundleIdentifier</key>
+	<true/>
+	<!-- Replaces the app itself and never runs an installer -->
+	<key>SUAllowsPackageUpdates</key>
+	<false/>
+</dict>
+</plist>

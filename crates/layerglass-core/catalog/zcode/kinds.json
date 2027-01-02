@@ -1,0 +1,199 @@
+{
+  "checked": "2026-12-26",
+  "lang": { "en": "en", "zh": "cn" },
+  "kinds": [
+    {
+      "kind": "codexInstructions",
+      "name": { "en": "AGENTS.md", "zh": "AGENTS.md" },
+      "docs": "https://zcode.z.ai/{lang}/docs/agents#project-instructions",
+      "facts": [
+        {
+          "en": "Keep instructions for all your projects in ~/.zcode/AGENTS.md.",
+          "zh": "各项目共用的个人指令写在 ~/.zcode/AGENTS.md。",
+          "link": "https://zcode.z.ai/{lang}/docs/agents#project-instructions",
+          "source": { "words": 12, "digest": "6e5f12bce784" }
+        },
+        {
+          "en": "At the start of a task, ZCode puts the project instructions after your personal instructions.",
+          "zh": "任务开始时，ZCode 把项目指令接在个人指令后面。",
+          "link": "https://zcode.z.ai/{lang}/docs/agents#project-instructions",
+          "source": { "words": 11, "digest": "5caeadeb434c" }
+        }
+      ]
+    },
+    {
+      "kind": "skills",
+      "name": { "en": "Skill", "zh": "Skill" },
+      "docs": "https://zcode.z.ai/{lang}/docs/skill",
+      "verify": {
+        "en": "Open Settings → Skills in ZCode and select a skill to check its scope, status, and file location.",
+        "zh": "在 ZCode 的“设置 → 技能”中选择一个技能，查看它的作用域、状态和文件位置。",
+        "link": "https://zcode.z.ai/{lang}/docs/skill#manage",
+        "source": { "words": 22, "digest": "ea137142d8ee" }
+      },
+      "facts": [
+        {
+          "en": "Put a skill in its own folder under ~/.zcode/skills/ or the project’s .zcode/skills/, with instructions in SKILL.md.",
+          "zh": "在 ~/.zcode/skills/ 或项目的 .zcode/skills/ 下为每个技能建一个文件夹，把指令写进 SKILL.md。",
+          "link": "https://zcode.z.ai/{lang}/docs/skill#create-manually",
+          "source": { "words": 14, "digest": "3248b815ef0d" }
+        },
+        {
+          "en": "Only one copy of a skill loads if two folders use the same name.",
+          "zh": "两个文件夹里的技能同名时，ZCode 只加载一份。",
+          "link": "https://zcode.z.ai/{lang}/docs/skill#diagnostics",
+          "source": { "words": 23, "digest": "91c95366f33c" }
+        },
+        {
+          "en": "The agent sees the names and descriptions of enabled skills at startup and reads the instructions when it uses a skill.",
+          "zh": "会话开始时，智能体只看到已启用技能的名称和描述，用到时才读取正文。",
+          "link": "https://zcode.z.ai/{lang}/docs/skill#how-it-works",
+          "source": { "words": 44, "digest": "0831bd92a3ea" }
+        }
+      ]
+    },
+    {
+      "kind": "mcp",
+      "name": { "en": "MCP", "zh": "MCP" },
+      "docs": "https://zcode.z.ai/{lang}/docs/mcp-services",
+      "verify": {
+        "en": "Open Settings → MCP Servers in ZCode to check each server’s status indicator and any connection errors.",
+        "zh": "在 ZCode 的“设置 → MCP 服务器”中查看各服务器的连接状态和连接失败的原因。",
+        "link": "https://zcode.z.ai/{lang}/docs/mcp-services#manage",
+        "source": { "words": 21, "digest": "aefb4b5f7fcb" }
+      },
+      "facts": [
+        {
+          "en": "Define servers under mcp.servers in ~/.zcode/cli/config.json for your account or .zcode/config.json for a project.",
+          "zh": "个人服务器写在 ~/.zcode/cli/config.json 的 mcp.servers 里，项目服务器写在 .zcode/config.json 的同一个键下。",
+          "link": "https://zcode.z.ai/{lang}/docs/mcp-services#config-files",
+          "source": { "words": 6, "digest": "b95471c0bd04" }
+        },
+        {
+          "en": "A project server can connect only after you trust it on this computer.",
+          "zh": "项目里的服务器要在这台电脑上获得信任后才能连接。",
+          "link": "https://zcode.z.ai/{lang}/docs/mcp-services#workspace-trust",
+          "source": { "words": 22, "digest": "adb8678a9af0" }
+        },
+        {
+          "en": "New sessions pick up server changes automatically, but open tasks need /reload.",
+          "zh": "新会话会用更新后的服务器配置，已打开的任务要用 /reload 重新加载。",
+          "link": "https://zcode.z.ai/{lang}/docs/mcp-services#manage",
+          "source": { "words": 65, "digest": "e64c768acdba" }
+        }
+      ]
+    },
+    {
+      "kind": "subagents",
+      "name": { "en": "Subagents", "zh": "子智能体" },
+      "docs": "https://zcode.z.ai/{lang}/docs/subagents",
+      "verify": {
+        "en": "Open Settings → Subagents in ZCode to see the subagents currently available.",
+        "zh": "在 ZCode 中打开“设置 → 子智能体”，查看当前可用的子智能体。",
+        "link": "https://zcode.z.ai/{lang}/docs/subagents#manage",
+        "source": { "words": 10, "digest": "bf1ea99c3b72" }
+      },
+      "facts": [
+        {
+          "en": "Use ~/.zcode/agents/ for subagents shared across projects and .zcode/agents/ for the current project.",
+          "zh": "各项目共用的子智能体放在 ~/.zcode/agents/，当前项目专用的放在 .zcode/agents/。",
+          "link": "https://zcode.z.ai/{lang}/docs/subagents#scope",
+          "source": { "words": 13, "digest": "4bcba8f18c5a" }
+        },
+        {
+          "en": "After editing the Markdown file, start a session or run /reload in the current task.",
+          "zh": "改过 Markdown 文件后，新建会话或在当前任务中输入 /reload 才会生效。",
+          "link": "https://zcode.z.ai/{lang}/docs/subagents#adjust",
+          "source": { "words": 30, "digest": "7d792fde6e98" }
+        }
+      ]
+    },
+    {
+      "kind": "hooks",
+      "name": { "en": "Hooks", "zh": "Hooks" },
+      "docs": "https://zcode.z.ai/{lang}/docs/hooks",
+      "verify": {
+        "en": "Open Settings → Hooks in ZCode and choose a user or workspace scope to see hooks grouped by source.",
+        "zh": "在 ZCode 的“设置 → 钩子”中选择用户或工作区，按来源查看钩子。",
+        "link": "https://zcode.z.ai/{lang}/docs/hooks#manage",
+        "source": { "words": 38, "digest": "ff45d9424e48" }
+      },
+      "facts": [
+        {
+          "en": "ZCode reads personal hooks from ~/.zcode/cli/config.json and project hooks from .zcode/config.json or zcode.json.",
+          "zh": "ZCode 从 ~/.zcode/cli/config.json 读取个人钩子，从 .zcode/config.json 或 zcode.json 读取项目钩子。",
+          "link": "https://zcode.z.ai/{lang}/docs/hooks#config-sources",
+          "source": { "words": 24, "digest": "645a66396b00" }
+        },
+        {
+          "en": "ZCode runs personal hooks first, then approved project hooks, then hooks from enabled plugins.",
+          "zh": "ZCode 先运行个人钩子，再运行已信任的项目钩子，最后运行已启用插件的钩子。",
+          "link": "https://zcode.z.ai/{lang}/docs/hooks#config-sources",
+          "source": { "words": 24, "digest": "722ea07acb15" }
+        },
+        {
+          "en": "A session reads its hooks at startup, so use /reload to pick up edits in an open task.",
+          "zh": "会话在启动时读取钩子，要让改动在当前任务中生效，可以输入 /reload。",
+          "link": "https://zcode.z.ai/{lang}/docs/hooks#create",
+          "source": { "words": 40, "digest": "c2a5f2a5d104" }
+        }
+      ]
+    },
+    {
+      "kind": "plugins",
+      "name": { "en": "Plugin", "zh": "Plugin" },
+      "docs": "https://zcode.z.ai/{lang}/docs/plugin",
+      "verify": {
+        "en": "In the ZCode Plugin Marketplace, open Manage plugins to see installed and built-in plugins.",
+        "zh": "在 ZCode 插件市场右上角打开“插件管理”，查看已安装的插件和内置插件。",
+        "link": "https://zcode.z.ai/{lang}/docs/plugin#manage",
+        "source": { "words": 23, "digest": "43be5a61317d" }
+      },
+      "facts": [
+        {
+          "en": "ZCode uses the first plugin.json it finds in .zcode-plugin, .claude-plugin or .codex-plugin, in that order.",
+          "zh": "ZCode 依次在 .zcode-plugin、.claude-plugin 和 .codex-plugin 里找 plugin.json，只读找到的第一份。",
+          "link": "https://zcode.z.ai/{lang}/docs/hooks#plugin-hooks",
+          "source": { "words": 9, "digest": "34fdabcd57a3" }
+        },
+        {
+          "en": "You can turn a plugin on or off for one workspace without changing its availability elsewhere.",
+          "zh": "在某个工作区里开关插件，只影响这个工作区。",
+          "link": "https://zcode.z.ai/{lang}/docs/plugin#manage",
+          "source": { "words": 27, "digest": "c333b164057d" }
+        },
+        {
+          "en": "A plugin update applies to new sessions and to open tasks after /reload.",
+          "zh": "插件更新后，新会话会使用新版本，已打开的任务要输入 /reload。",
+          "link": "https://zcode.z.ai/{lang}/docs/plugin#plugin-detail",
+          "source": { "words": 37, "digest": "6d37d6bad84d" }
+        }
+      ]
+    },
+    {
+      "kind": "settings",
+      "name": { "en": "Settings", "zh": "设置" },
+      "docs": "https://zcode.z.ai/{lang}/docs/qa#migrate-config",
+      "verify": {
+        "en": "Check the mode menu at the lower left of the ZCode composer to see which permission mode applies to the task.",
+        "zh": "在 ZCode 任务输入框左下角的模式菜单中查看当前权限模式。",
+        "link": "https://zcode.z.ai/{lang}/docs/safety-confirm#permission-modes",
+        "source": { "words": 14, "digest": "85af03b305d1" }
+      },
+      "facts": [
+        {
+          "en": "ZCode keeps personal settings such as permission defaults and plugin switches in ~/.zcode/cli/config.json.",
+          "zh": "默认权限和插件开关等个人设置保存在 ~/.zcode/cli/config.json 里。",
+          "link": "https://zcode.z.ai/{lang}/docs/qa#migrate-config",
+          "source": { "words": 14, "digest": "86aab2d6f963" }
+        },
+        {
+          "en": "Settings in the project’s .zcode/ directory travel with the repository.",
+          "zh": "项目设置放在项目的 .zcode/ 目录里，随仓库一起共享。",
+          "link": "https://zcode.z.ai/{lang}/docs/qa#migrate-config",
+          "source": { "words": 16, "digest": "e81732f6ad7f" }
+        }
+      ]
+    }
+  ]
+}

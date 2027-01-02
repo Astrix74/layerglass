@@ -1,0 +1,4 @@
+# Diagnose stale installs without an implicit install before running scripts.
+verifyDepsBeforeRun: warn
+# Keep installs local to the checkout, independent of machine-level defaults.
+enableGlobalVirtualStore: false

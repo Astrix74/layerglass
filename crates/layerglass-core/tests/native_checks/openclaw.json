@@ -1,0 +1,239 @@
+{
+  "program": "OpenClaw 2026.12.21",
+  "command": "openclaw config validate --json",
+  "cases": [
+    { "config": "{}", "accepted": true },
+    { "config": "{nope:1}", "accepted": false },
+    { "config": "{$schema:\"x\"}", "accepted": true },
+    { "config": "{gateway:{mode:\"local\",},}", "accepted": true },
+    { "config": "{gateway:{port:\"1\"}}", "accepted": false },
+    { "config": "{gateway:{port:70000}}", "accepted": false },
+    { "config": "{gateway:{mode:\"x\"}}", "accepted": false },
+    { "config": "{gateway:{bind:\"x\"}}", "accepted": false },
+    { "config": "{agents:{entries:{main:{default:true}}}}", "accepted": false },
+    { "config": "{agents:{entries:{main:{default:false}}}}", "accepted": false },
+    { "config": "{agents:{entries:{main:{default:\"x\"}}}}", "accepted": false },
+    { "config": "{agents:{list:[]}}", "accepted": true },
+    { "config": "{agents:{list:[{id:\"main\"}]}}", "accepted": false },
+    { "config": "{agents:{entries:{a:{},b:{}}}}", "accepted": false },
+    { "config": "{agents:{ownership:\"explicit\",entries:{a:{},b:{}}}}", "accepted": true },
+    { "config": "{agents:{entries:{}}}", "accepted": true },
+    { "config": "{agents:{ownership:\"explicit\"}}", "accepted": false },
+    { "config": "{agents:{entries:{\"a b\":{}}}}", "accepted": false },
+    { "config": "{agents:{ownership:\"explicit\",entries:{a:{},A:{}}}}", "accepted": false },
+    { "config": "{agents:{entries:{main:{workspace:null}}}}", "accepted": false },
+    { "config": "{agents:{defaults:{heartbeat:{}}}}", "accepted": false },
+    { "config": "{agents:{entries:{main:{identity:{avatar:\"a/b.png\"}}}}}", "accepted": true },
+    { "config": "{agents:{entries:{main:{identity:{avatar:\"../b.png\"}}}}}", "accepted": false },
+    { "config": "{agents:{entries:{main:{identity:{avatar:\"/etc/b.png\"}}}}}", "accepted": false },
+    { "config": "{agents:{entries:{main:{identity:{avatar:\"~/b.png\"}}}}}", "accepted": false },
+    { "config": "{agents:{entries:{main:{identity:{avatar:\"https://e.com/a.png\"}}}}}", "accepted": true },
+    { "config": "{agents:{entries:{main:{identity:{avatar:\"ftp://e.com/a.png\"}}}}}", "accepted": false },
+    { "config": "{agents:{entries:{main:{identity:{avatar:\"data:image/png;base64,AA\"}}}}}", "accepted": true },
+    { "config": "{agents:{entries:{main:{identity:{avatar:\"./x/../y.png\"}}}}}", "accepted": true },
+    { "config": "{gateway:{bind:\"lan\",tailscale:{mode:\"serve\"}}}", "accepted": false },
+    { "config": "{gateway:{bind:\"loopback\",tailscale:{mode:\"serve\"}}}", "accepted": true },
+    { "config": "{gateway:{tailscale:{mode:\"funnel\"},auth:{mode:\"password\",password:\"p\"}}}", "accepted": true },
+    {
+      "config": "{gateway:{bind:\"custom\",customBindHost:\"127.0.0.1\",tailscale:{mode:\"serve\"}}}",
+      "accepted": true
+    },
+    {
+      "config": "{gateway:{bind:\"custom\",customBindHost:\"10.0.0.1\",tailscale:{mode:\"serve\"}}}",
+      "accepted": false
+    },
+    { "config": "{gateway:{auth:{mode:\"none\"},tailscale:{mode:\"serve\"}}}", "accepted": false },
+    { "config": "{gateway:{auth:{mode:\"none\"},tailscale:{mode:\"funnel\"}}}", "accepted": false },
+    { "config": "{gateway:{auth:{mode:\"none\"}}}", "accepted": true },
+    {
+      "config": "{agents:{defaults:{modelPolicy:{allow:[\"anthropic/claude-sonnet-5-6\",\"anthropic/*\"]}}}}",
+      "accepted": true
+    },
+    { "config": "{agents:{defaults:{modelPolicy:{allow:[\"claude\"]}}}}", "accepted": false },
+    { "config": "{agents:{defaults:{modelPolicy:{allow:[\"anthropic/*/x\"]}}}}", "accepted": false },
+    {
+      "config": "{agents:{defaults:{models:{\"anthropic/claude-sonnet-5-6\":{alias:\"son\"}},modelPolicy:{allow:[\"son\"]}}}}",
+      "accepted": true
+    },
+    { "config": "{agents:{entries:{main:{modelPolicy:{allow:[\"zz\"]}}}}}", "accepted": false },
+    {
+      "config": "{agents:{entries:{main:{models:{\"openai/gpt-6\":{alias:\"g\"}},modelPolicy:{allow:[\"g\"]}}}}}",
+      "accepted": true
+    },
+    { "config": "{agents:{defaults:{modelPolicy:{allow:[\"anthropic/claude-*\"]}}}}", "accepted": true },
+    { "config": "{agents:{defaults:{modelPolicy:{allow:[\"*\"]}}}}", "accepted": false },
+    { "config": "{agents:{defaults:{sandbox:{docker:{env:{A_B:\"x\"}}}}}}", "accepted": true },
+    { "config": "{agents:{defaults:{sandbox:{docker:{env:{\"A-B\":\"x\"}}}}}}", "accepted": false },
+    { "config": "{agents:{defaults:{sandbox:{docker:{env:{\"1A\":\"x\"}}}}}}", "accepted": false },
+    { "config": "{agents:{defaults:{sandbox:{docker:{env:{A:\"x\\ny\"}}}}}}", "accepted": false },
+    { "config": "{agents:{defaults:{sandbox:{backend:\"ssh\",docker:{env:{\"A-B\":\"x\"}}}}}}", "accepted": true },
+    { "config": "{agents:{entries:{main:{sandbox:{docker:{env:{\"A-B\":\"x\"}}}}}}}", "accepted": false },
+    {
+      "config": "{agents:{defaults:{sandbox:{scope:\"shared\"}},entries:{main:{sandbox:{docker:{env:{\"A-B\":\"x\"}}}}}}}",
+      "accepted": true
+    },
+    { "config": "{tools:{toolsBySender:{\"123\":{allow:[\"read\"]}}}}", "accepted": false },
+    { "config": "{tools:{toolsBySender:{\"id:123\":{allow:[\"read\"]}}}}", "accepted": true },
+    { "config": "{tools:{toolsBySender:{\"*\":{allow:[\"read\"]}}}}", "accepted": true },
+    { "config": "{agents:{entries:{main:{tools:{toolsBySender:{\"@bob\":{deny:[\"exec\"]}}}}}}}", "accepted": false },
+    { "config": "{tools:{toolsBySender:{\"username:bob\":{deny:[\"exec\"]}}}}", "accepted": true },
+    {
+      "config": "{channels:{telegram:{groups:{\"-1\":{toolsBySender:{\"5\":{deny:[\"exec\"]}}}}}}}",
+      "accepted": false
+    },
+    { "config": "{tools:{toolsBySender:{\"e164:+1\":{deny:[\"exec\"]}}}}", "accepted": true },
+    { "config": "{tools:{allow:[\"read\"],alsoAllow:[\"exec\"]}}", "accepted": false },
+    { "config": "{tools:{exec:{mode:\"ask\",ask:\"on-miss\"}}}", "accepted": false },
+    { "config": "{tools:{exec:{security:\"full\"}}}", "accepted": true },
+    { "config": "{tools:{exec:{timeoutSec:3}}}", "accepted": false },
+    { "config": "{mcp:{servers:{a:{type:\"http\",url:\"https://e.com\"}}}}", "accepted": true },
+    { "config": "{mcp:{servers:{a:{command:\"x\",disabled:true}}}}", "accepted": false },
+    { "config": "{mcp:{servers:{a:{}}}}", "accepted": true },
+    { "config": "{mcp:{servers:{\"a b\":{command:\"x\"}}}}", "accepted": true },
+    {
+      "config": "{mcp:{servers:{a:{command:\"x\",url:\"https://e.com\"}}}}",
+      "accepted": false,
+      "note": "The check command applies stricter rules and rejects this entry. At runtime, the Gateway uses the command and only shows a warning."
+    },
+    { "config": "{mcp:{servers:{\"\":{command:\"x\"}}}}", "accepted": true },
+    { "config": "{hooks:{enabled:true}}", "accepted": true },
+    { "config": "{hooks:{internal:{enabled:\"x\"}}}", "accepted": false },
+    { "config": "{hooks:{mappings:[{sessionMode:\"persistent\"}]}}", "accepted": false },
+    { "config": "{plugins:{entries:{nosuch:{enabled:true}}}}", "accepted": true },
+    {
+      "config": "{plugins:{slots:{memory:\"nosuch\"}}}",
+      "accepted": false,
+      "note": "Layerglass doesn't check whether the plugin in a plugin slot is installed. See OW-7 in docs/tools/openclaw.md."
+    },
+    { "config": "{plugins:{allow:[\"nosuch\"]}}", "accepted": true },
+    { "config": "{plugins:{load:{paths:[\"~/nosuch\"]}}}", "accepted": true },
+    { "config": "{plugins:{entries:{x:{hooks:{allowPromptInjection:true}}}}}", "accepted": false },
+    { "config": "{plugins:{installs:{}}}", "accepted": false },
+    {
+      "config": "{plugins:{entries:{\"memory-core\":{config:{nope:1}}}}}",
+      "accepted": false,
+      "note": "Layerglass doesn't check fields that a plugin defines. See OW-7 in docs/tools/openclaw.md."
+    },
+    { "config": "{plugins:{entries:{\"memory-core\":{config:{}}}}}", "accepted": true },
+    { "config": "{gateway:{auth:{token:\"${NO_SUCH_VAR}\"}}}", "accepted": true },
+    { "config": "{gateway:{port:\"${NO_SUCH_VAR}\"}}", "accepted": false },
+    { "config": "{gateway:{auth:{token:{source:\"env\",provider:\"default\",id:\"TOK\"}}}}", "accepted": true },
+    { "config": "{hooks:{token:{source:\"env\",provider:\"default\",id:\"TOK\"}}}", "accepted": false },
+    { "config": "{skills:{entries:{a:{enabled:\"no\"}}}}", "accepted": false },
+    { "config": "{skills:{workshop:{}}}", "accepted": false },
+    { "config": "{talk:{agentId:\"zz\"}}", "accepted": false },
+    { "config": "{agents:{defaults:{systemAgent:{agentId:\"zz\"}}}}", "accepted": false },
+    {
+      "config": "{agents:{entries:{main:{}}},bindings:[{agentId:\"zz\",match:{channel:\"telegram\"}}]}",
+      "accepted": false
+    },
+    {
+      "config": "{channels:{nosuch:{}}}",
+      "accepted": false,
+      "note": "Layerglass doesn't check whether a channel exists. See OW-7 in docs/tools/openclaw.md."
+    },
+    {
+      "config": "{channels:{telegram:{enabled:\"x\"}}}",
+      "accepted": false,
+      "note": "Layerglass doesn't check fields that a channel defines. See OW-7 in docs/tools/openclaw.md."
+    },
+    { "config": "{channels:{telegram:{enabled:false}}}", "accepted": true },
+    { "config": "{logging:{redactPatterns:[\"(a+)+\"]}}", "accepted": true },
+    { "config": "{models:{providers:{mine:{}}}}", "accepted": false },
+    { "config": "{models:{providers:{openai:{}}}}", "accepted": true },
+    { "config": "{models:{providers:{mine:{baseUrl:\"https://e.com\",api:\"openai\",models:[]}}}}", "accepted": false },
+    {
+      "config": "{models:{providers:{mine:{baseUrl:\"https://e.com\",contextWindow:5,models:[]}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{agents:{ownership:\"explicit\",entries:{a:{agentDir:\"~/x\"},b:{agentDir:\"~/x\"}}}}",
+      "accepted": false
+    },
+    { "config": "{$include:\"./no.json5\"}", "accepted": false },
+    { "config": "{$include:\"/etc/hosts\"}", "accepted": false },
+    { "config": "{security:{preset:\"personal\"}}", "accepted": false },
+    { "config": "{session:{resetByType:{dm:{mode:\"idle\"}}}}", "accepted": false },
+    {
+      "config": "{bindings:[{agentId:\"main\",match:{channel:\"telegram\",peer:{kind:\"dm\",id:\"1\"}}}]}",
+      "accepted": false
+    },
+    { "config": "{bindings:[{type:\"acp\",agentId:\"main\",match:{channel:\"telegram\"}}]}", "accepted": false },
+    {
+      "config": "{models:{providers:{openai:{request:{auth:{mode:'authorization-bearer',$include:'part.json'}}}}}}",
+      "files": { "part.json": "{token:'demo'}" },
+      "accepted": true
+    },
+    {
+      "config": "{models:{providers:{openai:{request:{auth:{mode:'authorization-bearer',$include:'part.json'}}}}}}",
+      "files": { "part.json": "{}" },
+      "accepted": false
+    },
+    {
+      "config": "{bindings:[{type:'acp',agentId:'main',match:{$include:'part.json'}}]}",
+      "files": { "part.json": "{channel:'chat',peer:{kind:'direct',id:'1'}}" },
+      "accepted": true
+    },
+    {
+      "config": "{$include:'part.json',mcp:{servers:{docs:{enabled:true}}}}",
+      "files": { "part.json": "{mcp:{servers:{docs:{command:'demo'}}}}" },
+      "accepted": true
+    },
+    {
+      "config": "{$include:['a.json','b.json']}",
+      "files": { "a.json": "{gateway:{port:'abc'}}", "b.json": "{gateway:{port:8000}}" },
+      "accepted": true
+    },
+    {
+      "config": "{$include:['a.json','b.json']}",
+      "files": { "a.json": "{gateway:{port:8000}}", "b.json": "{gateway:{port:'abc'}}" },
+      "accepted": false
+    },
+    {
+      "config": "{$include:'a.json',gateway:{port:8000}}",
+      "files": { "a.json": "{gateway:{port:'abc'}}" },
+      "accepted": true
+    },
+    {
+      "config": "{$include:'a.json',gateway:{port:'abc'}}",
+      "files": { "a.json": "{gateway:{port:8000}}" },
+      "accepted": false
+    },
+    {
+      "config": "{$include:'a.json',gateway:{port:'abc'}}",
+      "files": { "a.json": "{gateway:{$include:'b.json'}}", "b.json": "{port:8000}" },
+      "accepted": false
+    },
+    { "config": "{$include:'a.json',gateway:{port:8000}}", "files": { "a.json": "[]" }, "accepted": false },
+    {
+      "config": "{$include:['a.json','b.json'],gateway:{port:8000}}",
+      "files": { "a.json": "[]", "b.json": "{}" },
+      "accepted": true
+    },
+    {
+      "config": "{$include:['a.json','b.json'],gateway:{port:8000}}",
+      "files": { "a.json": "{}", "b.json": "[]" },
+      "accepted": false
+    },
+    { "config": "{gateway:{port:{$include:'a.json'}}}", "files": { "a.json": "8000" }, "accepted": true },
+    { "config": "{gateway:{port:{$include:'a.json'}}}", "files": { "a.json": "'abc'" }, "accepted": false },
+    { "config": "{$include:'a.json'}", "files": { "a.json": "{nope:1}" }, "accepted": false },
+    { "config": "{$include:'a.json'}", "files": {}, "accepted": false },
+    { "config": "{$include:[]}", "files": {}, "accepted": true },
+    {
+      "config": "{$include:'a.json',$schema:'x'}",
+      "files": { "a.json": "{$include:'openclaw.json'}" },
+      "accepted": false
+    },
+    {
+      "config": "{plugins:{deny:['one']},$include:'a.json'}",
+      "files": { "a.json": "{plugins:{deny:'two'}}" },
+      "accepted": true
+    },
+    {
+      "config": "{agents:{entries:{$include:'a.json'}},mcp:{servers:{docs:{command:'demo',disabled:true}}}}",
+      "files": { "a.json": "{main:{}}" },
+      "accepted": false
+    }
+  ]
+}

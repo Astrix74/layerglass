@@ -1,0 +1,25 @@
+version: 2
+
+multi-ecosystem-groups:
+  weekly:
+    schedule:
+      interval: weekly
+    update-types: [minor, patch]
+
+updates:
+  - package-ecosystem: cargo
+    directory: "/"
+    # Updates the lock file within the current version constraints and keeps the exact versions pinned in Cargo.toml.
+    versioning-strategy: lockfile-only
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
+
+  - package-ecosystem: npm
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: weekly
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    patterns: ["*"]
+    multi-ecosystem-group: weekly

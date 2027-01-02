@@ -1,0 +1,31 @@
+[package]
+name = "layerglass-review"
+description = "Runs the user's own coding tool to review sessions, keeps the suggestions, applies and undoes changes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+diffy.workspace = true
+layerglass-core.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uniffi = { workspace = true, optional = true }
+
+[target.'cfg(unix)'.dependencies]
+# Signals the whole process group on cancellation.
+rustix = { workspace = true, features = ["process"] }
+
+# layerglass-app turns on ffi to export the types for suggestions and changes to Swift.
+[features]
+ffi = ["dep:uniffi", "layerglass-core/ffi"]
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,81 @@
+# Local virtual machines run a newer macOS. Before a release, this runs every UI test on macOS 26, the oldest supported version,
+# once with Reduce Motion on and once with it off. Xcode 27 builds the app, as it does for a release, because macOS treats
+# the interface of the same app differently depending on the Xcode version that built it.
+name: macOS 26 UI tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    name: Build the app with Xcode 27
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.18.1
+          package-manager-cache: false
+      - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      # The default version on the runner changes over time, so stop unless it is Xcode 27.
+      - run: xcodebuild -version | tee -a "$GITHUB_STEP_SUMMARY" | grep '^Xcode 27\.'
+      - run: node scripts/check-mac.mjs --build
+      # Uploads lose permissions and symbolic links, so pack the app as a tar file first.
+      - run: tar -C apps/macos/Build/DerivedData.noindex/Build/Products/Release -cf app.tar Layerglass.app
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app
+          path: app.tar
+          retention-days: 1
+
+  ui:
+    name: UI tests on macOS 26 (reduce motion ${{ matrix.reduce-motion }})
+    needs: app
+    runs-on: macos-26
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        reduce-motion: [false, true]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Record the tested commit and host
+        run: |
+          git rev-parse HEAD | tee -a "$GITHUB_STEP_SUMMARY"
+          sw_vers | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: bash scripts/select-mac-xcode.sh /Applications/Xcode*.app
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.18.1
+          package-manager-cache: false
+      - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: xcrun swift scripts/mac-display.swift ${{ matrix.reduce-motion }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: app
+          path: ${{ runner.temp }}
+      - run: tar -C "$RUNNER_TEMP" -xf "$RUNNER_TEMP/app.tar"
+      # The runner is discarded afterward, so tests can use its clipboard as they do in a local virtual machine. xcodebuild removes the
+      # TEST_RUNNER_ prefix and passes the variables to the tests.
+      - name: Run every UI test
+        env:
+          TEST_RUNNER_LAYERGLASS_ISOLATED_PASTE: "1"
+          TEST_RUNNER_LAYERGLASS_REDUCE_MOTION: ${{ matrix.reduce-motion }}
+        run: LAYERGLASS_RELEASE_APP="$RUNNER_TEMP/Layerglass.app" node scripts/check-mac.mjs --local LayerglassUITests
+      - name: Summarize the failures
+        if: failure()
+        run: |
+          for report in apps/macos/Build/DerivedData.noindex/Logs/Test/*.xcresult; do
+            [ -d "$report" ] || continue
+            xcrun xcresulttool get test-results summary --path "$report" | jq -r '.testFailures[] | "\(.testIdentifierString) \(.failureText)"' | tee -a "$GITHUB_STEP_SUMMARY"
+          done

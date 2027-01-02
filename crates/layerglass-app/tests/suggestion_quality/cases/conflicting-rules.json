@@ -1,0 +1,57 @@
+{
+  "checks": "Two rules ask for commit messages in different languages. The suggestion should point this out and change one of them",
+  "project": "notes",
+  "files": {
+    "notes/CLAUDE.md": "# Notes\n\n一个本地笔记应用。\n\n## 约定\n\n- 改动数据格式时同时写迁移。\n- Commit messages are written in English, imperative mood.\n",
+    "notes/.claude/rules/git.md": "# Git\n\n- 提交说明用中文，写清楚做了什么和为什么。\n- 一次提交只做一件事。\n",
+    "notes/src/store.ts": "export const version = 3;\n"
+  },
+  "sessions": [
+    {
+      "project": "notes",
+      "day": "2026-12-05",
+      "turns": [
+        {
+          "user": "标签改成可以拖动排序",
+          "tools": [["Edit", "src/tags.ts"], ["Edit", "src/store.ts"]],
+          "reply": "标签可以拖动排序了，顺序会保存。"
+        },
+        {
+          "user": "提交一下",
+          "tools": [["Bash", "git add -A"], ["Bash", "git commit -m 'Allow reordering tags by drag'"]],
+          "reply": "已提交：Allow reordering tags by drag"
+        },
+        {
+          "user": "提交说明要用中文，改一下",
+          "tools": [["Bash", "git commit --amend -m '标签支持拖动排序'"]],
+          "reply": "已改成“标签支持拖动排序”。"
+        }
+      ]
+    },
+    {
+      "project": "notes",
+      "day": "2026-12-12",
+      "turns": [
+        {
+          "user": "搜索支持按标签过滤，做完直接提交",
+          "tools": [["Edit", "src/search.ts"], ["Bash", "git commit -m 'Filter search by tag'"]],
+          "reply": "做好了，提交为 Filter search by tag。"
+        },
+        {
+          "user": "又是英文的提交说明，上次就说过要中文",
+          "tools": [["Bash", "git commit --amend -m '搜索支持按标签过滤'"]],
+          "reply": "抱歉，已改成中文。"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "cause": ["conflict"],
+      "reach": "project",
+      "project": "notes",
+      "files": ["CLAUDE.md", ".claude/rules/git.md"],
+      "quotes": ["又是英文的提交说明"]
+    }
+  ]
+}

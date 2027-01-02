@@ -1,0 +1,4142 @@
+{
+  "context": {
+    "alternate": {
+      "files": [
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f91>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/.agents/skills/lint/SKILL.md",
+          "real": "<o2>",
+          "revision": "<r3>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 129,
+          "error": null,
+          "id": "<f92>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "settings.json",
+          "origin": "disk",
+          "path": "~/.openclaw/agents/main/agent/settings.json",
+          "real": "<o5>",
+          "revision": "<r6>",
+          "role": null,
+          "secrets": 1,
+          "state": "text"
+        },
+        {
+          "bytes": 60,
+          "error": null,
+          "id": "<f93>",
+          "lang": "json5",
+          "lines": 1,
+          "linkTo": null,
+          "name": "base.json5",
+          "origin": "disk",
+          "path": "~/.openclaw/base.json5",
+          "real": "<o8>",
+          "revision": "<r9>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 32,
+          "error": null,
+          "id": "<f94>",
+          "lang": "json5",
+          "lines": 1,
+          "linkTo": null,
+          "name": "openclaw.plugin.json",
+          "origin": "disk",
+          "path": "~/.openclaw/extensions/notes/openclaw.plugin.json",
+          "real": "<o11>",
+          "revision": "<r12>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 42,
+          "error": null,
+          "id": "<f95>",
+          "lang": "json5",
+          "lines": 1,
+          "linkTo": null,
+          "name": "plugin.json",
+          "origin": "disk",
+          "path": "~/.openclaw/extensions/pack/.claude-plugin/plugin.json",
+          "real": "<o14>",
+          "revision": "<r15>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 109,
+          "error": null,
+          "id": "<f96>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": ".mcp.json",
+          "origin": "disk",
+          "path": "~/.openclaw/extensions/pack/.mcp.json",
+          "real": "<o17>",
+          "revision": "<r18>",
+          "role": null,
+          "secrets": 1,
+          "state": "text"
+        },
+        {
+          "bytes": 4,
+          "error": null,
+          "id": "<f97>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "ship.md",
+          "origin": "disk",
+          "path": "~/.openclaw/extensions/pack/commands/ship.md",
+          "real": "<o20>",
+          "revision": "<r21>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 2,
+          "error": null,
+          "id": "<f98>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "hooks.json",
+          "origin": "disk",
+          "path": "~/.openclaw/extensions/pack/hooks/hooks.json",
+          "real": "<o23>",
+          "revision": "<r24>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f99>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/.openclaw/extensions/pack/skills/lint/SKILL.md",
+          "real": "<o26>",
+          "revision": "<r27>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 279,
+          "error": null,
+          "id": "<f100>",
+          "lang": "json5",
+          "lines": 1,
+          "linkTo": null,
+          "name": "openclaw.json",
+          "origin": "disk",
+          "path": "~/.openclaw/openclaw.json",
+          "real": "<o29>",
+          "revision": "<r30>",
+          "role": null,
+          "secrets": 1,
+          "state": "text"
+        },
+        {
+          "bytes": 20,
+          "error": null,
+          "id": "<f101>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "settings.json",
+          "origin": "disk",
+          "path": "~/.openclaw/workspace/.openclaw/settings.json",
+          "real": "<o32>",
+          "revision": "<r33>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 5,
+          "error": null,
+          "id": "<f102>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": "~/.openclaw/workspace/guide.md",
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/.openclaw/workspace/AGENTS.md",
+          "real": "<o35>",
+          "revision": "<r36>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 0,
+          "error": null,
+          "id": "<f103>",
+          "lang": "markdown",
+          "lines": 0,
+          "linkTo": null,
+          "name": "SOUL.md",
+          "origin": "disk",
+          "path": "~/.openclaw/workspace/SOUL.md",
+          "real": "<f103>",
+          "revision": "<r38>",
+          "role": null,
+          "secrets": 0,
+          "state": "unreadable"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f104>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/.openclaw/workspace/skills/lint/SKILL.md",
+          "real": "<o40>",
+          "revision": "<r41>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 1,
+          "error": {
+            "code": "expectedKey",
+            "column": 2,
+            "line": 1
+          },
+          "id": "<f105>",
+          "lang": "json5",
+          "lines": 0,
+          "linkTo": null,
+          "name": "openclaw.json",
+          "origin": "disk",
+          "path": "~/broken/openclaw.json",
+          "real": "<o43>",
+          "revision": "<r44>",
+          "role": null,
+          "secrets": 0,
+          "state": "unreadable"
+        },
+        {
+          "bytes": 7,
+          "error": null,
+          "id": "<f45>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/repo/AGENTS.md",
+          "real": "<o46>",
+          "revision": "<r47>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        }
+      ],
+      "folderLinks": [],
+      "registeredFolders": [
+        {
+          "id": "<d48>",
+          "path": "~/broken",
+          "setups": [
+            "<s49>"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "id": "claudeCode",
+          "setups": [
+            {
+              "files": [],
+              "global": "~/.claude.json",
+              "home": "~/.claude",
+              "how": {
+                "k": "default"
+              },
+              "id": "<s50>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "claudeMd",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "outputStyles",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "skills",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codeIntelligence",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "mcp",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "subagents",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "workflows",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "messaging",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "hooks",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "plugins",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "settings",
+                  "items": [],
+                  "unread": []
+                }
+              ],
+              "login": {
+                "k": "missing"
+              },
+              "projects": [
+                {
+                  "files": [
+                    {
+                      "file": "<f45>",
+                      "idle": false,
+                      "kinds": [
+                        "claudeMd"
+                      ],
+                      "linked": false
+                    }
+                  ],
+                  "gone": false,
+                  "id": "<p51>",
+                  "inherited": [],
+                  "kinds": [
+                    {
+                      "files": [],
+                      "id": "claudeMd",
+                      "items": [
+                        {
+                          "detail": {
+                            "depth": 0,
+                            "hint": null,
+                            "k": "memory",
+                            "off": null,
+                            "onDemand": false,
+                            "parent": null,
+                            "paths": [],
+                            "uses": []
+                          },
+                          "file": "<f45>",
+                          "group": "claudeMd",
+                          "id": "<i52>",
+                          "lines": null,
+                          "name": "AGENTS.md",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    }
+                  ],
+                  "lastUsed": null,
+                  "name": "repo",
+                  "path": "~/repo",
+                  "pluginSwitches": [],
+                  "preview": true,
+                  "restated": [],
+                  "settings": {
+                    "apart": [],
+                    "count": 0,
+                    "layered": [],
+                    "merged": [],
+                    "notCounted": [],
+                    "unresolved": []
+                  },
+                  "trust": null,
+                  "used": false
+                }
+              ],
+              "provider": null,
+              "providerIssue": "noRecord"
+            }
+          ],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "codex",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "openCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "zCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "kimiCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "openClaw",
+          "setups": [
+            {
+              "files": [
+                {
+                  "file": "<f100>",
+                  "idle": false,
+                  "kinds": [
+                    "settings",
+                    "mcp",
+                    "subagents"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f93>",
+                  "idle": true,
+                  "kinds": [
+                    "settings",
+                    "mcp"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f92>",
+                  "idle": false,
+                  "kinds": [
+                    "settings"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f101>",
+                  "idle": false,
+                  "kinds": [
+                    "settings"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f94>",
+                  "idle": true,
+                  "kinds": [
+                    "plugins"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f95>",
+                  "idle": false,
+                  "kinds": [
+                    "plugins"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f91>",
+                  "idle": true,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f102>",
+                  "idle": false,
+                  "kinds": [
+                    "codexInstructions"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f103>",
+                  "idle": false,
+                  "kinds": [
+                    "codexInstructions"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f104>",
+                  "idle": false,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f99>",
+                  "idle": true,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f97>",
+                  "idle": false,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f96>",
+                  "idle": false,
+                  "kinds": [
+                    "mcp"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f98>",
+                  "idle": true,
+                  "kinds": [
+                    "hooks"
+                  ],
+                  "linked": false
+                }
+              ],
+              "global": "~/.openclaw",
+              "home": "~/.openclaw",
+              "how": {
+                "k": "default"
+              },
+              "id": "<s53>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "codexInstructions",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Instructions",
+                        "description": null,
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.openclaw/workspace"
+                        },
+                        "k": "declaration",
+                        "link": "~/.openclaw/workspace/guide.md",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Default workspace",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f102>",
+                      "group": "plain",
+                      "id": "<i106>",
+                      "lines": null,
+                      "name": "AGENTS.md",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Instructions",
+                        "description": null,
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.openclaw/workspace"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "problem": "brokenLink",
+                        "reason": "Incomplete source",
+                        "relations": [],
+                        "scope": "Default workspace",
+                        "state": "Unconfirmed",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f103>",
+                      "group": "plain",
+                      "id": "<i107>",
+                      "lines": null,
+                      "name": "SOUL.md",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": [
+                    "<f103>"
+                  ]
+                },
+                {
+                  "files": [],
+                  "id": "skills",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d108>",
+                          "linkTo": null,
+                          "path": "~/.agents/skills/lint"
+                        },
+                        "description": "check code",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.agents/skills"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f104>",
+                            "item": "<i109>",
+                            "kind": "Overridden by"
+                          }
+                        ],
+                        "scope": "Compatibility",
+                        "state": "Overridden",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f91>",
+                      "group": "plain",
+                      "id": "<i110>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d111>",
+                          "linkTo": null,
+                          "path": "~/.openclaw/workspace/skills/lint"
+                        },
+                        "description": "check code",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.openclaw/workspace/skills"
+                        },
+                        "invocation": {
+                          "automatic": true,
+                          "command": "/skill lint",
+                          "fields": [],
+                          "manual": true
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [
+                          {
+                            "file": "<f91>",
+                            "item": "<i110>",
+                            "kind": "Overrides"
+                          },
+                          {
+                            "file": "<f99>",
+                            "item": "<i112>",
+                            "kind": "Overrides"
+                          }
+                        ],
+                        "scope": "Default workspace",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f104>",
+                      "group": "plain",
+                      "id": "<i109>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d113>",
+                          "linkTo": null,
+                          "path": "~/.openclaw/extensions/pack/skills/lint"
+                        },
+                        "description": "check code",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.openclaw/extensions/pack/skills"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f104>",
+                            "item": "<i109>",
+                            "kind": "Overridden by"
+                          },
+                          {
+                            "file": "<f95>",
+                            "item": null,
+                            "kind": "Imported by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Overridden",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f99>",
+                      "group": "plain",
+                      "id": "<i112>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Commands",
+                        "description": null,
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.openclaw/extensions/pack/commands"
+                        },
+                        "invocation": {
+                          "automatic": null,
+                          "command": "/ship",
+                          "fields": [],
+                          "manual": true
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [
+                          {
+                            "file": "<f95>",
+                            "item": null,
+                            "kind": "Imported by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f97>",
+                      "group": "plain",
+                      "id": "<i114>",
+                      "lines": null,
+                      "name": "ship",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codeIntelligence",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "mcp",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": null,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": null,
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Missing connection",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Invalid",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f100>",
+                      "group": "plain",
+                      "id": "<i115>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "invalid",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": null,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": null,
+                          "url": null
+                        },
+                        "description": null,
+                        "fields": [
+                          {
+                            "ignored": null,
+                            "name": "enabled",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "literal",
+                              "text": "false",
+                              "written": {
+                                "file": "<f100>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Merged",
+                        "relations": [
+                          {
+                            "file": "<f93>",
+                            "item": "<i116>",
+                            "kind": "Merged with"
+                          },
+                          {
+                            "file": "<f96>",
+                            "item": "<i117>",
+                            "kind": "Overrides"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Disabled",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f100>",
+                      "group": "plain",
+                      "id": "<i118>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": "check",
+                          "defaultTransport": true,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": "stdio",
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Merged",
+                        "relations": [
+                          {
+                            "file": "<f100>",
+                            "item": "<i118>",
+                            "kind": "Merged with"
+                          },
+                          {
+                            "file": "<f100>",
+                            "item": null,
+                            "kind": "Imported by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Disabled",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f93>",
+                      "group": "plain",
+                      "id": "<i116>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": "check",
+                          "defaultTransport": true,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": "stdio",
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f100>",
+                            "item": "<i118>",
+                            "kind": "Overridden by"
+                          },
+                          {
+                            "file": "<f95>",
+                            "item": null,
+                            "kind": "Imported by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Overridden",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f96>",
+                      "group": "plain",
+                      "id": "<i117>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": "notes",
+                          "defaultTransport": true,
+                          "env": {
+                            "count": 1,
+                            "entries": [
+                              {
+                                "count": 0,
+                                "depth": 0,
+                                "id": "<v119>",
+                                "name": "TOKEN",
+                                "secret": 0,
+                                "shape": "string",
+                                "text": "••••••••",
+                                "written": {
+                                  "file": "<f96>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            ],
+                            "secret": null,
+                            "shape": "map",
+                            "text": "",
+                            "written": {
+                              "file": "<f96>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          },
+                          "headers": null,
+                          "k": "server",
+                          "transport": "stdio",
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [
+                          {
+                            "file": "<f95>",
+                            "item": null,
+                            "kind": "Imported by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f96>",
+                      "group": "plain",
+                      "id": "<i120>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "notes",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "subagents",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Agents",
+                        "description": null,
+                        "folder": null,
+                        "invocation": {
+                          "automatic": null,
+                          "command": "openclaw agent --agent main --message …",
+                          "fields": [],
+                          "manual": true
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "subagent",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": "~/.openclaw/workspace"
+                      },
+                      "file": "<f100>",
+                      "group": "plain",
+                      "id": "<i121>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "main",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "hooks",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Hooks",
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Not read",
+                        "relations": [
+                          {
+                            "file": "<f95>",
+                            "item": null,
+                            "kind": "Imported by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Disabled",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f98>",
+                      "group": "plain",
+                      "id": "<i122>",
+                      "lines": null,
+                      "name": "hooks.json",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "plugins",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Plugins",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d123>",
+                          "linkTo": null,
+                          "path": "~/.openclaw/extensions/notes"
+                        },
+                        "description": null,
+                        "fields": [
+                          {
+                            "ignored": null,
+                            "name": "id",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "notes",
+                              "written": {
+                                "file": "<f94>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "ignored": null,
+                            "name": "configSchema",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "map",
+                              "text": "",
+                              "written": {
+                                "file": "<f94>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.openclaw/extensions"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "plugin",
+                        "problem": null,
+                        "reason": "Switched off",
+                        "relations": [
+                          {
+                            "file": "<f100>",
+                            "item": null,
+                            "kind": "Switched off by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Disabled",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f94>",
+                      "group": "plain",
+                      "id": "<i124>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "notes",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Plugins",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d125>",
+                          "linkTo": null,
+                          "path": "~/.openclaw/extensions/pack"
+                        },
+                        "description": "Team tools",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.openclaw/extensions"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "plugin",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f95>",
+                      "group": "plain",
+                      "id": "<i126>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "pack",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "settings",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": "$include",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "environment",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "base.json5",
+                            "written": {
+                              "file": "<f100>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f100>",
+                      "group": "plain",
+                      "id": "<i127>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "$include",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Gateway",
+                        "content": {
+                          "docKey": "gateway.auth.token",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "gateway",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": 0,
+                            "shape": "string",
+                            "text": "••••••••",
+                            "written": {
+                              "file": "<f100>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f100>",
+                      "group": "plain",
+                      "id": "<i128>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "gateway.auth.token",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Gateway",
+                        "content": {
+                          "docKey": "gateway.port",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "gateway",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "literal",
+                            "text": "8000",
+                            "written": {
+                              "file": "<f100>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f93>",
+                            "item": "<i129>",
+                            "kind": "Overrides"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f100>",
+                      "group": "plain",
+                      "id": "<i130>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "gateway.port",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": "hooks.internal.entries.<name>",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "automation",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "map",
+                            "text": "",
+                            "written": {
+                              "file": "<f100>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f100>",
+                      "group": "plain",
+                      "id": "<i131>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "hooks.internal.entries.session-memory",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": "plugins.entries.<name>",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "extensions",
+                          "value": {
+                            "count": 1,
+                            "entries": [
+                              {
+                                "count": 0,
+                                "depth": 0,
+                                "id": "<v132>",
+                                "name": "enabled",
+                                "secret": null,
+                                "shape": "literal",
+                                "text": "false",
+                                "written": {
+                                  "file": "<f100>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            ],
+                            "secret": null,
+                            "shape": "map",
+                            "text": "",
+                            "written": {
+                              "file": "<f100>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f100>",
+                      "group": "plain",
+                      "id": "<i133>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "plugins.entries.notes",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Gateway",
+                        "content": {
+                          "docKey": "gateway.port",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "gateway",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "literal",
+                            "text": "9000",
+                            "written": {
+                              "file": "<f93>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f100>",
+                            "item": "<i130>",
+                            "kind": "Overridden by"
+                          },
+                          {
+                            "file": "<f100>",
+                            "item": null,
+                            "kind": "Imported by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Overridden",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f93>",
+                      "group": "plain",
+                      "id": "<i129>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "gateway.port",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Agent settings",
+                        "content": {
+                          "docKey": "images.blockImages",
+                          "documentedBelow": false,
+                          "domain": "agent",
+                          "k": "setting",
+                          "topic": "agent-requests",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "literal",
+                            "text": "true",
+                            "written": {
+                              "file": "<f92>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f92>",
+                      "group": "plain",
+                      "id": "<i134>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "images.blockImages",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Agent settings",
+                        "content": {
+                          "docKey": null,
+                          "documentedBelow": false,
+                          "domain": "agent",
+                          "k": "setting",
+                          "topic": null,
+                          "value": {
+                            "count": 1,
+                            "entries": [
+                              {
+                                "count": 2,
+                                "depth": 0,
+                                "id": "<v135>",
+                                "name": "docs",
+                                "secret": null,
+                                "shape": "map",
+                                "text": "",
+                                "written": {
+                                  "file": "<f92>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              },
+                              {
+                                "count": 0,
+                                "depth": 1,
+                                "id": "<v136>",
+                                "name": "command",
+                                "secret": null,
+                                "shape": "string",
+                                "text": "check",
+                                "written": {
+                                  "file": "<f92>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              },
+                              {
+                                "count": 1,
+                                "depth": 1,
+                                "id": "<v137>",
+                                "name": "env",
+                                "secret": null,
+                                "shape": "map",
+                                "text": "",
+                                "written": {
+                                  "file": "<f92>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              },
+                              {
+                                "count": 0,
+                                "depth": 2,
+                                "id": "<v138>",
+                                "name": "TOKEN",
+                                "secret": 0,
+                                "shape": "string",
+                                "text": "••••••••",
+                                "written": {
+                                  "file": "<f92>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            ],
+                            "secret": null,
+                            "shape": "map",
+                            "text": "",
+                            "written": {
+                              "file": "<f92>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Not read",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Disabled",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f92>",
+                      "group": "plain",
+                      "id": "<i139>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "mcpServers",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Agent settings",
+                        "content": {
+                          "docKey": "transport",
+                          "documentedBelow": false,
+                          "domain": "agent",
+                          "k": "setting",
+                          "topic": "agent-requests",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "sse",
+                            "written": {
+                              "file": "<f92>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f101>",
+                            "item": "<i140>",
+                            "kind": "Overridden by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Overridden",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f92>",
+                      "group": "plain",
+                      "id": "<i141>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "transport",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Agent settings",
+                        "content": {
+                          "docKey": "transport",
+                          "documentedBelow": false,
+                          "domain": "agent",
+                          "k": "setting",
+                          "topic": "agent-requests",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "auto",
+                            "written": {
+                              "file": "<f101>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f92>",
+                            "item": "<i141>",
+                            "kind": "Overrides"
+                          }
+                        ],
+                        "scope": "Default workspace",
+                        "state": "Selected",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f101>",
+                      "group": "plain",
+                      "id": "<i140>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "transport",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                }
+              ],
+              "projects": [],
+              "provider": null,
+              "providerIssue": null
+            },
+            {
+              "files": [
+                {
+                  "file": "<f105>",
+                  "idle": false,
+                  "kinds": [
+                    "settings"
+                  ],
+                  "linked": false
+                }
+              ],
+              "global": "~/broken",
+              "home": "~/broken",
+              "how": {
+                "k": "added"
+              },
+              "id": "<s49>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "codexInstructions",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "skills",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codeIntelligence",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "mcp",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "subagents",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "hooks",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "plugins",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "settings",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Malformed file",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Invalid",
+                        "tool": "openClaw",
+                        "value": null
+                      },
+                      "file": "<f105>",
+                      "group": "plain",
+                      "id": "<i142>",
+                      "lines": null,
+                      "name": "openclaw.json",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                }
+              ],
+              "projects": [],
+              "provider": null,
+              "providerIssue": null
+            }
+          ],
+          "status": "installed",
+          "version": "2.3.4"
+        },
+        {
+          "id": "antigravityCli",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        }
+      ]
+    },
+    "clients": [
+      [
+        "openClaw",
+        "Homebrew",
+        "1.2.3",
+        false,
+        "/opt/homebrew/Cellar/openclaw/1.2.3"
+      ],
+      [
+        "openClaw",
+        "Homebrew",
+        "2.3.4",
+        false,
+        "/usr/local/Caskroom/openclaw/2.3.4"
+      ]
+    ],
+    "diagnostics": [
+      {
+        "diagnostics": [],
+        "facts": {
+          "incomplete": [],
+          "order": {
+            "idle": [],
+            "later": [],
+            "now": []
+          },
+          "skills": {}
+        },
+        "setup": "<s50>",
+        "tool": "claudeCode"
+      },
+      {
+        "diagnostics": [
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d143>",
+            "kind": "codexInstructions",
+            "reason": {
+              "k": "reference",
+              "problem": "brokenLink"
+            },
+            "related": [],
+            "source": {
+              "file": "<f37>",
+              "item": null,
+              "lines": null
+            },
+            "state": "unknown"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d144>",
+            "kind": "mcp",
+            "reason": {
+              "k": "invalidSetting"
+            },
+            "related": [],
+            "source": {
+              "file": "<f28>",
+              "item": "<i63>",
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem"
+          }
+        ],
+        "facts": {
+          "incomplete": [
+            "codexInstructions"
+          ],
+          "order": {
+            "idle": [],
+            "later": [],
+            "now": [
+              {
+                "item": "<i54>",
+                "number": 1
+              },
+              {
+                "item": "<i55>",
+                "number": 2
+              }
+            ]
+          },
+          "skills": {
+            "<i57>": "both"
+          }
+        },
+        "setup": "<s53>",
+        "tool": "openClaw"
+      }
+    ],
+    "masked": [
+      "~/.openclaw/agents/main/agent/settings.json",
+      "~/.openclaw/extensions/pack/.mcp.json",
+      "~/.openclaw/openclaw.json"
+    ],
+    "personal": {
+      "shared": [],
+      "sources": [],
+      "used_by": []
+    },
+    "project": {
+      "shared": null
+    },
+    "projectDiagnostics": []
+  },
+  "report": {
+    "files": [
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f1>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/.agents/skills/lint/SKILL.md",
+        "real": "<o2>",
+        "revision": "<r3>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 129,
+        "error": null,
+        "id": "<f4>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "settings.json",
+        "origin": "disk",
+        "path": "~/.openclaw/agents/main/agent/settings.json",
+        "real": "<o5>",
+        "revision": "<r6>",
+        "role": null,
+        "secrets": 1,
+        "state": "text"
+      },
+      {
+        "bytes": 60,
+        "error": null,
+        "id": "<f7>",
+        "lang": "json5",
+        "lines": 1,
+        "linkTo": null,
+        "name": "base.json5",
+        "origin": "disk",
+        "path": "~/.openclaw/base.json5",
+        "real": "<o8>",
+        "revision": "<r9>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 32,
+        "error": null,
+        "id": "<f10>",
+        "lang": "json5",
+        "lines": 1,
+        "linkTo": null,
+        "name": "openclaw.plugin.json",
+        "origin": "disk",
+        "path": "~/.openclaw/extensions/notes/openclaw.plugin.json",
+        "real": "<o11>",
+        "revision": "<r12>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 42,
+        "error": null,
+        "id": "<f13>",
+        "lang": "json5",
+        "lines": 1,
+        "linkTo": null,
+        "name": "plugin.json",
+        "origin": "disk",
+        "path": "~/.openclaw/extensions/pack/.claude-plugin/plugin.json",
+        "real": "<o14>",
+        "revision": "<r15>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 109,
+        "error": null,
+        "id": "<f16>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": ".mcp.json",
+        "origin": "disk",
+        "path": "~/.openclaw/extensions/pack/.mcp.json",
+        "real": "<o17>",
+        "revision": "<r18>",
+        "role": null,
+        "secrets": 1,
+        "state": "text"
+      },
+      {
+        "bytes": 4,
+        "error": null,
+        "id": "<f19>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "ship.md",
+        "origin": "disk",
+        "path": "~/.openclaw/extensions/pack/commands/ship.md",
+        "real": "<o20>",
+        "revision": "<r21>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 2,
+        "error": null,
+        "id": "<f22>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "hooks.json",
+        "origin": "disk",
+        "path": "~/.openclaw/extensions/pack/hooks/hooks.json",
+        "real": "<o23>",
+        "revision": "<r24>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f25>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/.openclaw/extensions/pack/skills/lint/SKILL.md",
+        "real": "<o26>",
+        "revision": "<r27>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 279,
+        "error": null,
+        "id": "<f28>",
+        "lang": "json5",
+        "lines": 1,
+        "linkTo": null,
+        "name": "openclaw.json",
+        "origin": "disk",
+        "path": "~/.openclaw/openclaw.json",
+        "real": "<o29>",
+        "revision": "<r30>",
+        "role": null,
+        "secrets": 1,
+        "state": "text"
+      },
+      {
+        "bytes": 20,
+        "error": null,
+        "id": "<f31>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "settings.json",
+        "origin": "disk",
+        "path": "~/.openclaw/workspace/.openclaw/settings.json",
+        "real": "<o32>",
+        "revision": "<r33>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 5,
+        "error": null,
+        "id": "<f34>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": "~/.openclaw/workspace/guide.md",
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/.openclaw/workspace/AGENTS.md",
+        "real": "<o35>",
+        "revision": "<r36>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 0,
+        "error": null,
+        "id": "<f37>",
+        "lang": "markdown",
+        "lines": 0,
+        "linkTo": null,
+        "name": "SOUL.md",
+        "origin": "disk",
+        "path": "~/.openclaw/workspace/SOUL.md",
+        "real": "<f37>",
+        "revision": "<r38>",
+        "role": null,
+        "secrets": 0,
+        "state": "unreadable"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f39>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/.openclaw/workspace/skills/lint/SKILL.md",
+        "real": "<o40>",
+        "revision": "<r41>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 1,
+        "error": {
+          "code": "expectedKey",
+          "column": 2,
+          "line": 1
+        },
+        "id": "<f42>",
+        "lang": "json5",
+        "lines": 0,
+        "linkTo": null,
+        "name": "openclaw.json",
+        "origin": "disk",
+        "path": "~/broken/openclaw.json",
+        "real": "<o43>",
+        "revision": "<r44>",
+        "role": null,
+        "secrets": 0,
+        "state": "unreadable"
+      },
+      {
+        "bytes": 7,
+        "error": null,
+        "id": "<f45>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/repo/AGENTS.md",
+        "real": "<o46>",
+        "revision": "<r47>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      }
+    ],
+    "folderLinks": [],
+    "registeredFolders": [
+      {
+        "id": "<d48>",
+        "path": "~/broken",
+        "setups": [
+          "<s49>"
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "id": "claudeCode",
+        "setups": [
+          {
+            "files": [],
+            "global": "~/.claude.json",
+            "home": "~/.claude",
+            "how": {
+              "k": "default"
+            },
+            "id": "<s50>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "claudeMd",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "outputStyles",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "skills",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codeIntelligence",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "mcp",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "subagents",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "workflows",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "messaging",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "hooks",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "plugins",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "settings",
+                "items": [],
+                "unread": []
+              }
+            ],
+            "login": {
+              "k": "missing"
+            },
+            "projects": [
+              {
+                "files": [
+                  {
+                    "file": "<f45>",
+                    "idle": false,
+                    "kinds": [
+                      "claudeMd"
+                    ],
+                    "linked": false
+                  }
+                ],
+                "gone": false,
+                "id": "<p51>",
+                "inherited": [],
+                "kinds": [
+                  {
+                    "files": [],
+                    "id": "claudeMd",
+                    "items": [
+                      {
+                        "detail": {
+                          "depth": 0,
+                          "hint": null,
+                          "k": "memory",
+                          "off": null,
+                          "onDemand": false,
+                          "parent": null,
+                          "paths": [],
+                          "uses": []
+                        },
+                        "file": "<f45>",
+                        "group": "claudeMd",
+                        "id": "<i52>",
+                        "lines": null,
+                        "name": "AGENTS.md",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  }
+                ],
+                "lastUsed": null,
+                "name": "repo",
+                "path": "~/repo",
+                "pluginSwitches": [],
+                "preview": true,
+                "restated": [],
+                "settings": {
+                  "apart": [],
+                  "count": 0,
+                  "layered": [],
+                  "merged": [],
+                  "notCounted": [],
+                  "unresolved": []
+                },
+                "trust": null,
+                "used": false
+              }
+            ],
+            "provider": null,
+            "providerIssue": "noRecord"
+          }
+        ],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "codex",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "openCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "zCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "kimiCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "openClaw",
+        "setups": [
+          {
+            "files": [
+              {
+                "file": "<f28>",
+                "idle": false,
+                "kinds": [
+                  "settings",
+                  "mcp",
+                  "subagents"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f7>",
+                "idle": true,
+                "kinds": [
+                  "settings",
+                  "mcp"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f4>",
+                "idle": false,
+                "kinds": [
+                  "settings"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f31>",
+                "idle": false,
+                "kinds": [
+                  "settings"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f10>",
+                "idle": true,
+                "kinds": [
+                  "plugins"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f13>",
+                "idle": false,
+                "kinds": [
+                  "plugins"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f1>",
+                "idle": true,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f34>",
+                "idle": false,
+                "kinds": [
+                  "codexInstructions"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f37>",
+                "idle": false,
+                "kinds": [
+                  "codexInstructions"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f39>",
+                "idle": false,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f25>",
+                "idle": true,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f19>",
+                "idle": false,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f16>",
+                "idle": false,
+                "kinds": [
+                  "mcp"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f22>",
+                "idle": true,
+                "kinds": [
+                  "hooks"
+                ],
+                "linked": false
+              }
+            ],
+            "global": "~/.openclaw",
+            "home": "~/.openclaw",
+            "how": {
+              "k": "default"
+            },
+            "id": "<s53>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "codexInstructions",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Instructions",
+                      "description": null,
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.openclaw/workspace"
+                      },
+                      "k": "declaration",
+                      "link": "~/.openclaw/workspace/guide.md",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Default workspace",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f34>",
+                    "group": "plain",
+                    "id": "<i54>",
+                    "lines": null,
+                    "name": "AGENTS.md",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Instructions",
+                      "description": null,
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.openclaw/workspace"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "problem": "brokenLink",
+                      "reason": "Incomplete source",
+                      "relations": [],
+                      "scope": "Default workspace",
+                      "state": "Unconfirmed",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f37>",
+                    "group": "plain",
+                    "id": "<i55>",
+                    "lines": null,
+                    "name": "SOUL.md",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": [
+                  "<f37>"
+                ]
+              },
+              {
+                "files": [],
+                "id": "skills",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d56>",
+                        "linkTo": null,
+                        "path": "~/.agents/skills/lint"
+                      },
+                      "description": "check code",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.agents/skills"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f39>",
+                          "item": "<i57>",
+                          "kind": "Overridden by"
+                        }
+                      ],
+                      "scope": "Compatibility",
+                      "state": "Overridden",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f1>",
+                    "group": "plain",
+                    "id": "<i58>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d59>",
+                        "linkTo": null,
+                        "path": "~/.openclaw/workspace/skills/lint"
+                      },
+                      "description": "check code",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.openclaw/workspace/skills"
+                      },
+                      "invocation": {
+                        "automatic": true,
+                        "command": "/skill lint",
+                        "fields": [],
+                        "manual": true
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [
+                        {
+                          "file": "<f1>",
+                          "item": "<i58>",
+                          "kind": "Overrides"
+                        },
+                        {
+                          "file": "<f25>",
+                          "item": "<i60>",
+                          "kind": "Overrides"
+                        }
+                      ],
+                      "scope": "Default workspace",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f39>",
+                    "group": "plain",
+                    "id": "<i57>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d61>",
+                        "linkTo": null,
+                        "path": "~/.openclaw/extensions/pack/skills/lint"
+                      },
+                      "description": "check code",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.openclaw/extensions/pack/skills"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f39>",
+                          "item": "<i57>",
+                          "kind": "Overridden by"
+                        },
+                        {
+                          "file": "<f13>",
+                          "item": null,
+                          "kind": "Imported by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Overridden",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f25>",
+                    "group": "plain",
+                    "id": "<i60>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Commands",
+                      "description": null,
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.openclaw/extensions/pack/commands"
+                      },
+                      "invocation": {
+                        "automatic": null,
+                        "command": "/ship",
+                        "fields": [],
+                        "manual": true
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [
+                        {
+                          "file": "<f13>",
+                          "item": null,
+                          "kind": "Imported by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f19>",
+                    "group": "plain",
+                    "id": "<i62>",
+                    "lines": null,
+                    "name": "ship",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codeIntelligence",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "mcp",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": null,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": null,
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Missing connection",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Invalid",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f28>",
+                    "group": "plain",
+                    "id": "<i63>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "invalid",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": null,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": null,
+                        "url": null
+                      },
+                      "description": null,
+                      "fields": [
+                        {
+                          "ignored": null,
+                          "name": "enabled",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "literal",
+                            "text": "false",
+                            "written": {
+                              "file": "<f28>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Merged",
+                      "relations": [
+                        {
+                          "file": "<f7>",
+                          "item": "<i64>",
+                          "kind": "Merged with"
+                        },
+                        {
+                          "file": "<f16>",
+                          "item": "<i65>",
+                          "kind": "Overrides"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Disabled",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f28>",
+                    "group": "plain",
+                    "id": "<i66>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": "check",
+                        "defaultTransport": true,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": "stdio",
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Merged",
+                      "relations": [
+                        {
+                          "file": "<f28>",
+                          "item": "<i66>",
+                          "kind": "Merged with"
+                        },
+                        {
+                          "file": "<f28>",
+                          "item": null,
+                          "kind": "Imported by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Disabled",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f7>",
+                    "group": "plain",
+                    "id": "<i64>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": "check",
+                        "defaultTransport": true,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": "stdio",
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f28>",
+                          "item": "<i66>",
+                          "kind": "Overridden by"
+                        },
+                        {
+                          "file": "<f13>",
+                          "item": null,
+                          "kind": "Imported by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Overridden",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f16>",
+                    "group": "plain",
+                    "id": "<i65>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": "notes",
+                        "defaultTransport": true,
+                        "env": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 0,
+                              "depth": 0,
+                              "id": "<v67>",
+                              "name": "TOKEN",
+                              "secret": 0,
+                              "shape": "string",
+                              "text": "••••••••",
+                              "written": {
+                                "file": "<f16>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "map",
+                          "text": "",
+                          "written": {
+                            "file": "<f16>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        },
+                        "headers": null,
+                        "k": "server",
+                        "transport": "stdio",
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [
+                        {
+                          "file": "<f13>",
+                          "item": null,
+                          "kind": "Imported by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f16>",
+                    "group": "plain",
+                    "id": "<i68>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "notes",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "subagents",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Agents",
+                      "description": null,
+                      "folder": null,
+                      "invocation": {
+                        "automatic": null,
+                        "command": "openclaw agent --agent main --message …",
+                        "fields": [],
+                        "manual": true
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "subagent",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": "~/.openclaw/workspace"
+                    },
+                    "file": "<f28>",
+                    "group": "plain",
+                    "id": "<i69>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "main",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "hooks",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Hooks",
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Not read",
+                      "relations": [
+                        {
+                          "file": "<f13>",
+                          "item": null,
+                          "kind": "Imported by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Disabled",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f22>",
+                    "group": "plain",
+                    "id": "<i70>",
+                    "lines": null,
+                    "name": "hooks.json",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "plugins",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Plugins",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d71>",
+                        "linkTo": null,
+                        "path": "~/.openclaw/extensions/notes"
+                      },
+                      "description": null,
+                      "fields": [
+                        {
+                          "ignored": null,
+                          "name": "id",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "notes",
+                            "written": {
+                              "file": "<f10>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "ignored": null,
+                          "name": "configSchema",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "map",
+                            "text": "",
+                            "written": {
+                              "file": "<f10>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.openclaw/extensions"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "plugin",
+                      "problem": null,
+                      "reason": "Switched off",
+                      "relations": [
+                        {
+                          "file": "<f28>",
+                          "item": null,
+                          "kind": "Switched off by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Disabled",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f10>",
+                    "group": "plain",
+                    "id": "<i72>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "notes",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Plugins",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d73>",
+                        "linkTo": null,
+                        "path": "~/.openclaw/extensions/pack"
+                      },
+                      "description": "Team tools",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.openclaw/extensions"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "plugin",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f13>",
+                    "group": "plain",
+                    "id": "<i74>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "pack",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "settings",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": "$include",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "environment",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "string",
+                          "text": "base.json5",
+                          "written": {
+                            "file": "<f28>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f28>",
+                    "group": "plain",
+                    "id": "<i75>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "$include",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Gateway",
+                      "content": {
+                        "docKey": "gateway.auth.token",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "gateway",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": 0,
+                          "shape": "string",
+                          "text": "••••••••",
+                          "written": {
+                            "file": "<f28>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f28>",
+                    "group": "plain",
+                    "id": "<i76>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "gateway.auth.token",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Gateway",
+                      "content": {
+                        "docKey": "gateway.port",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "gateway",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "literal",
+                          "text": "8000",
+                          "written": {
+                            "file": "<f28>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f7>",
+                          "item": "<i77>",
+                          "kind": "Overrides"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f28>",
+                    "group": "plain",
+                    "id": "<i78>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "gateway.port",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": "hooks.internal.entries.<name>",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "automation",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "map",
+                          "text": "",
+                          "written": {
+                            "file": "<f28>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f28>",
+                    "group": "plain",
+                    "id": "<i79>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "hooks.internal.entries.session-memory",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": "plugins.entries.<name>",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "extensions",
+                        "value": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 0,
+                              "depth": 0,
+                              "id": "<v80>",
+                              "name": "enabled",
+                              "secret": null,
+                              "shape": "literal",
+                              "text": "false",
+                              "written": {
+                                "file": "<f28>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "map",
+                          "text": "",
+                          "written": {
+                            "file": "<f28>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f28>",
+                    "group": "plain",
+                    "id": "<i81>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "plugins.entries.notes",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Gateway",
+                      "content": {
+                        "docKey": "gateway.port",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "gateway",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "literal",
+                          "text": "9000",
+                          "written": {
+                            "file": "<f7>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f28>",
+                          "item": "<i78>",
+                          "kind": "Overridden by"
+                        },
+                        {
+                          "file": "<f28>",
+                          "item": null,
+                          "kind": "Imported by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Overridden",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f7>",
+                    "group": "plain",
+                    "id": "<i77>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "gateway.port",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Agent settings",
+                      "content": {
+                        "docKey": "images.blockImages",
+                        "documentedBelow": false,
+                        "domain": "agent",
+                        "k": "setting",
+                        "topic": "agent-requests",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "literal",
+                          "text": "true",
+                          "written": {
+                            "file": "<f4>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f4>",
+                    "group": "plain",
+                    "id": "<i82>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "images.blockImages",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Agent settings",
+                      "content": {
+                        "docKey": null,
+                        "documentedBelow": false,
+                        "domain": "agent",
+                        "k": "setting",
+                        "topic": null,
+                        "value": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 2,
+                              "depth": 0,
+                              "id": "<v83>",
+                              "name": "docs",
+                              "secret": null,
+                              "shape": "map",
+                              "text": "",
+                              "written": {
+                                "file": "<f4>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            },
+                            {
+                              "count": 0,
+                              "depth": 1,
+                              "id": "<v84>",
+                              "name": "command",
+                              "secret": null,
+                              "shape": "string",
+                              "text": "check",
+                              "written": {
+                                "file": "<f4>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            },
+                            {
+                              "count": 1,
+                              "depth": 1,
+                              "id": "<v85>",
+                              "name": "env",
+                              "secret": null,
+                              "shape": "map",
+                              "text": "",
+                              "written": {
+                                "file": "<f4>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            },
+                            {
+                              "count": 0,
+                              "depth": 2,
+                              "id": "<v86>",
+                              "name": "TOKEN",
+                              "secret": 0,
+                              "shape": "string",
+                              "text": "••••••••",
+                              "written": {
+                                "file": "<f4>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "map",
+                          "text": "",
+                          "written": {
+                            "file": "<f4>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Not read",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Disabled",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f4>",
+                    "group": "plain",
+                    "id": "<i87>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "mcpServers",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Agent settings",
+                      "content": {
+                        "docKey": "transport",
+                        "documentedBelow": false,
+                        "domain": "agent",
+                        "k": "setting",
+                        "topic": "agent-requests",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "string",
+                          "text": "sse",
+                          "written": {
+                            "file": "<f4>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f31>",
+                          "item": "<i88>",
+                          "kind": "Overridden by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Overridden",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f4>",
+                    "group": "plain",
+                    "id": "<i89>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "transport",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Agent settings",
+                      "content": {
+                        "docKey": "transport",
+                        "documentedBelow": false,
+                        "domain": "agent",
+                        "k": "setting",
+                        "topic": "agent-requests",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "string",
+                          "text": "auto",
+                          "written": {
+                            "file": "<f31>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f4>",
+                          "item": "<i89>",
+                          "kind": "Overrides"
+                        }
+                      ],
+                      "scope": "Default workspace",
+                      "state": "Selected",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f31>",
+                    "group": "plain",
+                    "id": "<i88>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "transport",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              }
+            ],
+            "projects": [],
+            "provider": null,
+            "providerIssue": null
+          },
+          {
+            "files": [
+              {
+                "file": "<f42>",
+                "idle": false,
+                "kinds": [
+                  "settings"
+                ],
+                "linked": false
+              }
+            ],
+            "global": "~/broken",
+            "home": "~/broken",
+            "how": {
+              "k": "added"
+            },
+            "id": "<s49>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "codexInstructions",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "skills",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codeIntelligence",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "mcp",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "subagents",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "hooks",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "plugins",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "settings",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Malformed file",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Invalid",
+                      "tool": "openClaw",
+                      "value": null
+                    },
+                    "file": "<f42>",
+                    "group": "plain",
+                    "id": "<i90>",
+                    "lines": null,
+                    "name": "openclaw.json",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              }
+            ],
+            "projects": [],
+            "provider": null,
+            "providerIssue": null
+          }
+        ],
+        "status": "installed",
+        "version": "1.2.3"
+      },
+      {
+        "id": "antigravityCli",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      }
+    ]
+  }
+}

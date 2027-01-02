@@ -1,0 +1,26 @@
+[package]
+name = "layerglass-windows"
+description = "Native Windows read-only configuration explorer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "layerglass"
+path = "src/main.rs"
+
+[dependencies]
+layerglass-core.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# Win32 loads the icon from the program itself, so creating a window needs no disk access.
+native-windows-gui = { workspace = true, features = ["image-decoder"] }
+winsafe.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

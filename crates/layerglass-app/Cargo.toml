@@ -1,0 +1,29 @@
+[package]
+name = "layerglass-app"
+description = "The interface the macOS app calls: keeps the last scan, adds folders, watches files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Xcode links the static library. Rust integration tests use the regular library.
+[lib]
+crate-type = ["lib", "staticlib"]
+
+[dependencies]
+rustix.workspace = true
+layerglass-core = { workspace = true, features = ["ffi"] }
+layerglass-review = { workspace = true, features = ["ffi"] }
+notify.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uniffi.workspace = true
+
+[dev-dependencies]
+rusqlite.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

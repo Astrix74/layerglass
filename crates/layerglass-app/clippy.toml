@@ -1,0 +1,10 @@
+# The app interface holds snapshots, watches sources, and keeps added-folders.json and preferences.json in the app's data folder. Clippy rejects process and network calls in this layer.
+disallowed-methods = [
+  { path = "std::net::ToSocketAddrs::to_socket_addrs", reason = "the app interface never uses the network" },
+]
+disallowed-types = [
+  { path = "std::process::Command", reason = "the app interface never runs a program" },
+  { path = "std::net::TcpStream", reason = "the app interface never uses the network" },
+  { path = "std::net::TcpListener", reason = "the app interface never uses the network" },
+  { path = "std::net::UdpSocket", reason = "the app interface never uses the network" },
+]

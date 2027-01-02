@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- System protections for release builds, used together with Hardened Runtime. The app reads secrets and holds access to folders the
+     user allowed, so other programs must not be able to inject code and borrow that access.
+     Each entry is explained at https://developer.apple.com/documentation/xcode/enabling-enhanced-security-for-your-app.
+     Pointer authentication is off. It requires the arm64e architecture, and Rust ships no compiled standard library for that target. -->
+<plist version="1.0">
+<dict>
+	<!-- Main switch for the protections below -->
+	<key>com.apple.security.hardened-process</key>
+	<true/>
+	<!-- Version 2 of the protections, which adds guard objects to memory allocations -->
+	<key>com.apple.security.hardened-process.enhanced-security-version-string</key>
+	<string>2</string>
+	<!-- Separates heap memory by type, which limits the harm of a use after free -->
+	<key>com.apple.security.hardened-process.hardened-heap</key>
+	<true/>
+	<!-- Makes the state of the dynamic linker read-only after launch -->
+	<key>com.apple.security.hardened-process.dyld-ro</key>
+	<true/>
+	<!-- Restricts loading outside dynamic libraries and checks incoming Mach messages -->
+	<key>com.apple.security.hardened-process.platform-restrictions-string</key>
+	<string>2</string>
+</dict>
+</plist>

@@ -1,0 +1,172 @@
+{
+  "program": "ZCode 4.2.1",
+  "command": "zcode skills list --json",
+  "cases": [
+    { "config": "{}", "accepted": true },
+    { "config": "{\"nope\":1}", "accepted": true },
+    { "config": "{\"$schema\":1}", "accepted": false },
+    { "config": "{\"modelStream\":{\"idleTimeoutMs\":1}}", "accepted": true },
+    { "config": "{\"modelStream\":{\"idleTimeoutMs\":0}}", "accepted": false },
+    { "config": "{\"modelStream\":{\"idleTimeoutMs\":1.5}}", "accepted": true },
+    { "config": "{\"modelStream\":{\"nope\":1}}", "accepted": true },
+    { "config": "{\"permission\":{\"mode\":\"ask\"}}", "accepted": false },
+    { "config": "{\"permission\":{\"mode\":\"auto\"}}", "accepted": true },
+    { "config": "{\"permission\":{\"mode\":\"default\"}}", "accepted": false },
+    { "config": "{\"permission\":{\"allowedTools\":\"x\"}}", "accepted": false },
+    { "config": "{\"permission\":{\"allowedTools\":[1]}}", "accepted": false },
+    { "config": "{\"permission\":{\"disallowedTools\":[\"\"]}}", "accepted": true },
+    { "config": "{\"permission\":{\"autoApproveHighRisk\":\"x\"}}", "accepted": false },
+    { "config": "{\"permission\":{\"allowMediumRiskInAuto\":1}}", "accepted": false },
+    { "config": "{\"storage\":{\"dir\":\"\"}}", "accepted": false },
+    { "config": "{\"storage\":{\"dir\":1}}", "accepted": false },
+    { "config": "{\"storage\":{\"sessionDbPath\":\" \"}}", "accepted": true },
+    { "config": "{\"network\":{\"httpProxy\":\"\"}}", "accepted": false },
+    { "config": "{\"network\":{\"timeout\":0}}", "accepted": false },
+    { "config": "{\"network\":{\"timeout\":0.5}}", "accepted": true },
+    { "config": "{\"network\":{\"httpProxy\":\"nota url\"}}", "accepted": true },
+    { "config": "{\"network\":{\"noProxy\":[\"a\"]}}", "accepted": false },
+    { "config": "{\"features\":{\"skill\":\"no\"}}", "accepted": false },
+    { "config": "{\"features\":{\"nope\":\"no\"}}", "accepted": true },
+    { "config": "{\"features\":{\"mcp\":null}}", "accepted": false },
+    { "config": "{\"memory\":{\"use\":1}}", "accepted": false },
+    { "config": "{\"memory\":true}", "accepted": false },
+    { "config": "{\"mcp\":[]}", "accepted": false },
+    { "config": "{\"mcp\":{\"servers\":[]}}", "accepted": true },
+    { "config": "{\"mcp\":{\"servers\":{\"a\":3}}}", "accepted": true },
+    { "config": "{\"mcp\":{\"nope\":3}}", "accepted": true },
+    { "config": "{\"mcp\":{\"servers\":{\"a\":{\"type\":\"nope\"}}}}", "accepted": true },
+    { "config": "{\"plugins\":{\"enabled\":\"x\"}}", "accepted": false },
+    { "config": "{\"plugins\":{\"dirs\":\"x\"}}", "accepted": false },
+    { "config": "{\"plugins\":{\"dirs\":[\"\"]}}", "accepted": false },
+    { "config": "{\"plugins\":{\"enabledPlugins\":{\"a@b\":\"x\"}}}", "accepted": false },
+    { "config": "{\"plugins\":{\"enabledPlugins\":[\"a\"]}}", "accepted": false },
+    { "config": "{\"plugins\":{\"enabledPlugins\":{\"a\":true}}}", "accepted": true },
+    { "config": "{\"plugins\":{\"options\":{\"a@b\":{\"n\":[1]}}}}", "accepted": false },
+    { "config": "{\"plugins\":{\"options\":{\"a@b\":{\"n\":null}}}}", "accepted": false },
+    { "config": "{\"plugins\":{\"options\":{\"a@b\":{\"n\":1}}}}", "accepted": true },
+    { "config": "{\"plugins\":{\"suppressedBuiltins\":[\"\"]}}", "accepted": false },
+    {
+      "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"t\":{\"source\":{\"source\":\"github\"}}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"t\":{\"source\":{\"source\":\"github\",\"repo\":\"a/b\"}}}}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"t\":{\"source\":{\"source\":\"github\",\"repo\":\"a/b\",\"x\":1}}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"t\":{\"source\":{\"source\":\"npm\",\"package\":\"x\"}}}}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"t\":{\"source\":{\"source\":\"url\",\"url\":\"notaurl\"}}}}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"t\":{\"source\":{\"source\":\"url\",\"url\":\"https://e.com\",\"headers\":{\"a\":1}}}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"t\":{\"source\":{\"source\":\"directory\",\"path\":\"\"}}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"t\":{\"source\":{\"source\":\"nope\"}}}}}",
+      "accepted": false
+    },
+    { "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"t\":{}}}}", "accepted": false },
+    {
+      "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"\":{\"source\":{\"source\":\"npm\",\"package\":\"x\"}}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"t\":{\"source\":{\"source\":\"npm\",\"package\":\"x\"},\"autoUpdate\":true}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"plugins\":{\"extraKnownMarketplaces\":{\"t\":{\"source\":{\"source\":\"git\",\"url\":\"x\",\"sparsePaths\":[\"a\",\"\"]}}}}}",
+      "accepted": false
+    },
+    { "config": "{\"skills\":{\"notes\":true}}", "accepted": false },
+    { "config": "{\"skills\":{\"notes\":{\"enable\":\"x\"}}}", "accepted": false },
+    { "config": "{\"skills\":{\"notes\":{\"nope\":1}}}", "accepted": true },
+    { "config": "{\"skills\":{\"metadataBudget\":0}}", "accepted": false },
+    { "config": "{\"skills\":{\"metadataBudget\":0.5}}", "accepted": true },
+    { "config": "{\"skills\":{\"roots\":[1]}}", "accepted": false },
+    { "config": "{\"skills\":{\"roots\":[\"\"]}}", "accepted": true },
+    { "config": "{\"skills\":{\"includeInstructions\":\"x\"}}", "accepted": false },
+    { "config": "{\"command\":{\"/a\":{\"enable\":1}}}", "accepted": false },
+    { "config": "{\"command\":[]}", "accepted": false },
+    { "config": "{\"command\":{\"/a\":false}}", "accepted": false },
+    { "config": "{\"logging\":{\"level\":\"trace\"}}", "accepted": false },
+    { "config": "{\"logging\":{\"format\":\"xml\"}}", "accepted": false },
+    { "config": "{\"ui\":{\"theme\":null}}", "accepted": false },
+    { "config": "{\"ui\":{\"locale\":\"fr\"}}", "accepted": false },
+    { "config": "{\"ui\":{\"locale\":\"zh-CN\"}}", "accepted": true },
+    { "config": "{\"toolConcurrency\":{\"maxConcurrency\":0}}", "accepted": false },
+    { "config": "{\"toolConcurrency\":{\"maxConcurrency\":1.5}}", "accepted": true },
+    { "config": "{\"modelAnomalyGuard\":{\"toolCallWarningThreshold\":0}}", "accepted": false },
+    { "config": "{\"modelAnomalyGuard\":{\"toolCallWarningThreshold\":1.5}}", "accepted": false },
+    { "config": "{\"modelAnomalyGuard\":{\"maxBudgetWarningsPerTurn\":0}}", "accepted": true },
+    { "config": "{\"modelAnomalyGuard\":{\"repetitionLoopMaxResends\":-1}}", "accepted": false },
+    { "config": "{\"hooks\":{\"enabled\":\"x\"}}", "accepted": false },
+    { "config": "{\"hooks\":{\"nope\":1}}", "accepted": false },
+    { "config": "{\"hooks\":{\"Stop\":[]}}", "accepted": false },
+    { "config": "{\"hooks\":{\"events\":{\"Nope\":[]}}}", "accepted": false },
+    { "config": "{\"hooks\":{\"events\":{\"Stop\":[]}}}", "accepted": true },
+    { "config": "{\"hooks\":{\"events\":{\"Stop\":[{\"hooks\":[]}]}}}", "accepted": false },
+    {
+      "config": "{\"hooks\":{\"events\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"true\"}]}]}}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"hooks\":{\"events\":{\"Stop\":[{\"x\":1,\"hooks\":[{\"type\":\"command\",\"command\":\"true\"}]}]}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"hooks\":{\"events\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"true\",\"x\":1}]}]}}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"hooks\":{\"events\":{\"Stop\":[{\"hooks\":[{\"type\":\"prompt\",\"prompt\":\"x\"}]}]}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"hooks\":{\"events\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"\"}]}]}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"hooks\":{\"events\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"x\",\"timeout\":0}]}]}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"hooks\":{\"events\":{\"Stop\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"x\",\"timeout\":601}]}]}}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"hooks\":{\"events\":{\"PreToolUse\":[{\"matcher\":3,\"hooks\":[{\"type\":\"command\",\"command\":\"x\"}]}]}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"hooks\":{\"events\":{\"PreToolUse\":[{\"matcher\":\"(\",\"hooks\":[{\"type\":\"command\",\"command\":\"x\"}]}]}}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"hooks\":{\"events\":{\"Stop\":[{\"hooks\":[{\"type\":\"http\",\"url\":\"x\"}]}]}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"hooks\":{\"events\":{\"SubagentStart\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"x\"}]}]}}}",
+      "accepted": false
+    },
+    { "config": "{\"model\":3}", "accepted": true },
+    { "config": "{\"provider\":3}", "accepted": true },
+    { "config": "{\"agent\":3}", "accepted": true },
+    { "config": "{\"skill\":{\"notes\":{\"enable\":false}}}", "accepted": true },
+    { "config": "{\"skill\":{\"notes\":{\"enable\":\"x\"}}}", "accepted": false },
+    { "config": "{\"skill\":{\"notes\":true}}", "accepted": false }
+  ]
+}

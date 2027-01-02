@@ -1,0 +1,342 @@
+{
+  "checked": "2026-12-24",
+  "lang": { "en": "en", "zh": "zh-CN" },
+  "themes": "https://code.claude.com/docs/{lang}/terminal-config#create-a-custom-theme",
+  "kinds": [
+    {
+      "kind": "claudeMd",
+      "name": { "en": "CLAUDE.md", "zh": "CLAUDE.md" },
+      "docs": "https://code.claude.com/docs/{lang}/memory",
+      "verify": {
+        "en": "Run /context all in a new Claude Code session and look under Memory files to see which instruction files loaded.",
+        "zh": "在新的 Claude Code 会话中输入 /context all，在 Memory files 下查看已加载的指令文件。",
+        "link": "https://code.claude.com/docs/{lang}/memory#set-up-a-project-claude-md",
+        "source": { "words": 19, "digest": "6d3ae2a54b83" }
+      },
+      "facts": [
+        {
+          "en": "Claude Code reads the CLAUDE.md files in the folder you start in and in the folders above it right away. Those in subfolders are read once Claude works there.",
+          "zh": "Claude Code 启动时就读取当前文件夹和上级各层文件夹里的 CLAUDE.md。子文件夹里的要等 Claude 用到时才读取。",
+          "link": "https://code.claude.com/docs/{lang}/memory#choose-where-to-put-claude-md-files",
+          "source": { "words": 22, "digest": "6e19b476f01d" }
+        },
+        {
+          "en": "A file brought in with @ can bring in others, up to four levels deep.",
+          "zh": "用 @ 导入的文件可以再导入其他文件，最多四层。",
+          "link": "https://code.claude.com/docs/{lang}/memory#import-additional-files",
+          "source": { "words": 14, "digest": "b5a2fcf919aa" }
+        },
+        {
+          "en": "A rule without paths is read at the start and carries the same weight as .claude/CLAUDE.md.",
+          "zh": "没有写 paths 的规则在启动时读取，与 .claude/CLAUDE.md 同等重要。",
+          "link": "https://code.claude.com/docs/{lang}/memory#set-up-rules",
+          "source": { "words": 14, "digest": "efa870344a94" }
+        },
+        {
+          "en": "A rule with paths is used only while Claude works with files that match them.",
+          "zh": "写了 paths 的规则，只在 Claude 处理匹配的文件时使用。",
+          "link": "https://code.claude.com/docs/{lang}/memory#path-specific-rules",
+          "source": { "words": 15, "digest": "ced26b19acc4" }
+        }
+      ]
+    },
+    {
+      "kind": "outputStyles",
+      "name": { "en": "Output styles", "zh": "输出样式" },
+      "docs": "https://code.claude.com/docs/{lang}/output-styles",
+      "verify": {
+        "en": "In the Claude Code terminal, open /config and look under Output style to see the available styles.",
+        "zh": "在 Claude Code 终端中打开 /config，在 Output style 下查看可选的输出样式。",
+        "link": "https://code.claude.com/docs/{lang}/output-styles#change-your-output-style",
+        "source": { "words": 16, "digest": "416e082581bd" }
+      },
+      "facts": [
+        {
+          "en": "The style in use is part of every request to the model.",
+          "zh": "正在使用的样式会随每次请求发给模型。",
+          "link": "https://code.claude.com/docs/{lang}/output-styles#how-output-styles-work",
+          "source": { "words": 10, "digest": "b4414adb377c" }
+        },
+        {
+          "en": "A style you switch to during a session is used from your next message on.",
+          "zh": "会话中途切换样式后，从下一条消息开始使用新样式。",
+          "link": "https://code.claude.com/docs/{lang}/output-styles#change-your-output-style",
+          "source": { "words": 15, "digest": "8fb571484bc9" }
+        },
+        {
+          "en": "Style files are read when Claude Code starts in the terminal. Restart it after adding or editing one.",
+          "zh": "在终端里，样式文件在 Claude Code 启动时读取。新增或修改后需要重启。",
+          "link": "https://code.claude.com/docs/{lang}/output-styles#create-a-custom-output-style",
+          "source": { "words": 30, "digest": "3181c4df5d99" }
+        }
+      ]
+    },
+    {
+      "kind": "skills",
+      "name": { "en": "Skills", "zh": "Skills" },
+      "docs": "https://code.claude.com/docs/{lang}/skills",
+      "verify": {
+        "en": "In Claude Code, open /skills to see available skills and filter them by name or source.",
+        "zh": "在 Claude Code 中打开 /skills，查看可用技能并按名称或来源筛选。",
+        "link": "https://code.claude.com/docs/{lang}/commands#all-commands",
+        "source": { "words": 16, "digest": "bc9da93598c0" }
+      },
+      "facts": [
+        {
+          "en": "Claude sees only each skill's description at first. The rest of the skill is read when it is used.",
+          "zh": "Claude 一开始只看到每个 Skill 的描述，使用时才读取完整内容。",
+          "link": "https://code.claude.com/docs/{lang}/skills#control-who-invokes-a-skill",
+          "source": { "words": 23, "digest": "c5c1f466871b" }
+        },
+        {
+          "en": "Changes to your own and the project's skills are noticed during the session, except in bare mode.",
+          "zh": "个人和项目 Skill 的改动在当前会话中就会被发现，bare 模式除外。",
+          "link": "https://code.claude.com/docs/{lang}/skills#live-change-detection",
+          "source": { "words": 42, "digest": "44196fe702b8" }
+        },
+        {
+          "en": "Project skills come from .claude/skills/ in the folder you start in and in each folder above it, up to the top of the repository.",
+          "zh": "项目 Skill 来自启动时所在文件夹和各级上层文件夹里的 .claude/skills/，直到仓库根目录。",
+          "link": "https://code.claude.com/docs/{lang}/skills#discovery-from-parent-and-nested-directories",
+          "source": { "words": 36, "digest": "efde8735e50e" }
+        }
+      ]
+    },
+    {
+      "kind": "codeIntelligence",
+      "name": { "en": "Code intelligence", "zh": "代码智能" },
+      "docs": "https://code.claude.com/docs/{lang}/plugins/code-intelligence",
+      "verify": {
+        "en": "Have Claude edit a matching file to start the server. If no diagnostics show up, look for the reason on the Errors tab of /plugin.",
+        "zh": "让 Claude 修改一个对应语言的文件，语言服务器会随之启动。看不到诊断时，在 /plugin 的 Errors 标签页查看原因。",
+        "link": "https://code.claude.com/docs/{lang}/plugins/code-intelligence#install-a-code-intelligence-plugin",
+        "source": { "words": 11, "digest": "c86547d61469" }
+      },
+      "facts": [
+        {
+          "en": "Each of these plugins gives Claude Code a language server for one language.",
+          "zh": "每个这类插件为 Claude Code 接入一种语言的语言服务器。",
+          "link": "https://code.claude.com/docs/{lang}/plugins/code-intelligence",
+          "source": { "words": 18, "digest": "eabf071534eb" }
+        },
+        {
+          "en": "The plugin says which program to start and for which files. You install that program yourself.",
+          "zh": "插件只写明启动哪个程序、处理哪些文件，程序需要自行安装。",
+          "link": "https://code.claude.com/docs/{lang}/plugins/code-intelligence#install-a-code-intelligence-plugin",
+          "source": { "words": 33, "digest": "72a38ffde28f" }
+        },
+        {
+          "en": "The server starts when Claude first edits a file it handles.",
+          "zh": "Claude 第一次修改它负责的文件时，服务器才会启动。",
+          "link": "https://code.claude.com/docs/{lang}/plugins/code-intelligence#install-a-code-intelligence-plugin",
+          "source": { "words": 17, "digest": "6fb474c44a20" }
+        }
+      ]
+    },
+    {
+      "kind": "mcp",
+      "name": { "en": "MCP", "zh": "MCP" },
+      "docs": "https://code.claude.com/docs/{lang}/mcp",
+      "verify": {
+        "en": "Open /mcp in Claude Code to check server status and authorization.",
+        "zh": "在 Claude Code 中打开 /mcp，查看服务器状态和授权。",
+        "link": "https://code.claude.com/docs/{lang}/commands#all-commands",
+        "source": { "words": 12, "digest": "e50bb23faf13" }
+      },
+      "facts": [
+        {
+          "en": "A session starts with only the names of the tools and the servers' instructions, so extra servers take up little of the context.",
+          "zh": "会话开始时只载入工具名称和服务的说明，多接几个服务占用的上下文很少。",
+          "link": "https://code.claude.com/docs/{lang}/mcp#scale-with-mcp-tool-search",
+          "source": { "words": 22, "digest": "ad0648ed14d5" }
+        },
+        {
+          "en": "A server that is set up in several places is connected once, with the settings from the place that ranks highest.",
+          "zh": "同一个服务写在多个位置时只连接一次，采用优先级最高的那份配置。",
+          "link": "https://code.claude.com/docs/{lang}/mcp#scope-hierarchy-and-precedence",
+          "source": { "words": 24, "digest": "f480631da46f" }
+        },
+        {
+          "en": "That entry is used as a whole. Nothing is filled in from the others.",
+          "zh": "那份配置会整体采用，不会用其他位置的字段补充。",
+          "link": "https://code.claude.com/docs/{lang}/mcp#scope-hierarchy-and-precedence",
+          "source": { "words": 15, "digest": "77242cca6af5" }
+        }
+      ]
+    },
+    {
+      "kind": "subagents",
+      "name": { "en": "Subagents", "zh": "子代理" },
+      "docs": "https://code.claude.com/docs/{lang}/sub-agents",
+      "verify": {
+        "en": "Type @ in the Claude Code prompt to see which subagents you can mention.",
+        "zh": "在 Claude Code 输入框中键入 @，查看候选列表中可提及的子代理。",
+        "link": "https://code.claude.com/docs/{lang}/sub-agents#invoke-subagents-explicitly",
+        "source": { "words": 18, "digest": "5a279ba6d0a1" }
+      },
+      "facts": [
+        {
+          "en": "A subagent has a context of its own, its own instructions and tools, and follows your permission rules.",
+          "zh": "子代理有自己的上下文、指令和工具，并遵守你的权限规则。",
+          "link": "https://code.claude.com/docs/{lang}/sub-agents",
+          "source": { "words": 20, "digest": "6599c21d032a" }
+        },
+        {
+          "en": "When subagents have the same name, the one from the place that ranks highest is used.",
+          "zh": "子代理重名时，采用优先级最高的位置里的那个。",
+          "link": "https://code.claude.com/docs/{lang}/sub-agents#choose-the-subagent-scope",
+          "source": { "words": 16, "digest": "2107ddf50752" }
+        },
+        {
+          "en": "A subagent from your organization goes before one of yours or the project's with the same name.",
+          "zh": "组织下发的子代理优先于同名的项目和个人子代理。",
+          "link": "https://code.claude.com/docs/{lang}/sub-agents#choose-the-subagent-scope",
+          "source": { "words": 13, "digest": "68759f3f0cdb" }
+        }
+      ]
+    },
+    {
+      "kind": "workflows",
+      "name": { "en": "Dynamic workflows", "zh": "动态工作流" },
+      "docs": "https://code.claude.com/docs/{lang}/workflows",
+      "verify": {
+        "en": "Type / in the Claude Code prompt to find saved workflows alongside built-in ones.",
+        "zh": "在 Claude Code 输入框中键入 /，查看补全列表中的已保存工作流和内置工作流。",
+        "link": "https://code.claude.com/docs/{lang}/workflows#bundled-workflows",
+        "source": { "words": 18, "digest": "e5fefdc1765e" }
+      },
+      "facts": [
+        {
+          "en": "A saved workflow is started with / and its name, wherever it was saved.",
+          "zh": "保存的工作流用 / 加名称运行，与保存位置无关。",
+          "link": "https://code.claude.com/docs/{lang}/workflows#save-the-workflow-for-reuse",
+          "source": { "words": 11, "digest": "ec72f5de1ac1" }
+        },
+        {
+          "en": "When the project and you have a workflow with the same name, the project's is used.",
+          "zh": "项目和个人的工作流重名时，使用项目的。",
+          "link": "https://code.claude.com/docs/{lang}/workflows#save-the-workflow-for-reuse",
+          "source": { "words": 15, "digest": "dc4285df57d8" }
+        }
+      ]
+    },
+    {
+      "kind": "messaging",
+      "name": { "en": "Cross-session messaging", "zh": "跨会话消息传递" },
+      "docs": "https://code.claude.com/docs/{lang}/cross-session-messaging",
+      "verify": {
+        "en": "Run /list-agents in Claude Code to check whether cross-session messaging is available.",
+        "zh": "在 Claude Code 中输入 /list-agents，查看当前会话能否使用跨会话消息。",
+        "link": "https://code.claude.com/docs/{lang}/cross-session-messaging#availability",
+        "source": { "words": 10, "digest": "d896a55e0dd9" }
+      },
+      "facts": [
+        {
+          "en": "Claude can pass a message from one of your sessions to another.",
+          "zh": "Claude 可以把消息从你的一个会话传给另一个会话。",
+          "link": "https://code.claude.com/docs/{lang}/cross-session-messaging",
+          "source": { "words": 16, "digest": "90bc60de27e3" }
+        },
+        {
+          "en": "It needs Claude Code 2.1.224 or later on macOS, Linux and WSL 2, and 2.1.234 or later on Windows.",
+          "zh": "macOS、Linux 和 WSL 2 需要 Claude Code 2.1.224 或更高版本，Windows 需要 2.1.234 或更高版本。",
+          "link": "https://code.claude.com/docs/{lang}/cross-session-messaging#availability",
+          "source": { "words": 21, "digest": "d934e4837a69" }
+        },
+        {
+          "en": "It is on by itself wherever these conditions are met.",
+          "zh": "符合条件时自动启用。",
+          "link": "https://code.claude.com/docs/{lang}/cross-session-messaging",
+          "source": { "words": 13, "digest": "5d4ce50f1294" }
+        }
+      ]
+    },
+    {
+      "kind": "hooks",
+      "name": { "en": "Hooks", "zh": "Hooks" },
+      "docs": "https://code.claude.com/docs/{lang}/hooks",
+      "verify": {
+        "en": "In Claude Code, open /hooks and select a hook to see what it runs and where it was defined.",
+        "zh": "在 Claude Code 中打开 /hooks，选择一个钩子查看它的执行内容和定义位置。",
+        "link": "https://code.claude.com/docs/{lang}/hooks#the-%2Fhooks-menu",
+        "source": { "words": 15, "digest": "df19470efeed" }
+      },
+      "facts": [
+        {
+          "en": "A hook runs by itself at a set moment. It can be a command, a web request, an MCP tool, a prompt or a subagent.",
+          "zh": "Hook 在设定的时机自动运行，可以是命令、网络请求、MCP 工具、提示词或子代理。",
+          "link": "https://code.claude.com/docs/{lang}/hooks",
+          "source": { "words": 24, "digest": "a6643066fee2" }
+        },
+        {
+          "en": "All the hooks that match an event run at the same time.",
+          "zh": "符合同一事件的 Hook 会同时运行。",
+          "link": "https://code.claude.com/docs/{lang}/hooks#hook-handler-fields",
+          "source": { "words": 10, "digest": "296f15c3f177" }
+        },
+        {
+          "en": "Most changes to hooks in the settings files apply without a restart.",
+          "zh": "在设置文件里修改 Hook 后，大多无需重启就会生效。",
+          "link": "https://code.claude.com/docs/{lang}/settings#when-edits-take-effect",
+          "source": { "words": 35, "digest": "cb51da269af1" }
+        }
+      ]
+    },
+    {
+      "kind": "plugins",
+      "name": { "en": "Plugins", "zh": "插件" },
+      "docs": "https://code.claude.com/docs/{lang}/plugins/loading",
+      "verify": {
+        "en": "Open /plugin in Claude Code and press Tab to reach Installed and see which plugins are enabled.",
+        "zh": "在 Claude Code 中打开 /plugin，按 Tab 切换到 Installed，查看已安装的插件及其启用状态。",
+        "link": "https://code.claude.com/docs/{lang}/plugins/install#manage-installed-plugins",
+        "source": { "words": 18, "digest": "ec0e52fe8d53" }
+      },
+      "facts": [
+        {
+          "en": "Plugins are read from this computer when a session starts, without going online.",
+          "zh": "会话开始时从本机读取插件，不需要联网。",
+          "link": "https://code.claude.com/docs/{lang}/plugins/loading#plugins-and-marketplaces-that-aren%E2%80%99t-on-disk-at-session-start",
+          "source": { "words": 14, "digest": "756575bbb3a2" }
+        },
+        {
+          "en": "Whether a plugin is on is decided by the place that ranks highest among those that mention it.",
+          "zh": "插件是否启用，由提到它的位置中优先级最高的决定。",
+          "link": "https://code.claude.com/docs/{lang}/plugins/loading#find-where-a-plugin-is-enabled",
+          "source": { "words": 19, "digest": "0e0dbbab9a5c" }
+        }
+      ]
+    },
+    {
+      "kind": "settings",
+      "name": { "en": "Settings", "zh": "设置" },
+      "docs": "https://code.claude.com/docs/{lang}/settings",
+      "verify": {
+        "en": "Open /status in Claude Code and check Setting sources to see which settings sources are active.",
+        "zh": "在 Claude Code 中打开 /status，在 Setting sources 一行查看哪些设置来源已生效。",
+        "link": "https://code.claude.com/docs/{lang}/settings#confirm-what-loaded",
+        "source": { "words": 12, "digest": "70753d9b3c9e" }
+      },
+      "facts": [
+        {
+          "en": "When several files set the same key, the one that ranks highest decides.",
+          "zh": "多个文件设置同一项时，以优先级最高的为准。",
+          "link": "https://code.claude.com/docs/{lang}/settings#settings-precedence",
+          "source": { "words": 22, "digest": "337aa6c2af42" }
+        },
+        {
+          "en": "Lists such as permissions.allow are put together from all the files.",
+          "zh": "permissions.allow 这样的列表会合并各个文件里的内容。",
+          "link": "https://code.claude.com/docs/{lang}/settings#lists-merge-instead-of-overriding",
+          "source": { "words": 34, "digest": "a8dd9e1dadbf" }
+        },
+        {
+          "en": "Most changes to the settings files apply without a restart.",
+          "zh": "修改设置文件后，大多无需重启就会生效。",
+          "link": "https://code.claude.com/docs/{lang}/settings#when-edits-take-effect",
+          "source": { "words": 35, "digest": "cb51da269af1" }
+        }
+      ]
+    }
+  ]
+}

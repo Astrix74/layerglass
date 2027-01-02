@@ -1,0 +1,17 @@
+# Rust
+/target/
+
+# What scripts/core-swift.sh and Xcode build for the macOS app, and Xcode's per-user state
+/apps/macos/Build/
+xcuserdata/
+*.profraw
+
+# OS / editors
+.DS_Store
+.idea/
+.openidea/
+.vscode/
+*.log
+
+# Node
+node_modules/

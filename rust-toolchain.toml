@@ -1,0 +1,6 @@
+[toolchain]
+channel = "1.95.0"
+components = ["rustfmt", "clippy"]
+# rustup installs both targets. The build script compiles a static library for Apple silicon and one for Intel, joins them with lipo and hands the result to Xcode.
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin"]
+profile = "minimal"

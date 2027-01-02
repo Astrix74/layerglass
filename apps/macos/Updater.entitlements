@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Permissions of the updater. It has to load Sparkle, but an ad hoc signature has no developer team, so library validation would
+     refuse. Validation is off in this program only. The updater reads no configuration or sessions and holds no access to folders the
+     user allowed. https://sparkle-project.org/documentation/#basic-setup
+     Layerglass.entitlements still protects the main app in full. This entry can go once the app is signed with a developer certificate. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+</dict>
+</plist>

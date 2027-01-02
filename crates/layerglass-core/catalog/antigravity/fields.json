@@ -1,0 +1,80 @@
+{
+  "checked": "2026-12-26",
+  "skill": [
+    {"field":"name","en":"Skill identifier, taken from its folder when omitted","zh":"技能名称，省略时使用目录名","source":"c868f91a9f11"},
+    {"field":"description","en":"How the agent knows when to use this skill","zh":"供代理判断何时使用技能的说明","source":"9292fa1e1952"},
+    {"field":"disable-slash-command","en":"Hide the slash command while keeping automatic use","zh":"是否禁用斜杠命令，仍允许代理自动调用","source":"dd69ddfb56f1"},
+    {"field":"disable-model-invocation","en":"Require an explicit slash command to run this skill","zh":"是否仅允许通过斜杠命令手动调用","source":"eeb5d975f409"},
+    {"field":"metadata","en":"Skill details including the icon shown in the CLI","zh":"技能信息，含列表和命令提示中显示的图标","source":"fe3090e816e6"},
+    {"field":"license","en":"License identifier for the skill","zh":"技能采用的许可证编号","source":"7b9d42af0e8a"},
+    {"field":"compatibility","en":"System requirements for using this skill","zh":"使用技能所需的运行环境","source":"7b9d42af0e8a"}
+  ],
+  "subagent": [
+    {"field":"name","en":"Unique name used to identify the agent","zh":"区分不同代理的唯一名称","source":"51790fffdcb4"},
+    {"field":"description","en":"When the planner should delegate to this agent","zh":"供规划器判断何时委派任务的说明","source":"b817664fcd1e"},
+    {"field":"tools","en":"Tools this agent is allowed to use","zh":"允许这个代理使用的工具","source":"56a14e929720"},
+    {"field":"excludeDefaultComponents","en":"Omit built-in tools and default prompt sections","zh":"是否去掉默认工具和系统提示词中的默认部分","source":"d642b4dfedf0"},
+    {"field":"mainAgent","en":"Allow selection as the main agent","zh":"是否可选为会话的主代理","source":"17f86b769d8d"},
+    {"field":"subagent","en":"Allow another agent to invoke this one","zh":"是否允许其他代理将其作为子代理调用","source":"7af396bc6baa"},
+    {"field":"model","en":"Model tier for delegated tasks, inherited by default","zh":"执行委派任务的模型档位，默认继承","source":"ccf5ee2f0f4a"},
+    {"field":"commandExecutionPolicy","en":"When the agent may run shell commands automatically","zh":"代理在何种情况下可自动执行命令","source":"18ebb1fe68ad"},
+    {"field":"mcpServers","en":"MCP servers configured for this agent","zh":"为这个代理单独配置的 MCP 服务器","source":"9517416e3151"},
+    {"field":"skills","en":"Paths to skills this agent uses","zh":"代理所用技能的路径","source":"17665a18da8b"},
+    {"field":"plugins","en":"Paths to plugins this agent uses","zh":"代理所用插件的路径","source":"17665a18da8b"},
+    {"field":"rules","en":"Paths to rules this agent loads","zh":"代理加载的规则文件路径","source":"17665a18da8b"},
+    {"field":"agents","en":"Paths to agents this agent depends on","zh":"这个代理依赖的其他代理路径","source":"17665a18da8b"},
+    {"field":"hooks","en":"Paths to hooks this agent loads","zh":"代理加载的钩子路径","source":"17665a18da8b"},
+    {"field":"inheritMcp","en":"Inherit the workspace’s MCP servers","zh":"是否继承工作区的 MCP 服务器","source":"3efa3962413f"},
+    {"field":"inheritCustomizations","en":"Inherit user customizations including skills and rules","zh":"是否继承用户的技能、规则等自定义内容","source":"3efa3962413f"},
+    {"field":"hidden","en":"Supported in agent headers, exact effect unconfirmed","zh":"代理文件头支持此项，具体效果未确认","source":"8a95c335da05"}
+  ],
+  "hook": [
+    {"field":"enabled","en":"Allow this hook to run, on by default","zh":"是否启用这组钩子，默认开启","source":"bcf8ae2d29f7"},
+    {"field":"matcher","en":"Pattern matching tool names before or after a call","zh":"匹配调用前后工具名称的正则表达式","source":"8f22d97f2596"},
+    {"field":"type","en":"How the action runs, currently command only","zh":"动作执行方式，目前仅支持 command","source":"51b031530ae0"},
+    {"field":"command","en":"Shell command to run when the hook fires","zh":"触发钩子时执行的命令","source":"43001b54893e"},
+    {"field":"timeout","en":"Seconds allowed for the command, 30 by default","zh":"命令执行时限，默认 30 秒","source":"df588cd4bf93"}
+  ],
+  "hookEvent": [
+    {"field":"SessionStart","en":"Once per new session before its first model call","zh":"新会话首次调用模型前触发一次","source":"d2b38cedbedd"},
+    {"field":"PreToolUse","en":"Before a tool starts running","zh":"工具开始执行前","source":"8f0fa216ae7a"},
+    {"field":"PostToolUse","en":"After a tool finishes running","zh":"工具执行结束后","source":"fa7bc3431feb"},
+    {"field":"PreInvocation","en":"Before each request to the model","zh":"每次向模型发送请求前","source":"779dc586f60b"},
+    {"field":"PostInvocation","en":"As soon as a model call returns","zh":"每次模型调用刚结束时","source":"b5b0502a992c"},
+    {"field":"Stop","en":"When the agent’s execution loop ends","zh":"代理结束本轮执行时","source":"4a6de487948c"}
+  ],
+  "plugin": [
+    {"field":"name","en":"Plugin identifier, defaulting to the local folder name","zh":"插件标识，本地加载时默认用目录名","source":"641d880df1fa"},
+    {"field":"displayName","en":"Title shown in plugin lists","zh":"插件列表显示的名称","source":"9484efa32328"},
+    {"field":"description","en":"What the plugin can do, shown in the marketplace","zh":"市场中展示的插件用途","source":"8f2d27284e65"},
+    {"field":"version","en":"Version used to detect plugin updates","zh":"用于识别更新的插件版本","source":"bbaf133f5591"},
+    {"field":"logo","en":"Path to the icon inside the plugin folder","zh":"插件目录内的图标路径","source":"b010719b3af1"},
+    {"field":"suggestedPrompts","en":"Up to three starter prompts on the detail page","zh":"详情页提供的起始提示词，最多三条","source":"3ad9dab212a8"},
+    {"field":"skills","en":"Extra skill folders relative to the native plugin root","zh":"原生插件根目录下额外加载的技能目录","source":"b051dad51047"},
+    {"field":"disabled","en":"Initial off switch, overridden by the user’s choice","zh":"初次安装时是否停用，用户选择优先","source":"53c9778c8d51"},
+    {"field":"author","en":"Publisher name or profile","zh":"发布者名称或资料","source":"cc31ffaf11cd"},
+    {"field":"homepage","en":"Public page for the product or its documentation","zh":"产品或文档的公开主页","source":"9547b0d340ee"},
+    {"field":"repository","en":"Public location of the plugin’s source code","zh":"插件源代码的公开仓库地址","source":"33633243a8f4"},
+    {"field":"license","en":"Identifier for the plugin’s license","zh":"插件采用的许可证编号","source":"d06383162a64"},
+    {"field":"keywords","en":"Terms used to find the plugin in the marketplace","zh":"用于市场搜索和筛选的关键词","source":"cf180e672c62"},
+    {"field":"extensions","en":"Client-specific settings grouped by namespace","zh":"按命名空间区分的客户端专用设置","source":"63712b56d8bc"}
+  ],
+  "mcpServer": [
+    {"field":"command","en":"Program that starts the local server","zh":"启动本地服务器的程序","source":"f66d0c1ac64c"},
+    {"field":"args","en":"Arguments passed to the local server at launch","zh":"启动本地服务器时传入的参数","source":"94814c910655"},
+    {"field":"env","en":"Environment variables for the server process","zh":"传给服务器进程的环境变量","source":"1716fb91e521"},
+    {"field":"cwd","en":"Working directory of the local server","zh":"本地服务器启动时的工作目录","source":"a07e25c43aae"},
+    {"field":"serverUrl","en":"Remote endpoint for Streamable HTTP","zh":"远程服务器的流式 HTTP 地址","source":"171068989e93"},
+    {"field":"url","en":"Alternative spelling of serverUrl for remote servers","zh":"远程服务器地址，也可写作 serverUrl","source":"a3011e1a3205"},
+    {"field":"headers","en":"HTTP headers sent to the remote server","zh":"发给远程服务器的 HTTP 请求头","source":"ac5091b65eea"},
+    {"field":"authProviderType","en":"Built-in authentication method for this server","zh":"服务器使用的内置身份验证方式","source":"0d0c5217614f"},
+    {"field":"oauth","en":"Client credentials for manual OAuth setup","zh":"手动配置 OAuth 时使用的客户端凭据","source":"501b21dc1736"},
+    {"field":"disabled","en":"Suspend the connection while keeping its settings","zh":"是否暂停连接并保留服务器设置","source":"8bc5ce5d42c6"},
+    {"field":"enabledTools","en":"Limit the agent to these server tools","zh":"仅向代理开放的服务器工具","source":"1cd07799499b"},
+    {"field":"disabledTools","en":"Tools this server hides from the agent","zh":"服务器向代理隐藏的工具","source":"7fdbe59d12a3"},
+    {"field":"tools","en":"How individual tools load and run in the background","zh":"各工具的加载方式和后台运行设置","source":"fea86d21fba4"},
+    {"field":"timeoutSeconds","en":"Connection and call timeout in seconds, negative for none","zh":"连接与调用时限，单位秒，负数表示不限时","source":"9a98dedad6a8"},
+    {"field":"variables","en":"Values requested before enabling a plugin server","zh":"启用插件服务器前需要用户填写的值","source":"8df7478e0d92"},
+    {"field":"type","en":"Transport declared by a portable plugin’s MCP server","zh":"跨工具插件中 MCP 服务器的连接方式","source":"5e6dafd011d2"}
+  ]
+}

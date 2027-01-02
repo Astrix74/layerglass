@@ -1,0 +1,266 @@
+{
+  "checked": "2026-12-24",
+  "kinds": [
+    {
+      "kind": "codexInstructions",
+      "name": { "en": "AGENTS.md", "zh": "AGENTS.md" },
+      "docs": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+      "verify": {
+        "en": "If Codex session logging is enabled, inspect the latest session-*.jsonl file to see which instruction files loaded.",
+        "zh": "如果 Codex 已开启会话日志，打开最新的 session-*.jsonl 文件，查看加载了哪些指令文件。",
+        "link": "https://learn.chatgpt.com/docs/agent-configuration/agents-md#verify-your-setup",
+        "source": { "words": 33, "digest": "d062844e907c" }
+      },
+      "facts": [
+        {
+          "en": "Codex reads AGENTS.md before it starts working.",
+          "zh": "Codex 开始工作之前会先读取 AGENTS.md。",
+          "link": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+          "source": { "words": 8, "digest": "021ed0e48ab8" }
+        },
+        {
+          "en": "It collects these files once, when the session starts.",
+          "zh": "这些文件只在会话开始时收集一次。",
+          "link": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+          "source": { "words": 21, "digest": "89a5d3923292" }
+        },
+        {
+          "en": "In the Codex home, ~/.codex unless CODEX_HOME says otherwise, AGENTS.override.md is used instead of AGENTS.md when it has content.",
+          "zh": "在 Codex 主目录（默认为 ~/.codex，可用 CODEX_HOME 更改）里，AGENTS.override.md 有内容时会代替 AGENTS.md。",
+          "link": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+          "source": { "words": 32, "digest": "3656094acb1e" }
+        }
+      ]
+    },
+    {
+      "kind": "codexMemories",
+      "name": { "en": "Memories", "zh": "记忆" },
+      "docs": "https://learn.chatgpt.com/docs/customization/memories",
+      "verify": {
+        "en": "Open /memories in Codex CLI to check whether the current chat can use existing memories or contribute to new ones.",
+        "zh": "在 Codex CLI 中打开 /memories，查看当前会话能否使用已有记忆或用于生成新记忆。",
+        "link": "https://learn.chatgpt.com/docs/customization/memories#control-local-memories-per-chat",
+        "source": { "words": 42, "digest": "8c2a8bb7e724" }
+      },
+      "facts": [
+        {
+          "en": "With memories on, Codex saves useful things from earlier conversations in files on this computer.",
+          "zh": "启用记忆后，Codex 会把以前对话里有用的内容保存到本机文件。",
+          "link": "https://learn.chatgpt.com/docs/customization/memories",
+          "source": { "words": 17, "digest": "537f775db73d" }
+        },
+        {
+          "en": "A conversation is only used after it has been quiet for a while.",
+          "zh": "对话闲置一段时间后才会用来生成记忆。",
+          "link": "https://learn.chatgpt.com/docs/customization/memories",
+          "source": { "words": 18, "digest": "5a1058506181" }
+        },
+        {
+          "en": "memories.use_memories decides whether new sessions are given the existing memories.",
+          "zh": "memories.use_memories 决定新会话是否带上已有的记忆。",
+          "link": "https://learn.chatgpt.com/docs/customization/memories",
+          "source": { "words": 10, "digest": "545ca8ec61dd" }
+        }
+      ]
+    },
+    {
+      "kind": "codexSkills",
+      "name": { "en": "Skills", "zh": "Skills" },
+      "docs": "https://learn.chatgpt.com/docs/build-skills",
+      "verify": {
+        "en": "Open /skills in a Codex CLI session to browse the skills available to that session.",
+        "zh": "在 Codex CLI 会话中打开 /skills，查看当前可用的技能。",
+        "link": "https://learn.chatgpt.com/docs/cli/slash-commands#use-skills-with-skills",
+        "source": { "words": 18, "digest": "a550f7ba1a84" }
+      },
+      "facts": [
+        {
+          "en": "Codex sees only the list of skills at first, and reads a skill's SKILL.md when it picks it.",
+          "zh": "Codex 一开始只看到 Skill 列表，选用某个 Skill 时才读取它的 SKILL.md。",
+          "link": "https://learn.chatgpt.com/docs/build-skills",
+          "source": { "words": 20, "digest": "34a9a71fa0d4" }
+        },
+        {
+          "en": "Changes to skills are noticed without a restart. Restart Codex if one doesn't show up.",
+          "zh": "Skill 的改动无需重启就会被发现。没有出现时再重启 Codex。",
+          "link": "https://learn.chatgpt.com/docs/build-skills",
+          "source": { "words": 12, "digest": "f2e8a0ec9825" }
+        }
+      ]
+    },
+    {
+      "kind": "codexMcp",
+      "name": { "en": "MCP", "zh": "MCP" },
+      "docs": "https://learn.chatgpt.com/docs/extend/mcp",
+      "verify": {
+        "en": "Open /mcp in a Codex CLI session to check server status and authorization.",
+        "zh": "在 Codex CLI 会话中打开 /mcp，查看服务器状态和授权。",
+        "link": "https://learn.chatgpt.com/docs/cli/slash-commands#list-mcp-tools-with-mcp",
+        "source": { "words": 16, "digest": "ed991393e699" }
+      },
+      "facts": [
+        {
+          "en": "Every server has a [mcp_servers.<name>] table of its own in config.toml.",
+          "zh": "每个服务在 config.toml 里各有一张 [mcp_servers.<名称>] 表。",
+          "link": "https://learn.chatgpt.com/docs/extend/mcp",
+          "source": { "words": 12, "digest": "8c22098a8e55" }
+        },
+        {
+          "en": "A server with a command runs on this computer.",
+          "zh": "写有启动命令的服务在本机运行。",
+          "link": "https://learn.chatgpt.com/docs/extend/mcp",
+          "source": { "words": 13, "digest": "3c5259559f81" }
+        },
+        {
+          "en": "A server with a url is reached over HTTP.",
+          "zh": "写有 url 的服务通过 HTTP 访问。",
+          "link": "https://learn.chatgpt.com/docs/extend/mcp",
+          "source": { "words": 10, "digest": "540c9ecf7eeb" }
+        }
+      ]
+    },
+    {
+      "kind": "codexSubagents",
+      "name": { "en": "Subagents", "zh": "子代理" },
+      "docs": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+      "verify": {
+        "en": "Use /subagents in the Codex CLI to inspect active agent threads. This view only covers agents in use.",
+        "zh": "在 Codex CLI 中用 /subagents 查看正在运行的代理线程。这里只能核对已经启动的代理。",
+        "link": "https://learn.chatgpt.com/docs/agent-configuration/subagents#managing-subagents",
+        "source": { "words": 17, "digest": "87e56118c58d" }
+      },
+      "facts": [
+        {
+          "en": "You can define agents of your own, each with its own model and instructions.",
+          "zh": "可以定义自己的代理，分别设置模型和指令。",
+          "link": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+          "source": { "words": 19, "digest": "9ddaa00fe302" }
+        },
+        {
+          "en": "An agent works with the sandbox and approval settings of the conversation that started it. Its file can't change them.",
+          "zh": "代理沿用启动它的对话的沙箱和批准设置，代理文件不能改变这些设置。",
+          "link": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+          "source": { "words": 25, "digest": "aa5860be8680" }
+        },
+        {
+          "en": "Several agents use more tokens than one, since each calls the model and tools itself.",
+          "zh": "多个代理比单个代理消耗更多 token，因为每个都要自己调用模型和工具。",
+          "link": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+          "source": { "words": 19, "digest": "0021643167a0" }
+        }
+      ]
+    },
+    {
+      "kind": "codexPlugins",
+      "name": { "en": "Plugins", "zh": "插件" },
+      "docs": "https://learn.chatgpt.com/docs/plugins",
+      "verify": {
+        "en": "Open /plugins in Codex CLI to check which plugins are installed and whether they are enabled.",
+        "zh": "在 Codex CLI 中打开 /plugins，查看已安装的插件及其启用状态。",
+        "link": "https://learn.chatgpt.com/docs/cli/slash-commands#browse-plugins-with-plugins",
+        "source": { "words": 22, "digest": "b319e4ce3906" }
+      },
+      "facts": [
+        {
+          "en": "A plugin can bring skills and MCP servers along.",
+          "zh": "插件可以自带 Skill 和 MCP 服务。",
+          "link": "https://learn.chatgpt.com/docs/plugins",
+          "source": { "words": 17, "digest": "690bd5baf0fd" }
+        },
+        {
+          "en": "An organization or this computer's system configuration can add marketplaces and decide which plugins start out on.",
+          "zh": "组织或本机的系统配置可以添加插件市场，并决定插件默认是否启用。",
+          "link": "https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence",
+          "source": { "words": 16, "digest": "d99ac02dd383" }
+        }
+      ]
+    },
+    {
+      "kind": "codexHooks",
+      "name": { "en": "Hooks", "zh": "Hooks" },
+      "docs": "https://learn.chatgpt.com/docs/hooks",
+      "verify": {
+        "en": "Open /hooks in Codex CLI and choose an event to see its matching handlers.",
+        "zh": "在 Codex CLI 中打开 /hooks，选择一个事件查看匹配的钩子。",
+        "link": "https://learn.chatgpt.com/docs/cli/slash-commands#view-and-manage-lifecycle-hooks-with-hooks",
+        "source": { "words": 13, "digest": "fdec8d9ca213" }
+      },
+      "facts": [
+        {
+          "en": "A hook runs only after you have reviewed and trusted it, unless your organization set it up.",
+          "zh": "Hook 要经你检查并信任后才会运行，组织设定的除外。",
+          "link": "https://learn.chatgpt.com/docs/hooks",
+          "source": { "words": 10, "digest": "bb24ae9e958a" }
+        },
+        {
+          "en": "Hooks that match are all run, whichever file they are in.",
+          "zh": "匹配的 Hook 都会运行，与写在哪个文件无关。",
+          "link": "https://learn.chatgpt.com/docs/hooks",
+          "source": { "words": 7, "digest": "f2bcf71bb7a3" }
+        },
+        {
+          "en": "A project's hooks come from the .codex folders between its top folder and the one you work in, and need the project to be trusted.",
+          "zh": "项目的 Hook 来自项目根目录到工作目录之间各级的 .codex 文件夹，并且需要信任该项目。",
+          "link": "https://learn.chatgpt.com/docs/hooks#where-codex-looks-for-hooks",
+          "source": { "words": 20, "digest": "e347356d79d2" }
+        }
+      ]
+    },
+    {
+      "kind": "codexRules",
+      "name": { "en": "Rules", "zh": "规则" },
+      "docs": "https://learn.chatgpt.com/docs/agent-configuration/rules",
+      "verify": {
+        "en": "In a terminal, run codex execpolicy check --rules <file> -- <command> to see which rules in that file match the command and what decision they produce.",
+        "zh": "在终端运行 codex execpolicy check --rules <文件> -- <命令>，查看指定文件中匹配该命令的规则及判定结果。",
+        "link": "https://learn.chatgpt.com/docs/agent-configuration/rules#test-a-rule-file",
+        "source": { "words": 19, "digest": "789376aaafb6" }
+      },
+      "facts": [
+        {
+          "en": "When Codex starts, it reads the rules folder next to each configuration that is in effect.",
+          "zh": "Codex 启动时，会读取每份生效的配置旁边的 rules 文件夹。",
+          "link": "https://learn.chatgpt.com/docs/agent-configuration/rules",
+          "source": { "words": 20, "digest": "1025bc24f4f1" }
+        },
+        {
+          "en": "A project's rules are read only when the project is trusted.",
+          "zh": "只有信任项目时，才会读取项目的规则。",
+          "link": "https://learn.chatgpt.com/docs/agent-configuration/rules",
+          "source": { "words": 13, "digest": "a98c33772b3a" }
+        },
+        {
+          "en": "Rules are written in .rules files, for example ~/.codex/rules/default.rules.",
+          "zh": "规则写在 .rules 文件里，例如 ~/.codex/rules/default.rules。",
+          "link": "https://learn.chatgpt.com/docs/agent-configuration/rules",
+          "source": { "words": 17, "digest": "23f6a845cdd5" }
+        }
+      ]
+    },
+    {
+      "kind": "codexConfig",
+      "name": { "en": "Config file", "zh": "配置文件" },
+      "docs": "https://learn.chatgpt.com/docs/config-file/config-basic",
+      "verify": {
+        "en": "Run /debug-config in Codex CLI to see the order and enabled state of configuration layers and where policies came from.",
+        "zh": "在 Codex CLI 中输入 /debug-config，查看各层配置的优先顺序、启用状态和策略来源。",
+        "link": "https://learn.chatgpt.com/docs/cli/slash-commands#inspect-config-layers-with-debug-config",
+        "source": { "words": 19, "digest": "a324daa45abc" }
+      },
+      "facts": [
+        {
+          "en": "Your own settings are in ~/.codex/config.toml. A project can replace them with its .codex/config.toml.",
+          "zh": "个人设置在 ~/.codex/config.toml，项目可以用自己的 .codex/config.toml 覆盖。",
+          "link": "https://learn.chatgpt.com/docs/config-file/config-basic",
+          "source": { "words": 15, "digest": "3f3e206a8122" }
+        },
+        {
+          "en": "Codex uses a project’s .codex/config.toml only after you trust the project.",
+          "zh": "只有信任项目后，Codex 才会采用项目的 .codex/config.toml。",
+          "link": "https://learn.chatgpt.com/docs/config-file/config-basic",
+          "source": { "words": 13, "digest": "742bee2a6f91" }
+        }
+      ]
+    }
+  ]
+}

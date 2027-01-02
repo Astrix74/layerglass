@@ -1,0 +1,1113 @@
+{
+  "program": "Antigravity CLI 1.6.4",
+  "command": "agy --log-file <log file> agents",
+  "cases": [
+    {
+      "config": "{\"agentMode\":\"\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"agentViewOnStart\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"allowNonWorkspaceAccess\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"altScreenMode\":\"default\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"artifactReviewPolicy\":\"asks-for-review\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"clearScrollbackOnResize\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"colorScheme\":\"dark\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"copyOnSelect\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\"}}}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"darkColorScheme\":\"dark\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"disableSlashCommands\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"editor\":\"vim\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"editorMode\":\"vim\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"enableTerminalSandbox\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"gcp\":{\"project\":\"p\",\"location\":\"eu\"}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"hideActiveItems\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"historySize\":-1}",
+      "accepted": true
+    },
+    {
+      "config": "{\"lightColorScheme\":\"light\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"model\":\"x\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"notifications\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"orchestrator\":{\"planner\":\"a\",\"executor\":\"b\"}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"permissions\":{\"allow\":[\"command(ls)\"]}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"pickerGrouping\":\"none\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"queuedMessages\":\"queue\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"runningLightSpeed\":\"off\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"sandboxProxy\":{\"http\":{\"address\":\"a:1\",\"certFile\":\"/x\"}}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"sharedServer\":\"off\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"showFeedbackSurvey\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"showHeadlessSessions\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"showThinking\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"statusLine\":{\"type\":\"command\",\"command\":\"true\"}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"terminalTitle\":true}",
+      "accepted": false
+    },
+    {
+      "config": "{\"title\":{\"type\":\"command\",\"command\":\"true\"}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"toolPermission\":\"request-review\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"usageIndicators\":[\"context\",\"quota\"]}",
+      "accepted": true
+    },
+    {
+      "config": "{\"useG1Credits\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"useTerminalCursor\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"verbosity\":\"high\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"vimInsertFirst\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"voice\":{\"voiceMode\":\"auto\",\"volume\":100,\"playbackSpeed\":1.5}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"enableTelemetry\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"hooks\":{}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"mcpServers\":{}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"nope\":1}",
+      "accepted": true
+    },
+    {
+      "config": "{\"agentMode\":\"accept-edits\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"agentViewOnStart\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"allowNonWorkspaceAccess\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"altScreenMode\":\"never\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"artifactReviewPolicy\":\"always-proceed\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"clearScrollbackOnResize\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"colorScheme\":\"\"}",
+      "accepted": true,
+      "note": "The official schema doesn't allow an empty string. The CLI reports no error and treats the field as omitted."
+    },
+    {
+      "config": "{\"copyOnSelect\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"darkColorScheme\":\"\"}",
+      "accepted": true,
+      "note": "The official schema doesn't allow an empty string. The CLI reports no error and treats the field as omitted."
+    },
+    {
+      "config": "{\"disableSlashCommands\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"editor\":\"\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"editorMode\":\"zzz\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"enableTerminalSandbox\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"gcp\":{\"location\":\"mars\"}}",
+      "accepted": true,
+      "note": "The official schema limits the allowed values. The CLI doesn't check them at startup."
+    },
+    {
+      "config": "{\"hideActiveItems\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"historySize\":0}",
+      "accepted": true
+    },
+    {
+      "config": "{\"lightColorScheme\":\"\"}",
+      "accepted": true,
+      "note": "The official schema doesn't allow an empty string. The CLI reports no error and treats the field as omitted."
+    },
+    {
+      "config": "{\"model\":\"\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"notifications\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"orchestrator\":{\"planner\":3}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"permissions\":{\"allow\":[\"ls\"]}}",
+      "accepted": true,
+      "note": "The documented form is `command(ls)`. The CLI doesn't check the form of a rule at startup."
+    },
+    {
+      "config": "{\"pickerGrouping\":\"grouped\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"queuedMessages\":\"zzz\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"runningLightSpeed\":\"zzz\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"sandboxProxy\":{\"http\":{\"address\":\"a:1\"}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"sharedServer\":\"zzz\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"showFeedbackSurvey\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"showHeadlessSessions\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"showThinking\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"statusLine\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"terminalTitle\":\"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"title\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"toolPermission\":\"strict\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"usageIndicators\":[\"zzz\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"useG1Credits\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"useTerminalCursor\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"verbosity\":\"zzz\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"vimInsertFirst\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"voice\":{\"voiceMode\":\"zzz\"}}",
+      "accepted": true,
+      "note": "The official schema limits the allowed values. The CLI doesn't check them at startup."
+    },
+    {
+      "config": "{\"enableTelemetry\":\"x\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"hooks\":\"x\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"mcpServers\":\"x\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"agentMode\":\"auto\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"agentViewOnStart\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"allowNonWorkspaceAccess\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"altScreenMode\":\"zzz\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"artifactReviewPolicy\":\"zzz\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"clearScrollbackOnResize\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"colorScheme\":\"my-theme\"}",
+      "accepted": false,
+      "note": "Layerglass doesn't read theme files. It marks any name other than a built-in theme as Unconfirmed."
+    },
+    {
+      "config": "{\"copyOnSelect\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":[]}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"darkColorScheme\":\"x\"}",
+      "accepted": false,
+      "note": "Layerglass doesn't read theme files. It marks any name other than a built-in theme as Unconfirmed."
+    },
+    {
+      "config": "{\"disableSlashCommands\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"editor\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"editorMode\":\"VIM\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"enableTerminalSandbox\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"gcp\":{\"project\":3}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"hideActiveItems\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"historySize\":5000}",
+      "accepted": true
+    },
+    {
+      "config": "{\"lightColorScheme\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"live\":\"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"model\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"notifications\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"orchestrator\":\"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"permissions\":{\"allow\":\"x\"}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"pickerGrouping\":\"zzz\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"queuedMessages\":\"QUEUE\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"runningLightSpeed\":\"OFF\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"sandboxProxy\":{\"http\":{\"address\":3}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"sharedServer\":\"OFF\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"showFeedbackSurvey\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"showHeadlessSessions\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"showThinking\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"statusLine\":\"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":{\"a\":1}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"title\":\"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"toolPermission\":\"proceed-in-sandbox\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"usageIndicators\":[\"quota\",\"quota\"]}",
+      "accepted": true,
+      "note": "The official schema doesn't allow duplicates. The CLI doesn't check for them."
+    },
+    {
+      "config": "{\"useG1Credits\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"useTerminalCursor\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"verbosity\":\"HIGH\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"vimInsertFirst\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"voice\":{\"volume\":-1}}",
+      "accepted": true,
+      "note": "The official schema limits the allowed values. The CLI doesn't check them at startup."
+    },
+    {
+      "config": "{\"agentMode\":\"plan\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"agentViewOnStart\":null}",
+      "accepted": true,
+      "note": "The official schema doesn't allow null. The CLI reports no error and treats the field as omitted."
+    },
+    {
+      "config": "{\"altScreenMode\":\"NEVER\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"artifactReviewPolicy\":\"ALWAYS-PROCEED\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"colorScheme\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"x\"}}}}",
+      "accepted": true,
+      "note": "The official schema requires an address for the model. The CLI checks for it only when it uses the model."
+    },
+    {
+      "config": "{\"darkColorScheme\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"editorMode\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"gcp\":\"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"historySize\":-2}",
+      "accepted": false
+    },
+    {
+      "config": "{\"orchestrator\":[]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"permissions\":{\"allow\":[3]}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"pickerGrouping\":\"GROUPED\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"queuedMessages\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"runningLightSpeed\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"sandboxProxy\":\"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"sharedServer\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"statusLine\":{\"type\":\"zzz\",\"command\":\"true\"}}",
+      "accepted": true,
+      "note": "The official schema limits the allowed values. The CLI doesn't check them at startup."
+    },
+    {
+      "config": "{\"terminalTitle\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"title\":{\"type\":\"zzz\"}}",
+      "accepted": true,
+      "note": "The official schema limits the allowed values. The CLI doesn't check them at startup."
+    },
+    {
+      "config": "{\"toolPermission\":\"zzz\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"usageIndicators\":\"quota\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"verbosity\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"voice\":{\"playbackSpeed\":-1}}",
+      "accepted": true,
+      "note": "The official schema limits the allowed values. The CLI doesn't check them at startup."
+    },
+    {
+      "config": "{\"agentMode\":\"zzz\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"altScreenMode\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"artifactReviewPolicy\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"customModelsConfig\":\"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"editorMode\":null}",
+      "accepted": true,
+      "note": "The official schema doesn't allow null. The CLI reports no error and treats the field as omitted."
+    },
+    {
+      "config": "{\"gcp\":{\"nope\":1}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"historySize\":1.5}",
+      "accepted": false
+    },
+    {
+      "config": "{\"permissions\":\"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"pickerGrouping\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"sandboxProxy\":{\"http\":\"x\"}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"showHeadlessSessions\":\"all\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"statusLine\":{\"command\":3}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"title\":{\"command\":3}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"toolPermission\":\"PROCEED-IN-SANDBOX\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"usageIndicators\":[]}",
+      "accepted": true
+    },
+    {
+      "config": "{\"voice\":{\"playbackSpeed\":0}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"agentMode\":\"PLAN\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\",\"maxTokens\":0}}}}",
+      "accepted": true,
+      "note": "The official schema requires a value greater than 0. The CLI doesn't check it at startup."
+    },
+    {
+      "config": "{\"gcp\":[]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"historySize\":\"9\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"permissions\":{\"nope\":[]}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"sandboxProxy\":{}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"statusLine\":{\"padding\":-1}}",
+      "accepted": true,
+      "note": "The official schema limits the allowed values. The CLI doesn't check them at startup."
+    },
+    {
+      "config": "{\"title\":{}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"toolPermission\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"usageIndicators\":[3]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"voice\":{\"fullDuplex\":1}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"agentMode\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\",\"maxTokens\":\"9\"}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"permissions\":{\"deny\":[\"Command(ls)\"]}}",
+      "accepted": true,
+      "note": "The documented form is `command(ls)`. The CLI doesn't check the form of a rule at startup."
+    },
+    {
+      "config": "{\"statusLine\":{\"padding\":1.5}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"voice\":{\"voice\":3}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"nope\":1}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"permissions\":[]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"statusLine\":{\"enabled\":\"x\"}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"voice\":\"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"statusLine\":{}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"voice\":{\"volume\":1.5}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"a\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"trustedWorkspaces\":\"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"showTips\":\"yes\"}",
+      "accepted": false
+    },
+    {
+      "config": "{\"sandboxProxy\":{\"http\":{\"address\":\"a:1\",\"certFile\":\"/x\",\"username\":\"u\"}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"statusLine\":{\"stack_with_default\":\"x\"}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"voice\":null}",
+      "accepted": true,
+      "note": "The official schema doesn't allow null. The CLI reports no error and treats the field as omitted."
+    },
+    {
+      "config": "{\"terminalTitle\":false}",
+      "accepted": false
+    },
+    {
+      "config": "{\"altScreenMode\":\"always\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"artifactReviewPolicy\":\"agent-decides\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"toolPermission\":\"always-proceed\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"queuedMessages\":\"send-immediately\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"runningLightSpeed\":\"fast\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"sharedServer\":\"attach\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"verbosity\":\"medium\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"editorMode\":\"default\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":3}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"runningLightSpeed\":\"medium\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"sharedServer\":\"auto-start\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"verbosity\":\"low\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\",\"modelFeatures\":{\"supportsImages\":\"x\"}}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"permissions\":{\"deny\":\"x\"}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"gcp\":{\"location\":3}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"title\":{\"padding\":1}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"runningLightSpeed\":\"slow\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\",\"modelFeatures\":\"x\"}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"voice\":{\"volume\":101}}",
+      "accepted": true,
+      "note": "The official schema limits the allowed values. The CLI doesn't check them at startup."
+    },
+    {
+      "config": "{\"sandboxProxy\":{\"http\":{\"username\":\"u\"}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"live\":{\"volume\":\"x\"}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[]}",
+      "accepted": true
+    },
+    {
+      "config": "{\"trustedWorkspaces\":[3]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"showTips\":1}",
+      "accepted": false
+    },
+    {
+      "config": "{\"statusLine\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"title\":{\"enabled\":\"x\"}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"darkColorScheme\":\"my-theme\"}",
+      "accepted": false,
+      "note": "Layerglass doesn't read theme files. It marks any name other than a built-in theme as Unconfirmed."
+    },
+    {
+      "config": "{\"lightColorScheme\":\"zzz\"}",
+      "accepted": false,
+      "note": "Layerglass doesn't read theme files. It marks any name other than a built-in theme as Unconfirmed."
+    },
+    {
+      "config": "{\"live\":{\"volume\":1.5}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":null}",
+      "accepted": false
+    },
+    {
+      "config": "{\"trustedWorkspaces\":[\"/x\"]}",
+      "accepted": true
+    },
+    {
+      "config": "{\"showTips\":true}",
+      "accepted": true
+    },
+    {
+      "config": "{\"statusLine\":[\"x\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"title\":3}",
+      "accepted": false
+    },
+    {
+      "config": "{\"usageIndicators\":[\"reset\"]}",
+      "accepted": true
+    },
+    {
+      "config": "{\"permissions\":{\"ask\":3}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\"},\"n\":{\"label\":3}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"permissions\":{\"allow\":[\"command()\"]}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"gcp\":{\"location\":\"\"}}",
+      "accepted": true,
+      "note": "The official schema doesn't allow an empty string. The CLI reports no error and treats the field as omitted."
+    },
+    {
+      "config": "{\"voice\":{\"playbackSpeed\":\"x\"}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"model\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\",\"maxTokens\":-1}}}}",
+      "accepted": true,
+      "note": "The official schema requires a value greater than 0. The CLI doesn't check it at startup."
+    },
+    {
+      "config": "{\"statusLine\":{\"command\":\"\"}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"title\":{\"command\":\"\"}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"voice\":{\"voiceMode\":3}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"cwd\",\"status\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"permissions\":null}",
+      "accepted": true,
+      "note": "The official schema doesn't allow null. The CLI reports no error and treats the field as omitted."
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\",\"maxOutputTokens\":\"x\"}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"permissions\":{\"allow\":null}}",
+      "accepted": true,
+      "note": "The official schema doesn't allow null. The CLI reports no error and treats the field as omitted."
+    },
+    {
+      "config": "{\"voice\":{\"voiceMode\":\"dictation\"}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\",\"thinkingLevel\":3}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"statusLine\":{\"type\":3}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"title\":{\"type\":3}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"status\"]}",
+      "accepted": true
+    },
+    {
+      "config": "{\"terminalTitle\":[\"agent-status\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"agent_status\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"agentStatus\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"session\"]}",
+      "accepted": true
+    },
+    {
+      "config": "{\"terminalTitle\":[\"session-name\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"session_name\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"sessionName\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"project\"]}",
+      "accepted": true
+    },
+    {
+      "config": "{\"terminalTitle\":[\"project-name\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"name\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"terminalTitle\":[\"Agent status\"]}",
+      "accepted": false
+    },
+    {
+      "config": "{\"modelProvider\":\"\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"nope\":1,\"verbosity\":\"low\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"$schema\":\"https://antigravity.google/schemas/v1/settings.json\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"colorScheme\":\"tokyo night\"}",
+      "accepted": true
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\",\"maxOutputTokens\":100}}}}",
+      "accepted": true
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\",\"maxOutputTokens\":-1}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\",\"maxOutputTokens\":1.5}}}}",
+      "accepted": false
+    },
+    {
+      "config": "{\"customModelsConfig\":{\"customModels\":{\"m\":{\"modelName\":\"gemini-api://http://127.0.0.1:1/models/x\",\"thinkingLevel\":\"high\"}}}}",
+      "accepted": true
+    }
+  ]
+}

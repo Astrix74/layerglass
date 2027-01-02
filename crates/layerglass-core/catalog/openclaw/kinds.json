@@ -1,0 +1,250 @@
+{
+  "checked": "2026-12-26",
+  "lang": { "en": "", "zh": "zh-CN/" },
+  "kinds": [
+    {
+      "kind": "codexInstructions",
+      "name": { "en": "AGENTS.md", "zh": "AGENTS.md" },
+      "docs": "https://docs.openclaw.ai/{lang}concepts/agent-workspace",
+      "verify": {
+        "en": "Run /context list in an OpenClaw chat to see the workspace files in the context report and their approximate sizes.",
+        "zh": "在 OpenClaw 对话中输入 /context list，查看上下文报告中的工作区文件及其大致大小。",
+        "link": "https://docs.openclaw.ai/{lang}concepts/context#quick-start-inspect-context",
+        "zhAnchor": "%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B%EF%BC%88%E6%A3%80%E6%9F%A5%E4%B8%8A%E4%B8%8B%E6%96%87%EF%BC%89",
+        "source": { "words": 11, "digest": "3073740909a4" }
+      },
+      "facts": [
+        {
+          "en": "Look for AGENTS.md in the agent’s workspace, which defaults to ~/.openclaw/workspace.",
+          "zh": "AGENTS.md 放在智能体的工作区里，默认工作区是 ~/.openclaw/workspace。",
+          "link": "https://docs.openclaw.ai/{lang}concepts/agent-workspace#default-location",
+          "zhAnchor": "%E9%BB%98%E8%AE%A4%E4%BD%8D%E7%BD%AE",
+          "source": { "words": 3, "digest": "5e9685ae5d67" }
+        },
+        {
+          "en": "An agent can use its own workspace set by agents.entries.*.workspace.",
+          "zh": "在 agents.entries.*.workspace 里可以为单个智能体指定工作区。",
+          "link": "https://docs.openclaw.ai/{lang}concepts/agent-workspace#default-location",
+          "zhAnchor": "%E9%BB%98%E8%AE%A4%E4%BD%8D%E7%BD%AE",
+          "source": { "words": 27, "digest": "b64e572c5400" }
+        },
+        {
+          "en": "OpenClaw reads the rules and priorities in AGENTS.md at the start of each session.",
+          "zh": "每次会话开始时，OpenClaw 都会读取 AGENTS.md 里的规则和优先顺序。",
+          "link": "https://docs.openclaw.ai/{lang}concepts/agent-workspace#workspace-file-map",
+          "zhAnchor": "%E5%B7%A5%E4%BD%9C%E5%8C%BA%E6%96%87%E4%BB%B6%E6%98%A0%E5%B0%84",
+          "source": { "words": 10, "digest": "292bfae789e8" }
+        }
+      ]
+    },
+    {
+      "kind": "skills",
+      "name": { "en": "Skills", "zh": "Skills" },
+      "docs": "https://docs.openclaw.ai/{lang}tools/skills",
+      "verify": {
+        "en": "Run openclaw skills list --eligible in a terminal to query the selected Gateway for skills that are ready to use.",
+        "zh": "在终端运行 openclaw skills list --eligible，命令会连接所选网关，查询可用的技能。",
+        "link": "https://docs.openclaw.ai/{lang}cli/skills#commands",
+        "zhAnchor": "%E5%91%BD%E4%BB%A4",
+        "source": { "words": 15, "digest": "65fc5dc69fef" }
+      },
+      "facts": [
+        {
+          "en": "A skill in the workspace’s skills/ directory takes priority over one with the same name in .agents/skills/ or a shared folder.",
+          "zh": "技能同名时，工作区 skills/ 里的版本优先于 .agents/skills/ 和共享目录里的版本。",
+          "link": "https://docs.openclaw.ai/{lang}tools/skills#loading-order",
+          "zhAnchor": "%E5%8A%A0%E8%BD%BD%E9%A1%BA%E5%BA%8F",
+          "source": { "words": 59, "digest": "cc22f1af894c" }
+        },
+        {
+          "en": "An agent’s skills list replaces the default list, and an empty list leaves that agent with no skills.",
+          "zh": "智能体自己的技能名单会取代默认名单，写成空列表就没有可用技能。",
+          "link": "https://docs.openclaw.ai/{lang}tools/skills#agent-allowlists",
+          "zhAnchor": "%E6%99%BA%E8%83%BD%E4%BD%93%E5%85%81%E8%AE%B8%E5%88%97%E8%A1%A8",
+          "source": { "words": 33, "digest": "204b7ebd5024" }
+        }
+      ]
+    },
+    {
+      "kind": "codeIntelligence",
+      "name": { "en": "LSP servers", "zh": "LSP 服务器" },
+      "docs": "https://docs.openclaw.ai/{lang}plugins/bundles",
+      "verify": {
+        "en": "Run openclaw plugins inspect <id> to check the plugin’s LSP servers. The list includes unsupported transports. Only stdio servers can run.",
+        "zh": "用 openclaw plugins inspect <id> 核对插件的 LSP 服务器。列表也会显示不支持的连接方式，只有使用 stdio 的服务器能运行。",
+        "link": "https://docs.openclaw.ai/{lang}plugins/bundles#embedded-openclaw-lsp",
+        "zhAnchor": "%E5%B5%8C%E5%85%A5%E5%BC%8F-openclaw-lsp",
+        "source": { "words": 16, "digest": "b5bcb5b5a311" }
+      },
+      "facts": [
+        {
+          "en": "An enabled Claude bundle can supply LSP servers through .lsp.json and files named in the manifest’s lspServers field.",
+          "zh": "已启用的 Claude 插件包可以通过 .lsp.json 和清单中 lspServers 指向的文件提供语言服务器。",
+          "link": "https://docs.openclaw.ai/{lang}plugins/bundles#embedded-openclaw-lsp",
+          "zhAnchor": "%E5%B5%8C%E5%85%A5%E5%BC%8F-openclaw-lsp",
+          "source": { "words": 13, "digest": "6bb1fa93574a" }
+        }
+      ]
+    },
+    {
+      "kind": "mcp",
+      "name": { "en": "MCP servers", "zh": "MCP 服务器" },
+      "docs": "https://docs.openclaw.ai/tools/mcp",
+      "verify": {
+        "en": "Run openclaw mcp status --verbose in a terminal to check server transports and sign-in status without connecting to MCP servers.",
+        "zh": "在终端运行 openclaw mcp status --verbose，无需连接 MCP 服务器即可查看传输方式和登录状态。",
+        "link": "https://docs.openclaw.ai/cli/mcp/registry#commands",
+        "source": { "words": 14, "digest": "8d3c855375fa" }
+      },
+      "facts": [
+        {
+          "en": "Enter each server under its own name in mcp.servers.",
+          "zh": "服务器写在配置的 mcp.servers 下，每台服务器用一个名称。",
+          "link": "https://docs.openclaw.ai/tools/mcp#configure-a-server-directly",
+          "source": { "words": 8, "digest": "18be2e21f9d9" }
+        },
+        {
+          "en": "For an active server, specify either a local command or a remote URL, never both.",
+          "zh": "启用服务器时，本地命令和远程网址只能填其中一项。",
+          "link": "https://docs.openclaw.ai/tools/mcp#configure-a-server-directly",
+          "source": { "words": 20, "digest": "f443e2b71394" }
+        },
+        {
+          "en": "With Gateway hot reload on, the new connection settings apply on the next turn.",
+          "zh": "网关开启热重载时，下一轮对话就会用新的连接设置。",
+          "link": "https://docs.openclaw.ai/tools/mcp#add-a-server-from-settings",
+          "source": { "words": 12, "digest": "6a2bd5c44e69" }
+        }
+      ]
+    },
+    {
+      "kind": "subagents",
+      "name": { "en": "Agents", "zh": "智能体" },
+      "docs": "https://docs.openclaw.ai/{lang}concepts/multi-agent",
+      "verify": {
+        "en": "Run openclaw agents list --bindings in a terminal to see configured agents and their routing rules.",
+        "zh": "在终端运行 openclaw agents list --bindings，查看已配置的智能体及其路由规则。",
+        "link": "https://docs.openclaw.ai/{lang}cli/agents#agents-list",
+        "source": { "words": 11, "digest": "45df1ff290f1" }
+      },
+      "facts": [
+        {
+          "en": "List agents under agents.entries and use bindings to route messages to them.",
+          "zh": "在 agents.entries 里登记智能体，用 bindings 指定消息交给谁处理。",
+          "link": "https://docs.openclaw.ai/{lang}concepts/multi-agent#quick-start",
+          "zhAnchor": "%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B",
+          "source": { "words": 15, "digest": "43e968f312b8" }
+        },
+        {
+          "en": "Without custom agents, OpenClaw runs a single agent called main.",
+          "zh": "没有配置智能体时，OpenClaw 只运行一个名为 main 的智能体。",
+          "link": "https://docs.openclaw.ai/{lang}concepts/multi-agent#single-agent-mode-(default)",
+          "zhAnchor": "%E5%8D%95%E6%99%BA%E8%83%BD%E4%BD%93%E6%A8%A1%E5%BC%8F%EF%BC%88%E9%BB%98%E8%AE%A4%EF%BC%89",
+          "source": { "words": 16, "digest": "5f5b0d18f0be" }
+        },
+        {
+          "en": "Each agent has its own workspace, accounts and conversation history.",
+          "zh": "每个智能体都有自己的工作区、账号和会话记录。",
+          "link": "https://docs.openclaw.ai/{lang}concepts/multi-agent#what-is-one-agent",
+          "zhAnchor": "%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%80%E4%B8%AA%E6%99%BA%E8%83%BD%E4%BD%93",
+          "source": { "words": 29, "digest": "6b305b452c07" }
+        }
+      ]
+    },
+    {
+      "kind": "hooks",
+      "name": { "en": "Hooks", "zh": "Hooks" },
+      "docs": "https://docs.openclaw.ai/{lang}automation/hooks",
+      "verify": {
+        "en": "Run openclaw hooks list --eligible in a terminal to query the selected Gateway for hooks that can load.",
+        "zh": "在终端运行 openclaw hooks list --eligible，命令会连接所选网关，查询满足加载条件的钩子。",
+        "link": "https://docs.openclaw.ai/{lang}cli/hooks#list-hooks",
+        "zhAnchor": "%E5%88%97%E5%87%BA%E9%92%A9%E5%AD%90",
+        "source": { "words": 19, "digest": "90d6d63d0a1c" }
+      },
+      "facts": [
+        {
+          "en": "Configure internal event handlers under hooks.internal and HTTP callbacks with hooks.enabled.",
+          "zh": "内部事件钩子由 hooks.internal 控制，HTTP 回调由 hooks.enabled 控制。",
+          "link": "https://docs.openclaw.ai/{lang}automation/hooks#choose-the-right-surface",
+          "zhAnchor": "%E9%80%89%E6%8B%A9%E5%90%88%E9%80%82%E7%9A%84%E6%89%A9%E5%B1%95%E9%9D%A2",
+          "source": { "words": 10, "digest": "0e32095c9e8e" }
+        },
+        {
+          "en": "Hooks in ~/.openclaw/hooks/ can replace built-in and plugin hooks of the same name.",
+          "zh": "默认目录 ~/.openclaw/hooks/ 里的钩子可以取代同名的内置钩子和插件钩子。",
+          "link": "https://docs.openclaw.ai/automation/hooks/configuration#hook-discovery",
+          "source": { "words": 13, "digest": "14a0e41659f3" }
+        },
+        {
+          "en": "Workspace hooks must be enabled explicitly and cannot replace a personal, built-in or plugin hook with the same name.",
+          "zh": "工作区 hooks/ 里的钩子要明确启用，也不能取代同名的个人钩子、内置钩子或插件钩子。",
+          "link": "https://docs.openclaw.ai/automation/hooks/configuration#hook-discovery",
+          "source": { "words": 19, "digest": "5e31c57843cb" }
+        }
+      ]
+    },
+    {
+      "kind": "plugins",
+      "name": { "en": "Plugins", "zh": "插件" },
+      "docs": "https://docs.openclaw.ai/{lang}tools/plugin",
+      "verify": {
+        "en": "Run openclaw plugins list --enabled in a terminal to see which plugins are enabled locally.",
+        "zh": "在终端运行 openclaw plugins list --enabled，查看本机已启用的插件。",
+        "link": "https://docs.openclaw.ai/{lang}cli/plugins/list#list",
+        "zhAnchor": "%E5%88%97%E8%A1%A8",
+        "source": { "words": 4, "digest": "5310932e7e69" }
+      },
+      "facts": [
+        {
+          "en": "Use plugins.load.paths to include local plugins outside the usual folders.",
+          "zh": "常用目录以外的本地插件可以用 plugins.load.paths 指定。",
+          "link": "https://docs.openclaw.ai/{lang}tools/plugin#configure-plugin-policy",
+          "zhAnchor": "%E9%85%8D%E7%BD%AE%E6%8F%92%E4%BB%B6%E7%AD%96%E7%95%A5",
+          "source": { "words": 24, "digest": "e9813921f17e" }
+        },
+        {
+          "en": "A workspace plugin stays off until you enable it or add it to the allowlist.",
+          "zh": "工作区插件默认关闭，要明确启用或加入允许名单才会加载。",
+          "link": "https://docs.openclaw.ai/{lang}tools/plugin#configure-plugin-policy",
+          "zhAnchor": "%E9%85%8D%E7%BD%AE%E6%8F%92%E4%BB%B6%E7%AD%96%E7%95%A5",
+          "source": { "words": 13, "digest": "501a9af0ee89" }
+        },
+        {
+          "en": "A plugin on plugins.deny stays blocked even if it is individually enabled or allowed.",
+          "zh": "列在 plugins.deny 里的插件，即使单独启用或加入允许名单也不会加载。",
+          "link": "https://docs.openclaw.ai/{lang}tools/plugin#configure-plugin-policy",
+          "zhAnchor": "%E9%85%8D%E7%BD%AE%E6%8F%92%E4%BB%B6%E7%AD%96%E7%95%A5",
+          "source": { "words": 10, "digest": "db26f3ea1159" }
+        }
+      ]
+    },
+    {
+      "kind": "settings",
+      "name": { "en": "Configuration", "zh": "配置" },
+      "docs": "https://docs.openclaw.ai/{lang}gateway/configuration",
+      "verify": {
+        "en": "Run openclaw config file in a terminal to see the path of the active configuration file.",
+        "zh": "在终端运行 openclaw config file，查看当前使用的配置文件路径。",
+        "link": "https://docs.openclaw.ai/{lang}cli/config#config-file",
+        "source": { "words": 19, "digest": "0ddf7c57a774" }
+      },
+      "facts": [
+        {
+          "en": "By default, the Gateway watches ~/.openclaw/openclaw.json and applies edits automatically.",
+          "zh": "网关默认监听 ~/.openclaw/openclaw.json，文件改动后会自动应用新设置。",
+          "link": "https://docs.openclaw.ai/{lang}gateway/configuration#editing-config",
+          "zhAnchor": "%E7%BC%96%E8%BE%91%E9%85%8D%E7%BD%AE",
+          "source": { "words": 22, "digest": "e4267470c083" }
+        },
+        {
+          "en": "An unknown key or invalid value in a strictly validated section prevents the Gateway from starting.",
+          "zh": "在严格校验的配置段中，未知键或无效值会阻止网关启动。",
+          "link": "https://docs.openclaw.ai/{lang}gateway/configuration#strict-validation",
+          "zhAnchor": "%E4%B8%A5%E6%A0%BC%E9%AA%8C%E8%AF%81",
+          "source": { "words": 13, "digest": "db4e1012f262" }
+        }
+      ]
+    }
+  ]
+}

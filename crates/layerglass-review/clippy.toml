@@ -1,0 +1,23 @@
+# The backend of Improve. Only `src/run/` starts programs and only `src/change/` writes the user's files. Those two modules declare their own exceptions.
+disallowed-methods = [
+  { path = "std::fs::write", reason = "Only change and run may write files. The first must back up first, the second only writes to its own temporary directory" },
+  { path = "std::fs::create_dir", reason = "Only change and run may write files" },
+  { path = "std::fs::create_dir_all", reason = "Only change and run may write files" },
+  { path = "std::fs::remove_file", reason = "Only change and run may write files" },
+  { path = "std::fs::remove_dir", reason = "Only change and run may write files" },
+  { path = "std::fs::remove_dir_all", reason = "Only change and run may write files" },
+  { path = "std::fs::rename", reason = "Only change and run may write files" },
+  { path = "std::fs::copy", reason = "Only change and run may write files" },
+  { path = "std::fs::set_permissions", reason = "Only change and run may write files" },
+  { path = "std::fs::File::create", reason = "Only change and run may write files" },
+  { path = "std::fs::File::create_new", reason = "Only change and run may write files" },
+  { path = "std::fs::File::options", reason = "Only change and run may write files" },
+  { path = "std::net::ToSocketAddrs::to_socket_addrs", reason = "Layerglass doesn't use the network. The user's tool connects to the model" },
+]
+disallowed-types = [
+  { path = "std::fs::OpenOptions", reason = "Only change and run may write files" },
+  { path = "std::process::Command", reason = "Only run may start programs" },
+  { path = "std::net::TcpStream", reason = "Layerglass doesn't use the network" },
+  { path = "std::net::TcpListener", reason = "Layerglass doesn't use the network" },
+  { path = "std::net::UdpSocket", reason = "Layerglass doesn't use the network" },
+]

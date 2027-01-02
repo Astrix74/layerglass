@@ -1,0 +1,229 @@
+{
+  "checked": "2026-12-26",
+  "lang": { "en": "en", "zh": "zh" },
+  "kinds": [
+    {
+      "kind": "codexInstructions",
+      "name": { "en": "AGENTS.md", "zh": "AGENTS.md" },
+      "docs": "https://moonshotai.github.io/kimi-code/{lang}/customization/agents.html",
+      "facts": [
+        {
+          "en": "Kimi reads personal instructions from ~/.kimi-code/AGENTS.md by default and project instructions from .kimi-code/AGENTS.md or AGENTS.md.",
+          "zh": "Kimi 默认从 ~/.kimi-code/AGENTS.md 读取个人指令，项目指令可以写在 .kimi-code/AGENTS.md 或 AGENTS.md 里。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/agents.html#instruction-files",
+          "zhAnchor": "指令文件",
+          "source": { "words": 50, "digest": "31f612a5c626" }
+        },
+        {
+          "en": "Organization instructions take priority and a resumed session keeps the version it started with.",
+          "zh": "组织指令优先于个人和项目指令，恢复会话时仍沿用会话开始时的版本。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/agents.html#instruction-files",
+          "zhAnchor": "指令文件",
+          "source": { "words": 24, "digest": "55705009caa1" }
+        }
+      ]
+    },
+    {
+      "kind": "skills",
+      "name": { "en": "Agent Skills", "zh": "Agent Skills" },
+      "docs": "https://moonshotai.github.io/kimi-code/{lang}/customization/skills.html",
+      "verify": {
+        "en": "Type /skill: in the Kimi Code prompt to see completions for active external skills.",
+        "zh": "在 Kimi Code 输入框中键入 /skill:，查看补全列表中已激活的外部技能。",
+        "link": "https://moonshotai.github.io/kimi-code/{lang}/reference/slash-commands.html#skill-dynamic-commands",
+        "zhAnchor": "skill-动态命令",
+        "source": { "words": 17, "digest": "e37554e6177b" }
+      },
+      "facts": [
+        {
+          "en": "Kimi looks for project skills in .kimi-code/skills/ and .agents/skills/ at the repository root.",
+          "zh": "Kimi 在仓库根目录的 .kimi-code/skills/ 和 .agents/skills/ 里查找项目技能。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/skills.html#skill-locations",
+          "zhAnchor": "skill-存放位置",
+          "source": { "words": 20, "digest": "21e5a6fc181d" }
+        },
+        {
+          "en": "For the same skill name, project definitions take priority over personal ones, followed by extra directories and built-ins.",
+          "zh": "技能同名时，项目技能优先于个人技能，其次是附加目录里的技能和内置技能。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/skills.html#skill-locations",
+          "zhAnchor": "skill-存放位置",
+          "source": { "words": 21, "digest": "5ff96c3c5527" }
+        },
+        {
+          "en": "To disable a skill, set enabled to false in the matching skills.config entry in config.toml.",
+          "zh": "在 config.toml 的 skills.config 里按名称或绝对路径找到技能，把 enabled 设为 false 就能停用它。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/skills.html#disabling-a-skill",
+          "zhAnchor": "禁用-skill",
+          "source": { "words": 77, "digest": "422c14ff1936" }
+        }
+      ]
+    },
+    {
+      "kind": "mcp",
+      "name": { "en": "MCP", "zh": "MCP" },
+      "docs": "https://moonshotai.github.io/kimi-code/{lang}/customization/mcp.html",
+      "verify": {
+        "en": "Run /mcp in a Kimi Code session to see each MCP server’s connection status and whether it needs authorization.",
+        "zh": "在 Kimi Code 会话中输入 /mcp，查看每个服务器的连接状态和授权情况。",
+        "link": "https://moonshotai.github.io/kimi-code/{lang}/reference/slash-commands.html#information-status",
+        "zhAnchor": "信息与状态",
+        "source": { "words": 19, "digest": "07658af4d15c" }
+      },
+      "facts": [
+        {
+          "en": "Kimi reads personal servers from ~/.kimi-code/mcp.json unless KIMI_CODE_HOME moves the directory.",
+          "zh": "个人服务器默认写在 ~/.kimi-code/mcp.json，设置 KIMI_CODE_HOME 后改从指定目录读取。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/mcp.html#configuration",
+          "zhAnchor": "配置",
+          "source": { "words": 13, "digest": "7336aba8ac20" }
+        },
+        {
+          "en": "With the default trust check, project servers stay off until you trust the workspace.",
+          "zh": "默认开启信任检查，信任工作区后才会启用项目服务器。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/mcp.html#workspace-trust",
+          "zhAnchor": "工作区信任",
+          "source": { "words": 16, "digest": "e989a234f17c" }
+        },
+        {
+          "en": "A same-name project entry can change which tools are available while reusing the personal connection.",
+          "zh": "项目里的同名服务器可以沿用个人连接，只调整可用工具。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/mcp.html#configuration",
+          "zhAnchor": "配置",
+          "source": { "words": 67, "digest": "8e18eda29078" }
+        }
+      ]
+    },
+    {
+      "kind": "subagents",
+      "name": { "en": "Agents and Subagents", "zh": "Agent 与 subagent" },
+      "docs": "https://moonshotai.github.io/kimi-code/{lang}/customization/agents.html",
+      "verify": {
+        "en": "Start a session with kimi --agent <name> to select a main agent. An unknown name produces a list of available agents.",
+        "zh": "用 kimi --agent <name> 启动会话并选择主代理。名称不存在时，错误提示会列出可用的代理。",
+        "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/agents.html#selecting-the-main-agent",
+        "zhAnchor": "%E9%80%89%E6%8B%A9-main-agent",
+        "source": { "words": 38, "digest": "d4e14fbb7171" }
+      },
+      "facts": [
+        {
+          "en": "Kimi looks for project agents in .kimi-code/agents/ and .agents/agents/ under the repository root.",
+          "zh": "Kimi 在仓库根目录的 .kimi-code/agents/ 和 .agents/agents/ 里查找项目代理。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/agents.html#agent-locations",
+          "zhAnchor": "agent-目录",
+          "source": { "words": 20, "digest": "5345ddba499a" }
+        },
+        {
+          "en": "For agents with the same name, project files take priority over extra directories, which in turn take priority over personal files.",
+          "zh": "代理同名时，项目里的文件优先于附加目录里的文件，附加目录又优先于个人目录。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/agents.html#agent-locations",
+          "zhAnchor": "agent-目录",
+          "source": { "words": 45, "digest": "5a15bbad430f" }
+        },
+        {
+          "en": "A file found in an agent directory needs override: true in its header to replace a built-in agent.",
+          "zh": "代理目录里的文件要在文件头写明 override: true 才能取代同名内置代理。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/agents.html#agent-locations",
+          "zhAnchor": "agent-目录",
+          "source": { "words": 56, "digest": "ec1a5f305a0d" }
+        }
+      ]
+    },
+    {
+      "kind": "hooks",
+      "name": { "en": "Hooks", "zh": "Hooks" },
+      "docs": "https://moonshotai.github.io/kimi-code/{lang}/customization/hooks.html",
+      "verify": {
+        "en": "While the CLI is idle, use /update-config and ask it to explain the hooks in config.toml without editing the file. This built-in skill can also change settings.",
+        "zh": "在 CLI 空闲时输入 /update-config，请它只解释 config.toml 中的钩子，不改文件。这项内置技能也能修改配置。",
+        "link": "https://moonshotai.github.io/kimi-code/{lang}/reference/slash-commands.html#built-in-skill-commands",
+        "zhAnchor": "%E5%86%85%E7%BD%AE-skill-%E5%91%BD%E4%BB%A4",
+        "source": { "words": 18, "digest": "54762c2fab72" }
+      },
+      "facts": [
+        {
+          "en": "Kimi reads hook rules from your config.toml and local plugins and skips project hook files.",
+          "zh": "Kimi 从个人的 config.toml 和本地插件读取钩子，项目里的钩子文件不会生效。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/hooks.html#configuration",
+          "zhAnchor": "配置",
+          "source": { "words": 35, "digest": "75d8b2dd2dd8" }
+        },
+        {
+          "en": "Hooks matching the same event run in parallel, with identical commands run just once.",
+          "zh": "匹配同一事件的钩子并行运行，完全相同的命令只执行一次。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/hooks.html#configuration",
+          "zhAnchor": "配置",
+          "source": { "words": 22, "digest": "0738b68e0449" }
+        },
+        {
+          "en": "With file watching on, saving changes to the hooks in config.toml updates open sessions.",
+          "zh": "开启文件监听后，保存 config.toml 里的钩子改动就会更新当前会话。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/hooks.html#configuration",
+          "zhAnchor": "配置",
+          "source": { "words": 28, "digest": "be56504e51d8" }
+        }
+      ]
+    },
+    {
+      "kind": "plugins",
+      "name": { "en": "Plugins", "zh": "Plugins" },
+      "docs": "https://moonshotai.github.io/kimi-code/{lang}/customization/plugins.html",
+      "verify": {
+        "en": "Run /plugins list in Kimi Code to see installed plugins.",
+        "zh": "在 Kimi Code 会话中输入 /plugins list，查看已安装的插件。",
+        "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/plugins.html#installation-and-management",
+        "zhAnchor": "安装与管理",
+        "source": { "words": 8, "digest": "0d3f1b42b739" }
+      },
+      "facts": [
+        {
+          "en": "Plugins installed for your account are available across projects.",
+          "zh": "个人安装的插件在各个项目里都可以用。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/plugins.html#notes",
+          "zhAnchor": "注意事项",
+          "source": { "words": 18, "digest": "2f02ae71db79" }
+        },
+        {
+          "en": "Kimi reads kimi.plugin.json first and falls back to .kimi-plugin/plugin.json if it is missing.",
+          "zh": "Kimi 先读插件目录里的 kimi.plugin.json，找不到再读 .kimi-plugin/plugin.json。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/customization/plugins.html#plugin-manifest",
+          "source": { "words": 9, "digest": "54455f4878ff" }
+        },
+        {
+          "en": "A managed plugin takes priority over a personal plugin with the same ID and cannot be switched off.",
+          "zh": "管理员提供的插件优先于同编号的个人插件，用户不能停用它。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/configuration/config-files.html#managed-files",
+          "zhAnchor": "受管文件",
+          "source": { "words": 22, "digest": "c1960bb81ef6" }
+        }
+      ]
+    },
+    {
+      "kind": "settings",
+      "name": { "en": "Configuration files", "zh": "配置文件" },
+      "docs": "https://moonshotai.github.io/kimi-code/{lang}/configuration/config-files.html",
+      "verify": {
+        "en": "Run /status in Kimi Code to check the model and permission mode in use for the current session.",
+        "zh": "在 Kimi Code 会话中输入 /status，查看当前使用的模型和权限模式。",
+        "link": "https://moonshotai.github.io/kimi-code/{lang}/reference/slash-commands.html#information-status",
+        "zhAnchor": "信息与状态",
+        "source": { "words": 21, "digest": "8d289f712487" }
+      },
+      "facts": [
+        {
+          "en": "In ~/.kimi-code/, config.toml controls how Kimi runs and tui.toml stores terminal preferences.",
+          "zh": "在 ~/.kimi-code/ 里，config.toml 保存运行设置，tui.toml 保存终端界面偏好。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/configuration/config-files.html#configuration-files",
+          "zhAnchor": "配置文件",
+          "source": { "words": 27, "digest": "f0a93599f61c" }
+        },
+        {
+          "en": "Managed values take priority over personal settings, with config.d fragments merged in filename order after the managed config.toml.",
+          "zh": "管理员设置优先于个人设置，管理员目录里先读 config.toml，再按文件名顺序合并 config.d 里的片段。",
+          "link": "https://moonshotai.github.io/kimi-code/{lang}/configuration/config-files.html#managed-files",
+          "zhAnchor": "受管文件",
+          "source": { "words": 29, "digest": "2ee72722f41e" }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3719 @@
+{
+  "context": {
+    "alternate": {
+      "files": [
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f73>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/.agents/skills/lint/SKILL.md",
+          "real": "<o2>",
+          "revision": "<r3>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 5,
+          "error": null,
+          "id": "<f74>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": "~/.gemini/guide.md",
+          "name": "GEMINI.md",
+          "origin": "disk",
+          "path": "~/.gemini/GEMINI.md",
+          "real": "<o5>",
+          "revision": "<r6>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 91,
+          "error": null,
+          "id": "<f75>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "settings.json",
+          "origin": "disk",
+          "path": "~/.gemini/antigravity-cli/settings.json",
+          "real": "<o8>",
+          "revision": "<r9>",
+          "role": null,
+          "secrets": 1,
+          "state": "text"
+        },
+        {
+          "bytes": 39,
+          "error": null,
+          "id": "<f76>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "config.json",
+          "origin": "disk",
+          "path": "~/.gemini/config/config.json",
+          "real": "<o11>",
+          "revision": "<r12>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 0,
+          "error": null,
+          "id": "<f77>",
+          "lang": "json",
+          "lines": 0,
+          "linkTo": null,
+          "name": "hooks.json",
+          "origin": "disk",
+          "path": "~/.gemini/config/hooks.json",
+          "real": "<f77>",
+          "revision": "<r14>",
+          "role": null,
+          "secrets": 0,
+          "state": "unreadable"
+        },
+        {
+          "bytes": 85,
+          "error": null,
+          "id": "<f78>",
+          "lang": "jsonc",
+          "lines": 1,
+          "linkTo": null,
+          "name": "mcp_config.json",
+          "origin": "disk",
+          "path": "~/.gemini/config/mcp_config.json",
+          "real": "<o16>",
+          "revision": "<r17>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 34,
+          "error": null,
+          "id": "<f79>",
+          "lang": "jsonc",
+          "lines": 1,
+          "linkTo": null,
+          "name": "plugin.json",
+          "origin": "disk",
+          "path": "~/.gemini/config/plugins/notes/plugin.json",
+          "real": "<o19>",
+          "revision": "<r20>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f80>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/.gemini/config/plugins/notes/skills/lint/SKILL.md",
+          "real": "<o22>",
+          "revision": "<r23>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 43,
+          "error": null,
+          "id": "<f81>",
+          "lang": "jsonc",
+          "lines": 1,
+          "linkTo": null,
+          "name": "mcp_config.json",
+          "origin": "disk",
+          "path": "~/repo/.agents/mcp_config.json",
+          "real": "<o25>",
+          "revision": "<r26>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 1,
+          "error": {
+            "code": "expectedKey",
+            "column": 2,
+            "line": 1
+          },
+          "id": "<f82>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "rules.json",
+          "origin": "disk",
+          "path": "~/repo/.agents/rules.json",
+          "real": "<o28>",
+          "revision": "<r29>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 29,
+          "error": null,
+          "id": "<f83>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "skills.json",
+          "origin": "disk",
+          "path": "~/repo/.agents/skills.json",
+          "real": "<o31>",
+          "revision": "<r32>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f84>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/repo/.agents/skills/lint/SKILL.md",
+          "real": "<o34>",
+          "revision": "<r35>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 7,
+          "error": null,
+          "id": "<f36>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/repo/AGENTS.md",
+          "real": "<o37>",
+          "revision": "<r38>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 7,
+          "error": null,
+          "id": "<f85>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/repo/AGENTS.md",
+          "real": "<o37>",
+          "revision": "<r38>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f86>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/repo/team/lint/SKILL.md",
+          "real": "<o41>",
+          "revision": "<r42>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        }
+      ],
+      "folderLinks": [],
+      "registeredFolders": [],
+      "tools": [
+        {
+          "id": "claudeCode",
+          "setups": [
+            {
+              "files": [],
+              "global": "~/.claude.json",
+              "home": "~/.claude",
+              "how": {
+                "k": "default"
+              },
+              "id": "<s43>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "claudeMd",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "outputStyles",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "skills",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codeIntelligence",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "mcp",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "subagents",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "workflows",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "messaging",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "hooks",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "plugins",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "settings",
+                  "items": [],
+                  "unread": []
+                }
+              ],
+              "login": {
+                "k": "missing"
+              },
+              "projects": [
+                {
+                  "files": [
+                    {
+                      "file": "<f36>",
+                      "idle": false,
+                      "kinds": [
+                        "claudeMd"
+                      ],
+                      "linked": false
+                    }
+                  ],
+                  "gone": false,
+                  "id": "<p44>",
+                  "inherited": [],
+                  "kinds": [
+                    {
+                      "files": [],
+                      "id": "claudeMd",
+                      "items": [
+                        {
+                          "detail": {
+                            "depth": 0,
+                            "hint": null,
+                            "k": "memory",
+                            "off": null,
+                            "onDemand": false,
+                            "parent": null,
+                            "paths": [],
+                            "uses": []
+                          },
+                          "file": "<f36>",
+                          "group": "claudeMd",
+                          "id": "<i45>",
+                          "lines": null,
+                          "name": "AGENTS.md",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    }
+                  ],
+                  "lastUsed": null,
+                  "name": "repo",
+                  "path": "~/repo",
+                  "pluginSwitches": [],
+                  "preview": true,
+                  "restated": [],
+                  "settings": {
+                    "apart": [],
+                    "count": 0,
+                    "layered": [],
+                    "merged": [],
+                    "notCounted": [],
+                    "unresolved": []
+                  },
+                  "trust": null,
+                  "used": false
+                }
+              ],
+              "provider": null,
+              "providerIssue": "noRecord"
+            }
+          ],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "codex",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "openCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "zCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "kimiCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "openClaw",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "antigravityCli",
+          "setups": [
+            {
+              "files": [
+                {
+                  "file": "<f75>",
+                  "idle": false,
+                  "kinds": [
+                    "settings"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f74>",
+                  "idle": false,
+                  "kinds": [
+                    "codexInstructions"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f76>",
+                  "idle": false,
+                  "kinds": [
+                    "settings"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f79>",
+                  "idle": true,
+                  "kinds": [
+                    "plugins"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f77>",
+                  "idle": false,
+                  "kinds": [
+                    "hooks"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f78>",
+                  "idle": false,
+                  "kinds": [
+                    "mcp"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f73>",
+                  "idle": false,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f80>",
+                  "idle": true,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                }
+              ],
+              "global": "~/.gemini/antigravity-cli",
+              "home": "~/.gemini/antigravity-cli",
+              "how": {
+                "k": "default"
+              },
+              "id": "<s46>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "codexInstructions",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Rules",
+                        "description": null,
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.gemini"
+                        },
+                        "k": "declaration",
+                        "link": "~/.gemini/guide.md",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f74>",
+                      "group": "plain",
+                      "id": "<i87>",
+                      "lines": null,
+                      "name": "GEMINI.md",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "skills",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d88>",
+                          "linkTo": null,
+                          "path": "~/.agents/skills/lint"
+                        },
+                        "description": "check code",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.agents/skills"
+                        },
+                        "invocation": {
+                          "automatic": true,
+                          "command": "/lint",
+                          "fields": [],
+                          "manual": true
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Compatibility",
+                        "state": "Selected",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f73>",
+                      "group": "plain",
+                      "id": "<i89>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d90>",
+                          "linkTo": null,
+                          "path": "~/.gemini/config/plugins/notes/skills/lint"
+                        },
+                        "description": "check code",
+                        "fields": [
+                          {
+                            "ignored": null,
+                            "name": "name",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "lint",
+                              "written": {
+                                "file": "<f80>",
+                                "lines": {
+                                  "from": 2,
+                                  "to": 2
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.gemini/config/plugins/notes/skills"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Switched off",
+                        "relations": [
+                          {
+                            "file": "<f79>",
+                            "item": null,
+                            "kind": "Switched off by"
+                          },
+                          {
+                            "file": "<f79>",
+                            "item": null,
+                            "kind": "Imported by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Disabled",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f80>",
+                      "group": "plain",
+                      "id": "<i91>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "notes:lint",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "mcp",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": "check",
+                          "defaultTransport": true,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": "stdio",
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f78>",
+                      "group": "plain",
+                      "id": "<i92>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": "check",
+                          "defaultTransport": true,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": "stdio",
+                          "url": null
+                        },
+                        "description": null,
+                        "fields": [
+                          {
+                            "ignored": null,
+                            "name": "disabled",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "literal",
+                              "text": "true",
+                              "written": {
+                                "file": "<f78>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Disabled",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f78>",
+                      "group": "plain",
+                      "id": "<i93>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "off",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "subagents",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "workflows",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "hooks",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Hooks",
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": "brokenLink",
+                        "reason": "Incomplete source",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Unconfirmed",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f77>",
+                      "group": "plain",
+                      "id": "<i94>",
+                      "lines": null,
+                      "name": "hooks.json",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": [
+                    "<f77>"
+                  ]
+                },
+                {
+                  "files": [],
+                  "id": "plugins",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Plugins",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d95>",
+                          "linkTo": null,
+                          "path": "~/.gemini/config/plugins/notes"
+                        },
+                        "description": null,
+                        "fields": [
+                          {
+                            "ignored": null,
+                            "name": "version",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "1.0.0",
+                              "written": {
+                                "file": "<f79>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          }
+                        ],
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.gemini/config/plugins"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "plugin",
+                        "problem": null,
+                        "reason": "Switched off",
+                        "relations": [
+                          {
+                            "file": "<f76>",
+                            "item": null,
+                            "kind": "Switched off by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Disabled",
+                        "tool": "antigravityCli",
+                        "value": "1.0.0"
+                      },
+                      "file": "<f79>",
+                      "group": "plain",
+                      "id": "<i96>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "notes",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "settings",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": "hooks",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "agents",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "map",
+                            "text": "",
+                            "written": {
+                              "file": "<f75>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Not read",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Disabled",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f75>",
+                      "group": "plain",
+                      "id": "<i97>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "hooks",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": null,
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": null,
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": 0,
+                            "shape": "string",
+                            "text": "••••••••",
+                            "written": {
+                              "file": "<f75>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Loading not checked",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Declared",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f75>",
+                      "group": "plain",
+                      "id": "<i98>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "token",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": "trustedWorkspaces",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "permissions",
+                          "value": {
+                            "count": 1,
+                            "entries": [
+                              {
+                                "count": 0,
+                                "depth": 0,
+                                "id": "<v99>",
+                                "name": null,
+                                "secret": null,
+                                "shape": "string",
+                                "text": "~/repo",
+                                "written": {
+                                  "file": "<f75>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            ],
+                            "secret": null,
+                            "shape": "list",
+                            "text": "",
+                            "written": {
+                              "file": "<f75>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f75>",
+                      "group": "plain",
+                      "id": "<i100>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "trustedWorkspaces",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": "verbosity",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "appearance",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "low",
+                            "written": {
+                              "file": "<f75>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f75>",
+                      "group": "plain",
+                      "id": "<i101>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "verbosity",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": null,
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": null,
+                          "value": {
+                            "count": 1,
+                            "entries": [
+                              {
+                                "count": 1,
+                                "depth": 0,
+                                "id": "<v102>",
+                                "name": "notes",
+                                "secret": null,
+                                "shape": "map",
+                                "text": "",
+                                "written": {
+                                  "file": "<f76>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              },
+                              {
+                                "count": 0,
+                                "depth": 1,
+                                "id": "<v103>",
+                                "name": "enabled",
+                                "secret": null,
+                                "shape": "literal",
+                                "text": "false",
+                                "written": {
+                                  "file": "<f76>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            ],
+                            "secret": null,
+                            "shape": "map",
+                            "text": "",
+                            "written": {
+                              "file": "<f76>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f76>",
+                      "group": "plain",
+                      "id": "<i104>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "plugins",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                }
+              ],
+              "projects": [
+                {
+                  "files": [
+                    {
+                      "file": "<f85>",
+                      "idle": false,
+                      "kinds": [
+                        "codexInstructions"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f84>",
+                      "idle": false,
+                      "kinds": [
+                        "skills"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f82>",
+                      "idle": false,
+                      "kinds": [
+                        "codexInstructions"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f83>",
+                      "idle": false,
+                      "kinds": [
+                        "skills"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f81>",
+                      "idle": false,
+                      "kinds": [
+                        "mcp"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f86>",
+                      "idle": true,
+                      "kinds": [
+                        "skills"
+                      ],
+                      "linked": false
+                    }
+                  ],
+                  "gone": false,
+                  "id": "<p44>",
+                  "inherited": [
+                    "<i87>",
+                    "<i89>",
+                    "<i91>",
+                    "<i92>",
+                    "<i93>",
+                    "<i94>",
+                    "<i96>",
+                    "<i97>",
+                    "<i98>",
+                    "<i100>",
+                    "<i101>",
+                    "<i104>"
+                  ],
+                  "kinds": [
+                    {
+                      "files": [],
+                      "id": "codexInstructions",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "Rules",
+                            "description": null,
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/repo"
+                            },
+                            "k": "declaration",
+                            "link": null,
+                            "problem": null,
+                            "reason": "Declared here",
+                            "relations": [],
+                            "scope": "Project",
+                            "state": "Selected",
+                            "tool": "antigravityCli",
+                            "value": null
+                          },
+                          "file": "<f85>",
+                          "group": "plain",
+                          "id": "<i105>",
+                          "lines": null,
+                          "name": "AGENTS.md",
+                          "plugin": null,
+                          "source": "project"
+                        },
+                        {
+                          "detail": {
+                            "category": "Rules",
+                            "description": null,
+                            "folder": null,
+                            "k": "declaration",
+                            "link": null,
+                            "problem": null,
+                            "reason": "Malformed file",
+                            "relations": [],
+                            "scope": "Project",
+                            "state": "Unconfirmed",
+                            "tool": "antigravityCli",
+                            "value": null
+                          },
+                          "file": "<f82>",
+                          "group": "plain",
+                          "id": "<i106>",
+                          "lines": null,
+                          "name": "rules.json",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "skills",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "Skills",
+                            "contents": {
+                              "cut": true,
+                              "entries": [],
+                              "files": 0,
+                              "id": "<d107>",
+                              "linkTo": null,
+                              "path": "~/repo/.agents/skills/lint"
+                            },
+                            "description": "check code",
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/repo/.agents/skills"
+                            },
+                            "invocation": {
+                              "automatic": true,
+                              "command": "/lint",
+                              "fields": [],
+                              "manual": true
+                            },
+                            "k": "declaration",
+                            "link": null,
+                            "owner": "skill",
+                            "problem": null,
+                            "reason": "Declared here",
+                            "relations": [
+                              {
+                                "file": "<f73>",
+                                "item": "<i89>",
+                                "kind": "Overrides"
+                              },
+                              {
+                                "file": "<f86>",
+                                "item": "<i108>",
+                                "kind": "Overrides"
+                              }
+                            ],
+                            "scope": "Project",
+                            "state": "Selected",
+                            "tool": "antigravityCli",
+                            "value": null
+                          },
+                          "file": "<f84>",
+                          "group": "plain",
+                          "id": "<i109>",
+                          "lines": {
+                            "from": 2,
+                            "to": 2
+                          },
+                          "name": "lint",
+                          "plugin": null,
+                          "source": "project"
+                        },
+                        {
+                          "detail": {
+                            "category": "Skills",
+                            "description": null,
+                            "fields": [
+                              {
+                                "ignored": null,
+                                "name": "path",
+                                "value": {
+                                  "count": 0,
+                                  "entries": [],
+                                  "secret": null,
+                                  "shape": "string",
+                                  "text": "team",
+                                  "written": {
+                                    "file": "<f83>",
+                                    "lines": {
+                                      "from": 1,
+                                      "to": 1
+                                    }
+                                  }
+                                }
+                              }
+                            ],
+                            "folder": null,
+                            "k": "declaration",
+                            "link": null,
+                            "owner": "skill",
+                            "problem": null,
+                            "reason": "Declared here",
+                            "relations": [],
+                            "scope": "Project",
+                            "state": "Selected",
+                            "tool": "antigravityCli",
+                            "value": "team"
+                          },
+                          "file": "<f83>",
+                          "group": "plain",
+                          "id": "<i110>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "entries",
+                          "plugin": null,
+                          "source": "project"
+                        },
+                        {
+                          "detail": {
+                            "category": "Skills",
+                            "contents": {
+                              "cut": true,
+                              "entries": [],
+                              "files": 0,
+                              "id": "<d111>",
+                              "linkTo": null,
+                              "path": "~/repo/team/lint"
+                            },
+                            "description": "check code",
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/repo/team/lint"
+                            },
+                            "k": "declaration",
+                            "link": null,
+                            "owner": "skill",
+                            "problem": null,
+                            "reason": "Higher priority",
+                            "relations": [
+                              {
+                                "file": "<f84>",
+                                "item": "<i109>",
+                                "kind": "Overridden by"
+                              },
+                              {
+                                "file": "<f83>",
+                                "item": null,
+                                "kind": "Imported by"
+                              }
+                            ],
+                            "scope": "Project",
+                            "state": "Overridden",
+                            "tool": "antigravityCli",
+                            "value": null
+                          },
+                          "file": "<f86>",
+                          "group": "plain",
+                          "id": "<i108>",
+                          "lines": {
+                            "from": 2,
+                            "to": 2
+                          },
+                          "name": "lint",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "mcp",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "MCP",
+                            "content": {
+                              "command": "local",
+                              "defaultTransport": true,
+                              "env": null,
+                              "headers": null,
+                              "k": "server",
+                              "transport": "stdio",
+                              "url": null
+                            },
+                            "description": null,
+                            "folder": null,
+                            "k": "declaration",
+                            "link": null,
+                            "owner": "mcpServer",
+                            "problem": null,
+                            "reason": "Runtime required",
+                            "relations": [
+                              {
+                                "file": "<f78>",
+                                "item": "<i92>",
+                                "kind": "Same name"
+                              }
+                            ],
+                            "scope": "Project",
+                            "state": "Unconfirmed",
+                            "tool": "antigravityCli",
+                            "value": null
+                          },
+                          "file": "<f81>",
+                          "group": "plain",
+                          "id": "<i112>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "lint",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "subagents",
+                      "items": [],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "workflows",
+                      "items": [],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "hooks",
+                      "items": [],
+                      "unread": [
+                        "<f77>"
+                      ]
+                    },
+                    {
+                      "files": [],
+                      "id": "plugins",
+                      "items": [],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "settings",
+                      "items": [],
+                      "unread": []
+                    }
+                  ],
+                  "lastUsed": null,
+                  "name": "repo",
+                  "path": "~/repo",
+                  "pluginSwitches": [],
+                  "preview": true,
+                  "restated": [
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d88>",
+                          "linkTo": null,
+                          "path": "~/.agents/skills/lint"
+                        },
+                        "description": "check code",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.agents/skills"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f84>",
+                            "item": "<i109>",
+                            "kind": "Overridden by"
+                          }
+                        ],
+                        "scope": "Compatibility",
+                        "state": "Overridden",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f73>",
+                      "group": "plain",
+                      "id": "<i89>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": "check",
+                          "defaultTransport": true,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": "stdio",
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Runtime required",
+                        "relations": [
+                          {
+                            "file": "<f81>",
+                            "item": "<i112>",
+                            "kind": "Same name"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Unconfirmed",
+                        "tool": "antigravityCli",
+                        "value": null
+                      },
+                      "file": "<f78>",
+                      "group": "plain",
+                      "id": "<i92>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "settings": {
+                    "apart": [],
+                    "count": 3,
+                    "layered": [
+                      {
+                        "file": "<f76>",
+                        "source": "user"
+                      },
+                      {
+                        "file": "<f75>",
+                        "source": "user"
+                      }
+                    ],
+                    "merged": [
+                      {
+                        "all": [
+                          "<i104>"
+                        ],
+                        "how": "wins",
+                        "key": "plugins",
+                        "value": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 1,
+                              "depth": 0,
+                              "id": "<v102>",
+                              "name": "notes",
+                              "secret": null,
+                              "shape": "map",
+                              "text": "",
+                              "written": {
+                                "file": "<f76>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            },
+                            {
+                              "count": 0,
+                              "depth": 1,
+                              "id": "<v103>",
+                              "name": "enabled",
+                              "secret": null,
+                              "shape": "literal",
+                              "text": "false",
+                              "written": {
+                                "file": "<f76>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "map",
+                          "text": "",
+                          "written": {
+                            "file": "<f76>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        },
+                        "winner": "<i104>"
+                      },
+                      {
+                        "all": [
+                          "<i101>"
+                        ],
+                        "how": "wins",
+                        "key": "verbosity",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "string",
+                          "text": "low",
+                          "written": {
+                            "file": "<f75>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        },
+                        "winner": "<i101>"
+                      },
+                      {
+                        "all": [
+                          "<i100>"
+                        ],
+                        "how": "wins",
+                        "key": "trustedWorkspaces",
+                        "value": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 0,
+                              "depth": 0,
+                              "id": "<v99>",
+                              "name": null,
+                              "secret": null,
+                              "shape": "string",
+                              "text": "~/repo",
+                              "written": {
+                                "file": "<f75>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "list",
+                          "text": "",
+                          "written": {
+                            "file": "<f75>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        },
+                        "winner": "<i100>"
+                      }
+                    ],
+                    "notCounted": [
+                      {
+                        "item": "<i98>",
+                        "reason": {
+                          "k": "rule",
+                          "reason": "Loading not checked",
+                          "state": "Declared"
+                        }
+                      },
+                      {
+                        "item": "<i97>",
+                        "reason": {
+                          "k": "rule",
+                          "reason": "Not read",
+                          "state": "Disabled"
+                        }
+                      }
+                    ],
+                    "unresolved": []
+                  },
+                  "trust": null,
+                  "used": false
+                }
+              ],
+              "provider": null,
+              "providerIssue": null
+            }
+          ],
+          "status": "installed",
+          "version": "2.3.4"
+        }
+      ]
+    },
+    "clients": [
+      [
+        "antigravityCli",
+        "Homebrew",
+        "1.2.3",
+        false,
+        "/opt/homebrew/Cellar/antigravity-cli/1.2.3"
+      ],
+      [
+        "antigravityCli",
+        "Homebrew",
+        "2.3.4",
+        false,
+        "/usr/local/Caskroom/antigravity-cli/2.3.4"
+      ]
+    ],
+    "diagnostics": [
+      {
+        "diagnostics": [],
+        "facts": {
+          "incomplete": [],
+          "order": {
+            "idle": [],
+            "later": [],
+            "now": []
+          },
+          "skills": {}
+        },
+        "setup": "<s43>",
+        "tool": "claudeCode"
+      },
+      {
+        "diagnostics": [
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d113>",
+            "kind": "hooks",
+            "reason": {
+              "k": "reference",
+              "problem": "brokenLink"
+            },
+            "related": [],
+            "source": {
+              "file": "<f13>",
+              "item": null,
+              "lines": null
+            },
+            "state": "unknown"
+          }
+        ],
+        "facts": {
+          "incomplete": [
+            "hooks"
+          ],
+          "order": {
+            "idle": [],
+            "later": [],
+            "now": [
+              {
+                "item": "<i47>",
+                "number": 1
+              }
+            ]
+          },
+          "skills": {
+            "<i49>": "both"
+          }
+        },
+        "setup": "<s46>",
+        "tool": "antigravityCli"
+      }
+    ],
+    "masked": [
+      "~/.gemini/antigravity-cli/settings.json"
+    ],
+    "personal": {
+      "shared": [],
+      "sources": [],
+      "used_by": []
+    },
+    "project": {
+      "shared": [],
+      "sources": [],
+      "used_by": []
+    },
+    "projectDiagnostics": [
+      [
+        "antigravityCli",
+        [
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d114>",
+            "kind": "codexInstructions",
+            "reason": {
+              "error": {
+                "code": "expectedKey",
+                "column": 2,
+                "line": 1
+              },
+              "k": "syntax"
+            },
+            "related": [],
+            "source": {
+              "file": "<f27>",
+              "item": null,
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d113>",
+            "kind": "hooks",
+            "reason": {
+              "k": "reference",
+              "problem": "brokenLink"
+            },
+            "related": [],
+            "source": {
+              "file": "<f13>",
+              "item": null,
+              "lines": null
+            },
+            "state": "unknown"
+          }
+        ]
+      ]
+    ]
+  },
+  "report": {
+    "files": [
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f1>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/.agents/skills/lint/SKILL.md",
+        "real": "<o2>",
+        "revision": "<r3>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 5,
+        "error": null,
+        "id": "<f4>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": "~/.gemini/guide.md",
+        "name": "GEMINI.md",
+        "origin": "disk",
+        "path": "~/.gemini/GEMINI.md",
+        "real": "<o5>",
+        "revision": "<r6>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 91,
+        "error": null,
+        "id": "<f7>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "settings.json",
+        "origin": "disk",
+        "path": "~/.gemini/antigravity-cli/settings.json",
+        "real": "<o8>",
+        "revision": "<r9>",
+        "role": null,
+        "secrets": 1,
+        "state": "text"
+      },
+      {
+        "bytes": 39,
+        "error": null,
+        "id": "<f10>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "config.json",
+        "origin": "disk",
+        "path": "~/.gemini/config/config.json",
+        "real": "<o11>",
+        "revision": "<r12>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 0,
+        "error": null,
+        "id": "<f13>",
+        "lang": "json",
+        "lines": 0,
+        "linkTo": null,
+        "name": "hooks.json",
+        "origin": "disk",
+        "path": "~/.gemini/config/hooks.json",
+        "real": "<f13>",
+        "revision": "<r14>",
+        "role": null,
+        "secrets": 0,
+        "state": "unreadable"
+      },
+      {
+        "bytes": 85,
+        "error": null,
+        "id": "<f15>",
+        "lang": "jsonc",
+        "lines": 1,
+        "linkTo": null,
+        "name": "mcp_config.json",
+        "origin": "disk",
+        "path": "~/.gemini/config/mcp_config.json",
+        "real": "<o16>",
+        "revision": "<r17>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 34,
+        "error": null,
+        "id": "<f18>",
+        "lang": "jsonc",
+        "lines": 1,
+        "linkTo": null,
+        "name": "plugin.json",
+        "origin": "disk",
+        "path": "~/.gemini/config/plugins/notes/plugin.json",
+        "real": "<o19>",
+        "revision": "<r20>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f21>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/.gemini/config/plugins/notes/skills/lint/SKILL.md",
+        "real": "<o22>",
+        "revision": "<r23>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 43,
+        "error": null,
+        "id": "<f24>",
+        "lang": "jsonc",
+        "lines": 1,
+        "linkTo": null,
+        "name": "mcp_config.json",
+        "origin": "disk",
+        "path": "~/repo/.agents/mcp_config.json",
+        "real": "<o25>",
+        "revision": "<r26>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 1,
+        "error": {
+          "code": "expectedKey",
+          "column": 2,
+          "line": 1
+        },
+        "id": "<f27>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "rules.json",
+        "origin": "disk",
+        "path": "~/repo/.agents/rules.json",
+        "real": "<o28>",
+        "revision": "<r29>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 29,
+        "error": null,
+        "id": "<f30>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "skills.json",
+        "origin": "disk",
+        "path": "~/repo/.agents/skills.json",
+        "real": "<o31>",
+        "revision": "<r32>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f33>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/repo/.agents/skills/lint/SKILL.md",
+        "real": "<o34>",
+        "revision": "<r35>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 7,
+        "error": null,
+        "id": "<f36>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/repo/AGENTS.md",
+        "real": "<o37>",
+        "revision": "<r38>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 7,
+        "error": null,
+        "id": "<f39>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/repo/AGENTS.md",
+        "real": "<o37>",
+        "revision": "<r38>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f40>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/repo/team/lint/SKILL.md",
+        "real": "<o41>",
+        "revision": "<r42>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      }
+    ],
+    "folderLinks": [],
+    "registeredFolders": [],
+    "tools": [
+      {
+        "id": "claudeCode",
+        "setups": [
+          {
+            "files": [],
+            "global": "~/.claude.json",
+            "home": "~/.claude",
+            "how": {
+              "k": "default"
+            },
+            "id": "<s43>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "claudeMd",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "outputStyles",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "skills",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codeIntelligence",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "mcp",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "subagents",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "workflows",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "messaging",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "hooks",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "plugins",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "settings",
+                "items": [],
+                "unread": []
+              }
+            ],
+            "login": {
+              "k": "missing"
+            },
+            "projects": [
+              {
+                "files": [
+                  {
+                    "file": "<f36>",
+                    "idle": false,
+                    "kinds": [
+                      "claudeMd"
+                    ],
+                    "linked": false
+                  }
+                ],
+                "gone": false,
+                "id": "<p44>",
+                "inherited": [],
+                "kinds": [
+                  {
+                    "files": [],
+                    "id": "claudeMd",
+                    "items": [
+                      {
+                        "detail": {
+                          "depth": 0,
+                          "hint": null,
+                          "k": "memory",
+                          "off": null,
+                          "onDemand": false,
+                          "parent": null,
+                          "paths": [],
+                          "uses": []
+                        },
+                        "file": "<f36>",
+                        "group": "claudeMd",
+                        "id": "<i45>",
+                        "lines": null,
+                        "name": "AGENTS.md",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  }
+                ],
+                "lastUsed": null,
+                "name": "repo",
+                "path": "~/repo",
+                "pluginSwitches": [],
+                "preview": true,
+                "restated": [],
+                "settings": {
+                  "apart": [],
+                  "count": 0,
+                  "layered": [],
+                  "merged": [],
+                  "notCounted": [],
+                  "unresolved": []
+                },
+                "trust": null,
+                "used": false
+              }
+            ],
+            "provider": null,
+            "providerIssue": "noRecord"
+          }
+        ],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "codex",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "openCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "zCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "kimiCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "openClaw",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "antigravityCli",
+        "setups": [
+          {
+            "files": [
+              {
+                "file": "<f7>",
+                "idle": false,
+                "kinds": [
+                  "settings"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f4>",
+                "idle": false,
+                "kinds": [
+                  "codexInstructions"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f10>",
+                "idle": false,
+                "kinds": [
+                  "settings"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f18>",
+                "idle": true,
+                "kinds": [
+                  "plugins"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f13>",
+                "idle": false,
+                "kinds": [
+                  "hooks"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f15>",
+                "idle": false,
+                "kinds": [
+                  "mcp"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f1>",
+                "idle": false,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f21>",
+                "idle": true,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              }
+            ],
+            "global": "~/.gemini/antigravity-cli",
+            "home": "~/.gemini/antigravity-cli",
+            "how": {
+              "k": "default"
+            },
+            "id": "<s46>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "codexInstructions",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Rules",
+                      "description": null,
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.gemini"
+                      },
+                      "k": "declaration",
+                      "link": "~/.gemini/guide.md",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f4>",
+                    "group": "plain",
+                    "id": "<i47>",
+                    "lines": null,
+                    "name": "GEMINI.md",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "skills",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d48>",
+                        "linkTo": null,
+                        "path": "~/.agents/skills/lint"
+                      },
+                      "description": "check code",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.agents/skills"
+                      },
+                      "invocation": {
+                        "automatic": true,
+                        "command": "/lint",
+                        "fields": [],
+                        "manual": true
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Compatibility",
+                      "state": "Selected",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f1>",
+                    "group": "plain",
+                    "id": "<i49>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d50>",
+                        "linkTo": null,
+                        "path": "~/.gemini/config/plugins/notes/skills/lint"
+                      },
+                      "description": "check code",
+                      "fields": [
+                        {
+                          "ignored": null,
+                          "name": "name",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "lint",
+                            "written": {
+                              "file": "<f21>",
+                              "lines": {
+                                "from": 2,
+                                "to": 2
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.gemini/config/plugins/notes/skills"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Switched off",
+                      "relations": [
+                        {
+                          "file": "<f18>",
+                          "item": null,
+                          "kind": "Switched off by"
+                        },
+                        {
+                          "file": "<f18>",
+                          "item": null,
+                          "kind": "Imported by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Disabled",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f21>",
+                    "group": "plain",
+                    "id": "<i51>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "notes:lint",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "mcp",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": "check",
+                        "defaultTransport": true,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": "stdio",
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f15>",
+                    "group": "plain",
+                    "id": "<i52>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": "check",
+                        "defaultTransport": true,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": "stdio",
+                        "url": null
+                      },
+                      "description": null,
+                      "fields": [
+                        {
+                          "ignored": null,
+                          "name": "disabled",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "literal",
+                            "text": "true",
+                            "written": {
+                              "file": "<f15>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Disabled",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f15>",
+                    "group": "plain",
+                    "id": "<i53>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "off",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "subagents",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "workflows",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "hooks",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Hooks",
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": "brokenLink",
+                      "reason": "Incomplete source",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Unconfirmed",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f13>",
+                    "group": "plain",
+                    "id": "<i54>",
+                    "lines": null,
+                    "name": "hooks.json",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": [
+                  "<f13>"
+                ]
+              },
+              {
+                "files": [],
+                "id": "plugins",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Plugins",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d55>",
+                        "linkTo": null,
+                        "path": "~/.gemini/config/plugins/notes"
+                      },
+                      "description": null,
+                      "fields": [
+                        {
+                          "ignored": null,
+                          "name": "version",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "1.0.0",
+                            "written": {
+                              "file": "<f18>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        }
+                      ],
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.gemini/config/plugins"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "plugin",
+                      "problem": null,
+                      "reason": "Switched off",
+                      "relations": [
+                        {
+                          "file": "<f10>",
+                          "item": null,
+                          "kind": "Switched off by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Disabled",
+                      "tool": "antigravityCli",
+                      "value": "1.0.0"
+                    },
+                    "file": "<f18>",
+                    "group": "plain",
+                    "id": "<i56>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "notes",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "settings",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": "hooks",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "agents",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "map",
+                          "text": "",
+                          "written": {
+                            "file": "<f7>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Not read",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Disabled",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f7>",
+                    "group": "plain",
+                    "id": "<i57>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "hooks",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": null,
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": null,
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": 0,
+                          "shape": "string",
+                          "text": "••••••••",
+                          "written": {
+                            "file": "<f7>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Loading not checked",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Declared",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f7>",
+                    "group": "plain",
+                    "id": "<i58>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "token",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": "trustedWorkspaces",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "permissions",
+                        "value": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 0,
+                              "depth": 0,
+                              "id": "<v59>",
+                              "name": null,
+                              "secret": null,
+                              "shape": "string",
+                              "text": "~/repo",
+                              "written": {
+                                "file": "<f7>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "list",
+                          "text": "",
+                          "written": {
+                            "file": "<f7>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f7>",
+                    "group": "plain",
+                    "id": "<i60>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "trustedWorkspaces",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": "verbosity",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "appearance",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "string",
+                          "text": "low",
+                          "written": {
+                            "file": "<f7>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f7>",
+                    "group": "plain",
+                    "id": "<i61>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "verbosity",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": null,
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": null,
+                        "value": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 1,
+                              "depth": 0,
+                              "id": "<v62>",
+                              "name": "notes",
+                              "secret": null,
+                              "shape": "map",
+                              "text": "",
+                              "written": {
+                                "file": "<f10>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            },
+                            {
+                              "count": 0,
+                              "depth": 1,
+                              "id": "<v63>",
+                              "name": "enabled",
+                              "secret": null,
+                              "shape": "literal",
+                              "text": "false",
+                              "written": {
+                                "file": "<f10>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "map",
+                          "text": "",
+                          "written": {
+                            "file": "<f10>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f10>",
+                    "group": "plain",
+                    "id": "<i64>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "plugins",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              }
+            ],
+            "projects": [
+              {
+                "files": [
+                  {
+                    "file": "<f39>",
+                    "idle": false,
+                    "kinds": [
+                      "codexInstructions"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f33>",
+                    "idle": false,
+                    "kinds": [
+                      "skills"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f27>",
+                    "idle": false,
+                    "kinds": [
+                      "codexInstructions"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f30>",
+                    "idle": false,
+                    "kinds": [
+                      "skills"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f24>",
+                    "idle": false,
+                    "kinds": [
+                      "mcp"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f40>",
+                    "idle": true,
+                    "kinds": [
+                      "skills"
+                    ],
+                    "linked": false
+                  }
+                ],
+                "gone": false,
+                "id": "<p44>",
+                "inherited": [
+                  "<i47>",
+                  "<i49>",
+                  "<i51>",
+                  "<i52>",
+                  "<i53>",
+                  "<i54>",
+                  "<i56>",
+                  "<i57>",
+                  "<i58>",
+                  "<i60>",
+                  "<i61>",
+                  "<i64>"
+                ],
+                "kinds": [
+                  {
+                    "files": [],
+                    "id": "codexInstructions",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "Rules",
+                          "description": null,
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/repo"
+                          },
+                          "k": "declaration",
+                          "link": null,
+                          "problem": null,
+                          "reason": "Declared here",
+                          "relations": [],
+                          "scope": "Project",
+                          "state": "Selected",
+                          "tool": "antigravityCli",
+                          "value": null
+                        },
+                        "file": "<f39>",
+                        "group": "plain",
+                        "id": "<i65>",
+                        "lines": null,
+                        "name": "AGENTS.md",
+                        "plugin": null,
+                        "source": "project"
+                      },
+                      {
+                        "detail": {
+                          "category": "Rules",
+                          "description": null,
+                          "folder": null,
+                          "k": "declaration",
+                          "link": null,
+                          "problem": null,
+                          "reason": "Malformed file",
+                          "relations": [],
+                          "scope": "Project",
+                          "state": "Unconfirmed",
+                          "tool": "antigravityCli",
+                          "value": null
+                        },
+                        "file": "<f27>",
+                        "group": "plain",
+                        "id": "<i66>",
+                        "lines": null,
+                        "name": "rules.json",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "skills",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "Skills",
+                          "contents": {
+                            "cut": true,
+                            "entries": [],
+                            "files": 0,
+                            "id": "<d67>",
+                            "linkTo": null,
+                            "path": "~/repo/.agents/skills/lint"
+                          },
+                          "description": "check code",
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/repo/.agents/skills"
+                          },
+                          "invocation": {
+                            "automatic": true,
+                            "command": "/lint",
+                            "fields": [],
+                            "manual": true
+                          },
+                          "k": "declaration",
+                          "link": null,
+                          "owner": "skill",
+                          "problem": null,
+                          "reason": "Declared here",
+                          "relations": [
+                            {
+                              "file": "<f1>",
+                              "item": "<i49>",
+                              "kind": "Overrides"
+                            },
+                            {
+                              "file": "<f40>",
+                              "item": "<i68>",
+                              "kind": "Overrides"
+                            }
+                          ],
+                          "scope": "Project",
+                          "state": "Selected",
+                          "tool": "antigravityCli",
+                          "value": null
+                        },
+                        "file": "<f33>",
+                        "group": "plain",
+                        "id": "<i69>",
+                        "lines": {
+                          "from": 2,
+                          "to": 2
+                        },
+                        "name": "lint",
+                        "plugin": null,
+                        "source": "project"
+                      },
+                      {
+                        "detail": {
+                          "category": "Skills",
+                          "description": null,
+                          "fields": [
+                            {
+                              "ignored": null,
+                              "name": "path",
+                              "value": {
+                                "count": 0,
+                                "entries": [],
+                                "secret": null,
+                                "shape": "string",
+                                "text": "team",
+                                "written": {
+                                  "file": "<f30>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "folder": null,
+                          "k": "declaration",
+                          "link": null,
+                          "owner": "skill",
+                          "problem": null,
+                          "reason": "Declared here",
+                          "relations": [],
+                          "scope": "Project",
+                          "state": "Selected",
+                          "tool": "antigravityCli",
+                          "value": "team"
+                        },
+                        "file": "<f30>",
+                        "group": "plain",
+                        "id": "<i70>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "entries",
+                        "plugin": null,
+                        "source": "project"
+                      },
+                      {
+                        "detail": {
+                          "category": "Skills",
+                          "contents": {
+                            "cut": true,
+                            "entries": [],
+                            "files": 0,
+                            "id": "<d71>",
+                            "linkTo": null,
+                            "path": "~/repo/team/lint"
+                          },
+                          "description": "check code",
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/repo/team/lint"
+                          },
+                          "k": "declaration",
+                          "link": null,
+                          "owner": "skill",
+                          "problem": null,
+                          "reason": "Higher priority",
+                          "relations": [
+                            {
+                              "file": "<f33>",
+                              "item": "<i69>",
+                              "kind": "Overridden by"
+                            },
+                            {
+                              "file": "<f30>",
+                              "item": null,
+                              "kind": "Imported by"
+                            }
+                          ],
+                          "scope": "Project",
+                          "state": "Overridden",
+                          "tool": "antigravityCli",
+                          "value": null
+                        },
+                        "file": "<f40>",
+                        "group": "plain",
+                        "id": "<i68>",
+                        "lines": {
+                          "from": 2,
+                          "to": 2
+                        },
+                        "name": "lint",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "mcp",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "MCP",
+                          "content": {
+                            "command": "local",
+                            "defaultTransport": true,
+                            "env": null,
+                            "headers": null,
+                            "k": "server",
+                            "transport": "stdio",
+                            "url": null
+                          },
+                          "description": null,
+                          "folder": null,
+                          "k": "declaration",
+                          "link": null,
+                          "owner": "mcpServer",
+                          "problem": null,
+                          "reason": "Runtime required",
+                          "relations": [
+                            {
+                              "file": "<f15>",
+                              "item": "<i52>",
+                              "kind": "Same name"
+                            }
+                          ],
+                          "scope": "Project",
+                          "state": "Unconfirmed",
+                          "tool": "antigravityCli",
+                          "value": null
+                        },
+                        "file": "<f24>",
+                        "group": "plain",
+                        "id": "<i72>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "lint",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "subagents",
+                    "items": [],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "workflows",
+                    "items": [],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "hooks",
+                    "items": [],
+                    "unread": [
+                      "<f13>"
+                    ]
+                  },
+                  {
+                    "files": [],
+                    "id": "plugins",
+                    "items": [],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "settings",
+                    "items": [],
+                    "unread": []
+                  }
+                ],
+                "lastUsed": null,
+                "name": "repo",
+                "path": "~/repo",
+                "pluginSwitches": [],
+                "preview": true,
+                "restated": [
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d48>",
+                        "linkTo": null,
+                        "path": "~/.agents/skills/lint"
+                      },
+                      "description": "check code",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.agents/skills"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f33>",
+                          "item": "<i69>",
+                          "kind": "Overridden by"
+                        }
+                      ],
+                      "scope": "Compatibility",
+                      "state": "Overridden",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f1>",
+                    "group": "plain",
+                    "id": "<i49>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": "check",
+                        "defaultTransport": true,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": "stdio",
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Runtime required",
+                      "relations": [
+                        {
+                          "file": "<f24>",
+                          "item": "<i72>",
+                          "kind": "Same name"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Unconfirmed",
+                      "tool": "antigravityCli",
+                      "value": null
+                    },
+                    "file": "<f15>",
+                    "group": "plain",
+                    "id": "<i52>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "settings": {
+                  "apart": [],
+                  "count": 3,
+                  "layered": [
+                    {
+                      "file": "<f10>",
+                      "source": "user"
+                    },
+                    {
+                      "file": "<f7>",
+                      "source": "user"
+                    }
+                  ],
+                  "merged": [
+                    {
+                      "all": [
+                        "<i64>"
+                      ],
+                      "how": "wins",
+                      "key": "plugins",
+                      "value": {
+                        "count": 1,
+                        "entries": [
+                          {
+                            "count": 1,
+                            "depth": 0,
+                            "id": "<v62>",
+                            "name": "notes",
+                            "secret": null,
+                            "shape": "map",
+                            "text": "",
+                            "written": {
+                              "file": "<f10>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          },
+                          {
+                            "count": 0,
+                            "depth": 1,
+                            "id": "<v63>",
+                            "name": "enabled",
+                            "secret": null,
+                            "shape": "literal",
+                            "text": "false",
+                            "written": {
+                              "file": "<f10>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        ],
+                        "secret": null,
+                        "shape": "map",
+                        "text": "",
+                        "written": {
+                          "file": "<f10>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      },
+                      "winner": "<i64>"
+                    },
+                    {
+                      "all": [
+                        "<i61>"
+                      ],
+                      "how": "wins",
+                      "key": "verbosity",
+                      "value": {
+                        "count": 0,
+                        "entries": [],
+                        "secret": null,
+                        "shape": "string",
+                        "text": "low",
+                        "written": {
+                          "file": "<f7>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      },
+                      "winner": "<i61>"
+                    },
+                    {
+                      "all": [
+                        "<i60>"
+                      ],
+                      "how": "wins",
+                      "key": "trustedWorkspaces",
+                      "value": {
+                        "count": 1,
+                        "entries": [
+                          {
+                            "count": 0,
+                            "depth": 0,
+                            "id": "<v59>",
+                            "name": null,
+                            "secret": null,
+                            "shape": "string",
+                            "text": "~/repo",
+                            "written": {
+                              "file": "<f7>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        ],
+                        "secret": null,
+                        "shape": "list",
+                        "text": "",
+                        "written": {
+                          "file": "<f7>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      },
+                      "winner": "<i60>"
+                    }
+                  ],
+                  "notCounted": [
+                    {
+                      "item": "<i58>",
+                      "reason": {
+                        "k": "rule",
+                        "reason": "Loading not checked",
+                        "state": "Declared"
+                      }
+                    },
+                    {
+                      "item": "<i57>",
+                      "reason": {
+                        "k": "rule",
+                        "reason": "Not read",
+                        "state": "Disabled"
+                      }
+                    }
+                  ],
+                  "unresolved": []
+                },
+                "trust": null,
+                "used": false
+              }
+            ],
+            "provider": null,
+            "providerIssue": null
+          }
+        ],
+        "status": "installed",
+        "version": "1.2.3"
+      }
+    ]
+  }
+}

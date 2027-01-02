@@ -1,0 +1,88 @@
+{
+  "tools": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "verifiedVersion": "2.1.358",
+      "verifiedAt": "2026-12-25",
+      "channel": {
+        "type": "npm",
+        "package": "@anthropic-ai/claude-code"
+      },
+      "evidence": ["docs/tools/claude-code.md"],
+      "notes": "The rules follow the official documentation and changelog. `pnpm check:swift --claude` compares initialization and the hooks declared in fixtures in an isolated environment, most recently with 2.1.358."
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "verifiedVersion": "0.180.0",
+      "verifiedAt": "2026-12-25",
+      "channel": {
+        "type": "npm",
+        "package": "@openai/codex"
+      },
+      "evidence": ["docs/tools/codex.md"],
+      "notes": "The rules follow the official documentation and the source tag rust-v0.180.0. `pnpm check:swift --codex-app` runs in an isolated environment against 0.180.0-alpha.5.1, which ships with the ChatGPT desktop app, and compares the settings from config/read and invalid configuration. `--codex` uses the command line installed with Homebrew."
+    },
+    {
+      "id": "kimi-code",
+      "name": "Kimi Code",
+      "verifiedVersion": "2.11.0",
+      "verifiedAt": "2026-12-26",
+      "channel": {
+        "type": "npm",
+        "package": "@moonshot-ai/kimi-code"
+      },
+      "evidence": ["docs/tools/kimi.md"],
+      "notes": "Based on commit 5ee2c92e37516b7cb4dbc3315d1e6de9959caee2, tagged 2.11.0, apps/kimi-code/package.json and the documentation in the same commit."
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "verifiedVersion": "2.6.7",
+      "verifiedAt": "2026-12-24",
+      "channel": {
+        "type": "npm",
+        "package": "@opencode/cli"
+      },
+      "evidence": ["docs/tools/opencode.md"],
+      "notes": "The official npm package is @opencode/cli. The old package opencode-ai stopped at 1.x, so it doesn't show the latest version. The rules follow the source tag v2.6.7."
+    },
+    {
+      "id": "zcode",
+      "name": "ZCode",
+      "verifiedVersion": "4.2.1",
+      "verifiedAt": "2026-12-26",
+      "channel": {
+        "type": "homebrew-cask",
+        "cask": "zcode"
+      },
+      "evidence": ["docs/tools/zcode.md"],
+      "notes": "The rules follow the public source of 4.2.0 at 82a618d4. There is no public source for 4.2.1. Its documentation and changelog show no change to the rules for configuration files. Homebrew points to the official download and may update a little later."
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "verifiedVersion": "2026.12.21",
+      "verifiedAt": "2026-12-26",
+      "channel": {
+        "type": "npm",
+        "package": "openclaw"
+      },
+      "evidence": ["docs/tools/openclaw.md"],
+      "notes": "The version comes from package.json in source commit 65b513ad, which the rules follow."
+    },
+    {
+      "id": "antigravity",
+      "name": "Antigravity CLI",
+      "verifiedVersion": "1.6.4",
+      "verifiedAt": "2026-12-26",
+      "channel": {
+        "type": "github-releases",
+        "repository": "google-antigravity/antigravity-cli"
+      },
+      "evidence": ["docs/tools/antigravity.md"],
+      "notes": "There is no public source. The rules follow the official documentation, the settings schema and the changelog at commit d7c413c4. The npm packages agy and antigravity are placeholders, so they don't show the latest version."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "checked": "2026-12-26",
+  "topics": [
+    {"id":"tui-appearance","en":"Appearance","zh":"外观"},
+    {"id":"tui-input","en":"Input","zh":"输入"},
+    {"id":"tui-sessions","en":"Session view","zh":"会话显示"},
+    {"id":"tui-alerts","en":"Notifications and updates","zh":"提醒与更新"}
+  ],
+  "keys": [
+    {"key":"theme","topic":"tui-appearance","en":"Terminal color scheme, including custom themes","zh":"终端配色，可指定自定义主题","source":"5b5b433166db"},
+    {"key":"status_line.items","topic":"tui-appearance","en":"Which items appear in the footer and in what order","zh":"底部状态栏显示的内容和排列顺序","source":"a662981355fa"},
+    {"key":"status_line.command","topic":"tui-appearance","en":"Command whose first output line replaces the footer","zh":"用首行输出替换状态栏的命令","source":"e2f480bd2c6c"},
+    {"key":"tui_mode","topic":"tui-appearance","en":"Whether to use scrollback or a fullscreen layout","zh":"终端使用滚动布局还是全屏布局","source":"074c072d6d7a"},
+    {"key":"copy_on_select","topic":"tui-input","en":"Whether fullscreen selections copy automatically","zh":"全屏时选中文字是否立即复制","source":"df97e9f3152d"},
+    {"key":"disable_paste_burst","topic":"tui-input","en":"Whether to turn off rapid paste detection","zh":"是否关闭快速粘贴多行文本的保护","source":"4bc5287ca7b1"},
+    {"key":"editor.command","topic":"tui-input","en":"Editor for long input, blank uses VISUAL or EDITOR","zh":"编辑长输入的命令，留空时使用 VISUAL 或 EDITOR","source":"f46dd9d36e6a"},
+    {"key":"wheel_scroll_lines","topic":"tui-input","en":"Lines per wheel step in fullscreen mode","zh":"全屏时滚轮每次滚动的行数","source":"4c35338748b6"},
+    {"key":"follow_up_behavior","topic":"tui-input","en":"Whether Enter queues input or steers the current turn","zh":"处理任务时回车是排队还是插入当前轮","source":"4560ad59f377"},
+    {"key":"render_latex","topic":"tui-sessions","en":"Whether to render LaTeX formulas using Unicode","zh":"是否将数学公式显示为可读字符","source":"c0c0b628dfe4"},
+    {"key":"markdown.mermaid","topic":"tui-sessions","en":"Whether to draw Mermaid diagrams in the terminal","zh":"是否在终端绘制 Mermaid 图表","source":"e3d1d0883fc4"},
+    {"key":"auto_session_title","topic":"tui-sessions","en":"Generate session titles if the main config allows it","zh":"是否自动起标题，需配置同时允许","source":"49b1bf106852"},
+    {"key":"transcript.tool_call_density","topic":"tui-sessions","en":"How to group and display tool calls in fullscreen mode","zh":"全屏时工具调用的折叠和显示方式","source":"2b7762afe9d2"},
+    {"key":"transcript.thinking","topic":"tui-sessions","en":"Whether to group reasoning in fullscreen mode","zh":"全屏时是否合并思考内容","source":"7a841ec66c97"},
+    {"key":"cache_expiry_hint","topic":"tui-alerts","en":"Whether to warn of cache expiry after a pause","zh":"恢复或闲置后是否提醒缓存可能过期","source":"c15b56c24a3a"},
+    {"key":"notifications.enabled","topic":"tui-alerts","en":"Whether the terminal sends desktop alerts","zh":"是否发送桌面通知","source":"f020eb8f11df"},
+    {"key":"notifications.notification_condition","topic":"tui-alerts","en":"Notify always or only while the terminal lacks focus","zh":"始终通知还是仅在终端失焦后通知","source":"8c1a5d23f290"},
+    {"key":"upgrade.auto_install","topic":"tui-alerts","en":"Whether to install updates automatically","zh":"是否自动安装新版本","source":"47df3710717d"},
+    {"key":"disable_feedback_survey","topic":"tui-alerts","en":"Legacy rating opt-out, now in config.toml","zh":"旧写法，现用 config.toml 的同名键关闭评分提醒","source":"2ead0b03c549"}
+  ]
+}

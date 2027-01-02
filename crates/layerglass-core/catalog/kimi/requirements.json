@@ -1,0 +1,24 @@
+{
+  "checked": "2026-12-26",
+  "topics": [
+    {"id":"policy-models","en":"Allowed models","zh":"可用的模型"},
+    {"id":"policy-permissions","en":"Allowed permission modes","zh":"可用的权限模式"},
+    {"id":"policy-extensions","en":"Hooks, tools, MCP and plugins","zh":"钩子、工具、MCP 与插件"}
+  ],
+  "keys": [
+    {"key":"models.allowed_providers","topic":"policy-models","en":"Provider names or types permitted by policy","zh":"允许使用的服务商名称或类型","source":"57c2568110e4"},
+    {"key":"models.allowed_models","topic":"policy-models","en":"Model aliases or IDs permitted by policy","zh":"允许使用的模型别名或编号","source":"04a66f9f1070"},
+    {"key":"models.denied_models","topic":"policy-models","en":"Models blocked even if also allowed","zh":"禁用的模型，优先于允许名单","source":"bbbc4f364477"},
+    {"key":"permission.allowed_modes","topic":"policy-permissions","en":"Permission modes users may choose, at least one required","zh":"允许选择的权限模式，至少保留一种","source":"3840b3483d40"},
+    {"key":"permission.allow_managed_rules_only","topic":"policy-permissions","en":"Whether only administrator rules can grant approval","zh":"是否只接受管理员的放行规则","source":"457cf62ee675"},
+    {"key":"hooks.allow_managed_only","topic":"policy-extensions","en":"Whether only managed hooks can run","zh":"是否只运行管理员提供的钩子","source":"460685f8c368"},
+    {"key":"hooks.disabled","topic":"policy-extensions","en":"Events suppressed for every hook source","zh":"禁止触发钩子的事件，含管理员钩子","source":"bb719869a9a3"},
+    {"key":"tools.disabled","topic":"policy-extensions","en":"Tools hidden from agents and barred from use","zh":"隐藏并禁止调用的工具","source":"2c598595873e"},
+    {"key":"mcp.allow_managed_only","topic":"policy-extensions","en":"Whether only managed MCP servers can connect","zh":"是否只连接管理员提供的 MCP 服务器","source":"24090af11d1d"},
+    {"key":"mcp.allowed_servers","topic":"policy-extensions","en":"Server names allowed across all sources","zh":"各来源可用的服务器名","source":"7ef64494554f"},
+    {"key":"mcp.denied_servers","topic":"policy-extensions","en":"Servers blocked even if also allowed","zh":"禁用的服务器，优先于允许名单","source":"30d165312a99"},
+    {"key":"plugins.allow_managed_only","topic":"policy-extensions","en":"Whether to load only managed plugins","zh":"是否只加载管理员安装的插件","source":"460ed7d13fdb"},
+    {"key":"plugins.allowed_plugins","topic":"policy-extensions","en":"Plugin IDs allowed across all sources","zh":"允许加载的插件编号","source":"19f90a384463"},
+    {"key":"plugins.denied_plugins","topic":"policy-extensions","en":"Plugins blocked even if also allowed","zh":"禁用的插件，优先于允许名单","source":"a11e73b330f7"}
+  ]
+}

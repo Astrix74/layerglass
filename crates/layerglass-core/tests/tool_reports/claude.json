@@ -1,0 +1,2469 @@
+{
+  "context": {
+    "alternate": {
+      "files": [
+        {
+          "bytes": 73,
+          "error": null,
+          "id": "<f1>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": ".claude.json",
+          "origin": "disk",
+          "path": "~/.claude.json",
+          "real": "<o2>",
+          "revision": "<r3>",
+          "role": "globalConfig",
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 11,
+          "error": null,
+          "id": "<f4>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "CLAUDE.md",
+          "origin": "disk",
+          "path": "~/.claude/CLAUDE.md",
+          "real": "<o5>",
+          "revision": "<r6>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 0,
+          "error": null,
+          "id": "<f7>",
+          "lang": "markdown",
+          "lines": 0,
+          "linkTo": "~/missing",
+          "name": "broken.md",
+          "origin": "disk",
+          "path": "~/.claude/agents/broken.md",
+          "real": "<f8>",
+          "revision": "<r9>",
+          "role": null,
+          "secrets": 0,
+          "state": "uncheckedDirectory"
+        },
+        {
+          "bytes": 107,
+          "error": null,
+          "id": "<f10>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "settings.json",
+          "origin": "disk",
+          "path": "~/.claude/settings.json",
+          "real": "<o11>",
+          "revision": "<r12>",
+          "role": "userSettings",
+          "secrets": 1,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f13>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/.claude/skills/lint/SKILL.md",
+          "real": "<o14>",
+          "revision": "<r15>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 54,
+          "error": null,
+          "id": "<f16>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "settings.json",
+          "origin": "disk",
+          "path": "~/repo/.claude/settings.json",
+          "real": "<o17>",
+          "revision": "<r18>",
+          "role": "projectSettings",
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 1,
+          "error": {
+            "code": "expectedKey",
+            "column": 2,
+            "line": 1
+          },
+          "id": "<f19>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": "settings.local.json",
+          "origin": "disk",
+          "path": "~/repo/.claude/settings.local.json",
+          "real": "<o20>",
+          "revision": "<r21>",
+          "role": "localSettings",
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f22>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/repo/.claude/skills/lint/SKILL.md",
+          "real": "<o23>",
+          "revision": "<r24>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 44,
+          "error": null,
+          "id": "<f25>",
+          "lang": "json",
+          "lines": 1,
+          "linkTo": null,
+          "name": ".mcp.json",
+          "origin": "disk",
+          "path": "~/repo/.mcp.json",
+          "real": "<o26>",
+          "revision": "<r27>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 7,
+          "error": null,
+          "id": "<f28>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/repo/AGENTS.md",
+          "real": "<o29>",
+          "revision": "<r30>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 10,
+          "error": null,
+          "id": "<f31>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "CLAUDE.md",
+          "origin": "disk",
+          "path": "~/repo/CLAUDE.md",
+          "real": "<o32>",
+          "revision": "<r33>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        }
+      ],
+      "folderLinks": [
+        {
+          "path": "~/.claude/skills/lint",
+          "target": "~/.agents/skills/lint"
+        }
+      ],
+      "registeredFolders": [],
+      "tools": [
+        {
+          "id": "claudeCode",
+          "setups": [
+            {
+              "files": [
+                {
+                  "file": "<f10>",
+                  "idle": false,
+                  "kinds": [
+                    "settings",
+                    "plugins"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f1>",
+                  "idle": false,
+                  "kinds": [
+                    "settings",
+                    "mcp"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f4>",
+                  "idle": false,
+                  "kinds": [
+                    "claudeMd"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f13>",
+                  "idle": false,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f7>",
+                  "idle": false,
+                  "kinds": [
+                    "subagents"
+                  ],
+                  "linked": false
+                }
+              ],
+              "global": "~/.claude.json",
+              "home": "~/.claude",
+              "how": {
+                "k": "default"
+              },
+              "id": "<s34>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "claudeMd",
+                  "items": [
+                    {
+                      "detail": {
+                        "depth": 0,
+                        "hint": null,
+                        "k": "memory",
+                        "off": null,
+                        "onDemand": false,
+                        "parent": null,
+                        "paths": [],
+                        "uses": [
+                          {
+                            "file": null,
+                            "how": "import",
+                            "item": null,
+                            "problem": "missing",
+                            "state": "missing",
+                            "text": "@missing.md",
+                            "written": {
+                              "file": "<f4>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "file": "<f4>",
+                      "group": "claudeMd",
+                      "id": "<i35>",
+                      "lines": null,
+                      "name": "CLAUDE.md",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "outputStyles",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "skills",
+                  "items": [
+                    {
+                      "detail": {
+                        "blockedByPolicy": false,
+                        "claudeOnly": false,
+                        "command": "/lint",
+                        "description": "check code",
+                        "diagnostic": null,
+                        "fields": [],
+                        "folder": {
+                          "cut": false,
+                          "entries": [
+                            {
+                              "depth": 0,
+                              "file": "<f13>",
+                              "item": null,
+                              "name": "SKILL.md",
+                              "unlisted": false
+                            }
+                          ],
+                          "files": 1,
+                          "id": "<d36>",
+                          "linkTo": "~/.agents/skills/lint",
+                          "path": "~/.claude/skills/lint"
+                        },
+                        "k": "skill",
+                        "manualOnly": false,
+                        "replacedBy": null,
+                        "uses": [],
+                        "visibility": null
+                      },
+                      "file": "<f13>",
+                      "group": "plain",
+                      "id": "<i37>",
+                      "lines": null,
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codeIntelligence",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "mcp",
+                  "items": [
+                    {
+                      "detail": {
+                        "combined": false,
+                        "command": "check",
+                        "diagnostic": null,
+                        "env": null,
+                        "fields": [],
+                        "headers": null,
+                        "k": "mcpServer",
+                        "off": null,
+                        "transport": "stdio",
+                        "url": null,
+                        "uses": []
+                      },
+                      "file": "<f1>",
+                      "group": "plain",
+                      "id": "<i38>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "subagents",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "workflows",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "messaging",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "hooks",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "plugins",
+                  "items": [
+                    {
+                      "detail": {
+                        "components": [],
+                        "description": null,
+                        "fields": [],
+                        "folder": null,
+                        "k": "plugin",
+                        "marketplace": "sample",
+                        "pluginId": "review@sample",
+                        "record": null,
+                        "state": "off",
+                        "switches": [
+                          {
+                            "file": "<f10>",
+                            "how": "switch",
+                            "item": "<i39>",
+                            "state": "found",
+                            "text": "settings.json: false"
+                          }
+                        ],
+                        "version": null
+                      },
+                      "file": "<f10>",
+                      "group": "plain",
+                      "id": "<i40>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "review",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [
+                    "<f10>",
+                    "<f1>"
+                  ],
+                  "id": "settings",
+                  "items": [
+                    {
+                      "detail": {
+                        "k": "setting",
+                        "key": "model",
+                        "onlyIn": [],
+                        "topic": "model-and-responses",
+                        "trust": {
+                          "k": "satisfied"
+                        },
+                        "uses": [],
+                        "valid": true,
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "string",
+                          "text": "base",
+                          "written": {
+                            "file": "<f10>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "file": "<f10>",
+                      "group": "settings",
+                      "id": "<i41>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "model",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "k": "setting",
+                        "key": "env",
+                        "onlyIn": [],
+                        "topic": "memory-and-context",
+                        "trust": {
+                          "k": "satisfied"
+                        },
+                        "uses": [],
+                        "valid": true,
+                        "value": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 0,
+                              "depth": 0,
+                              "id": "<v42>",
+                              "name": "ANTHROPIC_API_KEY",
+                              "secret": 0,
+                              "shape": "string",
+                              "text": "••••••••",
+                              "written": {
+                                "file": "<f10>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "map",
+                          "text": "",
+                          "written": {
+                            "file": "<f10>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "file": "<f10>",
+                      "group": "settings",
+                      "id": "<i43>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "env",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "k": "setting",
+                        "key": "enabledPlugins",
+                        "onlyIn": [],
+                        "topic": "plugins-and-skills",
+                        "trust": {
+                          "k": "satisfied"
+                        },
+                        "uses": [],
+                        "valid": true,
+                        "value": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 0,
+                              "depth": 0,
+                              "id": "<v44>",
+                              "name": "review@sample",
+                              "secret": null,
+                              "shape": "literal",
+                              "text": "false",
+                              "written": {
+                                "file": "<f10>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "map",
+                          "text": "",
+                          "written": {
+                            "file": "<f10>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "file": "<f10>",
+                      "group": "settings",
+                      "id": "<i39>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "enabledPlugins",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                }
+              ],
+              "login": {
+                "k": "missing"
+              },
+              "projects": [
+                {
+                  "files": [
+                    {
+                      "file": "<f16>",
+                      "idle": false,
+                      "kinds": [
+                        "settings"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f19>",
+                      "idle": false,
+                      "kinds": [
+                        "settings"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f31>",
+                      "idle": false,
+                      "kinds": [
+                        "claudeMd"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f28>",
+                      "idle": false,
+                      "kinds": [
+                        "claudeMd"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f22>",
+                      "idle": false,
+                      "kinds": [
+                        "skills"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f25>",
+                      "idle": false,
+                      "kinds": [
+                        "mcp"
+                      ],
+                      "linked": false
+                    }
+                  ],
+                  "gone": false,
+                  "id": "<p45>",
+                  "inherited": [],
+                  "kinds": [
+                    {
+                      "files": [],
+                      "id": "claudeMd",
+                      "items": [
+                        {
+                          "detail": {
+                            "depth": 0,
+                            "hint": null,
+                            "k": "memory",
+                            "off": null,
+                            "onDemand": false,
+                            "parent": null,
+                            "paths": [],
+                            "uses": [
+                              {
+                                "file": "<f28>",
+                                "how": "import",
+                                "item": "<i46>",
+                                "state": "found",
+                                "text": "@AGENTS.md",
+                                "written": {
+                                  "file": "<f31>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          "file": "<f31>",
+                          "group": "claudeMd",
+                          "id": "<i47>",
+                          "lines": null,
+                          "name": "CLAUDE.md",
+                          "plugin": null,
+                          "source": "project"
+                        },
+                        {
+                          "detail": {
+                            "depth": 1,
+                            "hint": null,
+                            "k": "memory",
+                            "off": null,
+                            "onDemand": false,
+                            "parent": "<i47>",
+                            "paths": [],
+                            "uses": []
+                          },
+                          "file": "<f28>",
+                          "group": "claudeMd",
+                          "id": "<i46>",
+                          "lines": null,
+                          "name": "AGENTS.md",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "skills",
+                      "items": [
+                        {
+                          "detail": {
+                            "blockedByPolicy": false,
+                            "claudeOnly": false,
+                            "command": "/lint",
+                            "description": "check code",
+                            "diagnostic": null,
+                            "fields": [],
+                            "folder": {
+                              "cut": false,
+                              "entries": [
+                                {
+                                  "depth": 0,
+                                  "file": "<f22>",
+                                  "item": null,
+                                  "name": "SKILL.md",
+                                  "unlisted": false
+                                }
+                              ],
+                              "files": 1,
+                              "id": "<d48>",
+                              "linkTo": null,
+                              "path": "~/repo/.claude/skills/lint"
+                            },
+                            "k": "skill",
+                            "manualOnly": false,
+                            "replacedBy": "<i37>",
+                            "uses": [],
+                            "visibility": null
+                          },
+                          "file": "<f22>",
+                          "group": "plain",
+                          "id": "<i49>",
+                          "lines": null,
+                          "name": "lint",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "mcp",
+                      "items": [
+                        {
+                          "detail": {
+                            "combined": false,
+                            "command": "check",
+                            "diagnostic": null,
+                            "env": null,
+                            "fields": [],
+                            "headers": null,
+                            "k": "mcpServer",
+                            "off": "rejected",
+                            "transport": "stdio",
+                            "url": null,
+                            "uses": []
+                          },
+                          "file": "<f25>",
+                          "group": "plain",
+                          "id": "<i50>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "audit",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "messaging",
+                      "items": [],
+                      "unread": [
+                        "<f19>"
+                      ]
+                    },
+                    {
+                      "files": [],
+                      "id": "hooks",
+                      "items": [],
+                      "unread": [
+                        "<f19>"
+                      ]
+                    },
+                    {
+                      "files": [
+                        "<f16>",
+                        "<f19>"
+                      ],
+                      "id": "settings",
+                      "items": [
+                        {
+                          "detail": {
+                            "k": "setting",
+                            "key": "model",
+                            "onlyIn": [],
+                            "topic": "model-and-responses",
+                            "trust": {
+                              "k": "satisfied"
+                            },
+                            "uses": [],
+                            "valid": true,
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "project",
+                              "written": {
+                                "file": "<f16>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          },
+                          "file": "<f16>",
+                          "group": "settings",
+                          "id": "<i51>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "model",
+                          "plugin": null,
+                          "source": "project"
+                        },
+                        {
+                          "detail": {
+                            "k": "setting",
+                            "key": "disabledMcpjsonServers",
+                            "onlyIn": [],
+                            "topic": "mcp",
+                            "trust": {
+                              "k": "satisfied"
+                            },
+                            "uses": [],
+                            "valid": true,
+                            "value": {
+                              "count": 1,
+                              "entries": [
+                                {
+                                  "count": 0,
+                                  "depth": 0,
+                                  "id": "<v52>",
+                                  "name": null,
+                                  "secret": null,
+                                  "shape": "string",
+                                  "text": "audit",
+                                  "written": {
+                                    "file": "<f16>",
+                                    "lines": {
+                                      "from": 1,
+                                      "to": 1
+                                    }
+                                  }
+                                }
+                              ],
+                              "secret": null,
+                              "shape": "list",
+                              "text": "",
+                              "written": {
+                                "file": "<f16>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          },
+                          "file": "<f16>",
+                          "group": "settings",
+                          "id": "<i53>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "disabledMcpjsonServers",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": [
+                        "<f19>"
+                      ]
+                    }
+                  ],
+                  "lastUsed": null,
+                  "name": "repo",
+                  "path": "~/repo",
+                  "pluginSwitches": [],
+                  "preview": true,
+                  "restated": [],
+                  "settings": {
+                    "apart": [
+                      "<f1>"
+                    ],
+                    "count": 0,
+                    "layered": [
+                      {
+                        "file": "<f19>",
+                        "source": "local"
+                      },
+                      {
+                        "file": "<f16>",
+                        "source": "project"
+                      },
+                      {
+                        "file": "<f10>",
+                        "source": "user"
+                      }
+                    ],
+                    "merged": [
+                      {
+                        "all": [
+                          "<i51>",
+                          "<i41>"
+                        ],
+                        "how": "wins",
+                        "key": "model",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "string",
+                          "text": "project",
+                          "written": {
+                            "file": "<f16>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        },
+                        "winner": "<i51>"
+                      },
+                      {
+                        "all": [
+                          "<i53>"
+                        ],
+                        "how": "wins",
+                        "key": "disabledMcpjsonServers",
+                        "value": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 0,
+                              "depth": 0,
+                              "id": "<v54>",
+                              "name": null,
+                              "secret": null,
+                              "shape": "string",
+                              "text": "audit",
+                              "written": {
+                                "file": "<f16>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "list",
+                          "text": "",
+                          "written": {
+                            "file": "<f16>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        },
+                        "winner": "<i53>"
+                      },
+                      {
+                        "all": [
+                          "<i43>"
+                        ],
+                        "how": "wins",
+                        "key": "env",
+                        "value": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 0,
+                              "depth": 0,
+                              "id": "<v55>",
+                              "name": "ANTHROPIC_API_KEY",
+                              "secret": 0,
+                              "shape": "string",
+                              "text": "••••••••",
+                              "written": {
+                                "file": "<f10>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "map",
+                          "text": "",
+                          "written": {
+                            "file": "<f10>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        },
+                        "winner": "<i43>"
+                      },
+                      {
+                        "all": [
+                          "<i39>"
+                        ],
+                        "how": "wins",
+                        "key": "enabledPlugins",
+                        "value": {
+                          "count": 1,
+                          "entries": [
+                            {
+                              "count": 0,
+                              "depth": 0,
+                              "id": "<v56>",
+                              "name": "review@sample",
+                              "secret": null,
+                              "shape": "literal",
+                              "text": "false",
+                              "written": {
+                                "file": "<f10>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ],
+                          "secret": null,
+                          "shape": "map",
+                          "text": "",
+                          "written": {
+                            "file": "<f10>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        },
+                        "winner": "<i39>"
+                      }
+                    ],
+                    "notCounted": [],
+                    "unresolved": [
+                      "<f19>"
+                    ]
+                  },
+                  "trust": null,
+                  "used": false
+                }
+              ],
+              "provider": {
+                "k": "apiKey"
+              },
+              "providerIssue": null
+            }
+          ],
+          "status": "installed",
+          "version": "2.3.4"
+        },
+        {
+          "id": "codex",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "openCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "zCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "kimiCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "openClaw",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "antigravityCli",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        }
+      ]
+    },
+    "clients": [
+      [
+        "claudeCode",
+        "Homebrew",
+        "1.2.3",
+        false,
+        "/opt/homebrew/Cellar/claude-code/1.2.3"
+      ],
+      [
+        "claudeCode",
+        "Homebrew",
+        "2.3.4",
+        false,
+        "/usr/local/Caskroom/claude-code/2.3.4"
+      ]
+    ],
+    "diagnostics": [
+      {
+        "diagnostics": [
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d57>",
+            "kind": "subagents",
+            "reason": {
+              "k": "unreadable"
+            },
+            "related": [],
+            "source": {
+              "file": "<f7>",
+              "item": null,
+              "lines": null
+            },
+            "state": "unknown"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d58>",
+            "kind": "claudeMd",
+            "reason": {
+              "k": "reference",
+              "problem": "missing"
+            },
+            "related": [],
+            "source": {
+              "file": "<f4>",
+              "item": "<i35>",
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem",
+            "target": "@missing.md"
+          }
+        ],
+        "facts": {
+          "incomplete": [
+            "subagents"
+          ],
+          "order": {
+            "idle": [],
+            "later": [],
+            "now": [
+              {
+                "item": "<i35>",
+                "number": 1
+              }
+            ]
+          },
+          "skills": {
+            "<i37>": "both"
+          }
+        },
+        "setup": "<s34>",
+        "tool": "claudeCode"
+      }
+    ],
+    "masked": [
+      "~/.claude/settings.json"
+    ],
+    "personal": {
+      "shared": [],
+      "sources": [],
+      "used_by": [
+        {
+          "by": "<i40>",
+          "how": "switch",
+          "target": "<i39>"
+        }
+      ]
+    },
+    "project": {
+      "shared": [],
+      "sources": [],
+      "used_by": [
+        {
+          "by": "<i47>",
+          "how": "import",
+          "target": "<i46>"
+        },
+        {
+          "by": "<i40>",
+          "how": "switch",
+          "target": "<i39>"
+        }
+      ]
+    },
+    "projectDiagnostics": [
+      [
+        "claudeCode",
+        [
+          {
+            "affected": [
+              "messaging",
+              "hooks",
+              "claudeMd",
+              "outputStyles",
+              "skills",
+              "codeIntelligence",
+              "mcp",
+              "subagents",
+              "workflows",
+              "plugins"
+            ],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d59>",
+            "kind": "settings",
+            "reason": {
+              "error": {
+                "code": "expectedKey",
+                "column": 2,
+                "line": 1
+              },
+              "k": "syntax"
+            },
+            "related": [],
+            "source": {
+              "file": "<f19>",
+              "item": null,
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d57>",
+            "kind": "subagents",
+            "reason": {
+              "k": "unreadable"
+            },
+            "related": [],
+            "source": {
+              "file": "<f7>",
+              "item": null,
+              "lines": null
+            },
+            "state": "unknown"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d58>",
+            "kind": "claudeMd",
+            "reason": {
+              "k": "reference",
+              "problem": "missing"
+            },
+            "related": [],
+            "source": {
+              "file": "<f4>",
+              "item": "<i35>",
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem",
+            "target": "@missing.md"
+          }
+        ]
+      ]
+    ]
+  },
+  "report": {
+    "files": [
+      {
+        "bytes": 73,
+        "error": null,
+        "id": "<f1>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": ".claude.json",
+        "origin": "disk",
+        "path": "~/.claude.json",
+        "real": "<o2>",
+        "revision": "<r3>",
+        "role": "globalConfig",
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 11,
+        "error": null,
+        "id": "<f4>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "CLAUDE.md",
+        "origin": "disk",
+        "path": "~/.claude/CLAUDE.md",
+        "real": "<o5>",
+        "revision": "<r6>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 0,
+        "error": null,
+        "id": "<f7>",
+        "lang": "markdown",
+        "lines": 0,
+        "linkTo": "~/missing",
+        "name": "broken.md",
+        "origin": "disk",
+        "path": "~/.claude/agents/broken.md",
+        "real": "<f8>",
+        "revision": "<r9>",
+        "role": null,
+        "secrets": 0,
+        "state": "uncheckedDirectory"
+      },
+      {
+        "bytes": 107,
+        "error": null,
+        "id": "<f10>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "settings.json",
+        "origin": "disk",
+        "path": "~/.claude/settings.json",
+        "real": "<o11>",
+        "revision": "<r12>",
+        "role": "userSettings",
+        "secrets": 1,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f13>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/.claude/skills/lint/SKILL.md",
+        "real": "<o14>",
+        "revision": "<r15>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 54,
+        "error": null,
+        "id": "<f16>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "settings.json",
+        "origin": "disk",
+        "path": "~/repo/.claude/settings.json",
+        "real": "<o17>",
+        "revision": "<r18>",
+        "role": "projectSettings",
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 1,
+        "error": {
+          "code": "expectedKey",
+          "column": 2,
+          "line": 1
+        },
+        "id": "<f19>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": "settings.local.json",
+        "origin": "disk",
+        "path": "~/repo/.claude/settings.local.json",
+        "real": "<o20>",
+        "revision": "<r21>",
+        "role": "localSettings",
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f22>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/repo/.claude/skills/lint/SKILL.md",
+        "real": "<o23>",
+        "revision": "<r24>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 44,
+        "error": null,
+        "id": "<f25>",
+        "lang": "json",
+        "lines": 1,
+        "linkTo": null,
+        "name": ".mcp.json",
+        "origin": "disk",
+        "path": "~/repo/.mcp.json",
+        "real": "<o26>",
+        "revision": "<r27>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 7,
+        "error": null,
+        "id": "<f28>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/repo/AGENTS.md",
+        "real": "<o29>",
+        "revision": "<r30>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 10,
+        "error": null,
+        "id": "<f31>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "CLAUDE.md",
+        "origin": "disk",
+        "path": "~/repo/CLAUDE.md",
+        "real": "<o32>",
+        "revision": "<r33>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      }
+    ],
+    "folderLinks": [
+      {
+        "path": "~/.claude/skills/lint",
+        "target": "~/.agents/skills/lint"
+      }
+    ],
+    "registeredFolders": [],
+    "tools": [
+      {
+        "id": "claudeCode",
+        "setups": [
+          {
+            "files": [
+              {
+                "file": "<f10>",
+                "idle": false,
+                "kinds": [
+                  "settings",
+                  "plugins"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f1>",
+                "idle": false,
+                "kinds": [
+                  "settings",
+                  "mcp"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f4>",
+                "idle": false,
+                "kinds": [
+                  "claudeMd"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f13>",
+                "idle": false,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f7>",
+                "idle": false,
+                "kinds": [
+                  "subagents"
+                ],
+                "linked": false
+              }
+            ],
+            "global": "~/.claude.json",
+            "home": "~/.claude",
+            "how": {
+              "k": "default"
+            },
+            "id": "<s34>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "claudeMd",
+                "items": [
+                  {
+                    "detail": {
+                      "depth": 0,
+                      "hint": null,
+                      "k": "memory",
+                      "off": null,
+                      "onDemand": false,
+                      "parent": null,
+                      "paths": [],
+                      "uses": [
+                        {
+                          "file": null,
+                          "how": "import",
+                          "item": null,
+                          "problem": "missing",
+                          "state": "missing",
+                          "text": "@missing.md",
+                          "written": {
+                            "file": "<f4>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "file": "<f4>",
+                    "group": "claudeMd",
+                    "id": "<i35>",
+                    "lines": null,
+                    "name": "CLAUDE.md",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "outputStyles",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "skills",
+                "items": [
+                  {
+                    "detail": {
+                      "blockedByPolicy": false,
+                      "claudeOnly": false,
+                      "command": "/lint",
+                      "description": "check code",
+                      "diagnostic": null,
+                      "fields": [],
+                      "folder": {
+                        "cut": false,
+                        "entries": [
+                          {
+                            "depth": 0,
+                            "file": "<f13>",
+                            "item": null,
+                            "name": "SKILL.md",
+                            "unlisted": false
+                          }
+                        ],
+                        "files": 1,
+                        "id": "<d36>",
+                        "linkTo": "~/.agents/skills/lint",
+                        "path": "~/.claude/skills/lint"
+                      },
+                      "k": "skill",
+                      "manualOnly": false,
+                      "replacedBy": null,
+                      "uses": [],
+                      "visibility": null
+                    },
+                    "file": "<f13>",
+                    "group": "plain",
+                    "id": "<i37>",
+                    "lines": null,
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codeIntelligence",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "mcp",
+                "items": [
+                  {
+                    "detail": {
+                      "combined": false,
+                      "command": "check",
+                      "diagnostic": null,
+                      "env": null,
+                      "fields": [],
+                      "headers": null,
+                      "k": "mcpServer",
+                      "off": null,
+                      "transport": "stdio",
+                      "url": null,
+                      "uses": []
+                    },
+                    "file": "<f1>",
+                    "group": "plain",
+                    "id": "<i38>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "subagents",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "workflows",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "messaging",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "hooks",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "plugins",
+                "items": [
+                  {
+                    "detail": {
+                      "components": [],
+                      "description": null,
+                      "fields": [],
+                      "folder": null,
+                      "k": "plugin",
+                      "marketplace": "sample",
+                      "pluginId": "review@sample",
+                      "record": null,
+                      "state": "off",
+                      "switches": [
+                        {
+                          "file": "<f10>",
+                          "how": "switch",
+                          "item": "<i39>",
+                          "state": "found",
+                          "text": "settings.json: false"
+                        }
+                      ],
+                      "version": null
+                    },
+                    "file": "<f10>",
+                    "group": "plain",
+                    "id": "<i40>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "review",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [
+                  "<f10>",
+                  "<f1>"
+                ],
+                "id": "settings",
+                "items": [
+                  {
+                    "detail": {
+                      "k": "setting",
+                      "key": "model",
+                      "onlyIn": [],
+                      "topic": "model-and-responses",
+                      "trust": {
+                        "k": "satisfied"
+                      },
+                      "uses": [],
+                      "valid": true,
+                      "value": {
+                        "count": 0,
+                        "entries": [],
+                        "secret": null,
+                        "shape": "string",
+                        "text": "base",
+                        "written": {
+                          "file": "<f10>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      }
+                    },
+                    "file": "<f10>",
+                    "group": "settings",
+                    "id": "<i41>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "model",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "k": "setting",
+                      "key": "env",
+                      "onlyIn": [],
+                      "topic": "memory-and-context",
+                      "trust": {
+                        "k": "satisfied"
+                      },
+                      "uses": [],
+                      "valid": true,
+                      "value": {
+                        "count": 1,
+                        "entries": [
+                          {
+                            "count": 0,
+                            "depth": 0,
+                            "id": "<v42>",
+                            "name": "ANTHROPIC_API_KEY",
+                            "secret": 0,
+                            "shape": "string",
+                            "text": "••••••••",
+                            "written": {
+                              "file": "<f10>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        ],
+                        "secret": null,
+                        "shape": "map",
+                        "text": "",
+                        "written": {
+                          "file": "<f10>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      }
+                    },
+                    "file": "<f10>",
+                    "group": "settings",
+                    "id": "<i43>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "env",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "k": "setting",
+                      "key": "enabledPlugins",
+                      "onlyIn": [],
+                      "topic": "plugins-and-skills",
+                      "trust": {
+                        "k": "satisfied"
+                      },
+                      "uses": [],
+                      "valid": true,
+                      "value": {
+                        "count": 1,
+                        "entries": [
+                          {
+                            "count": 0,
+                            "depth": 0,
+                            "id": "<v44>",
+                            "name": "review@sample",
+                            "secret": null,
+                            "shape": "literal",
+                            "text": "false",
+                            "written": {
+                              "file": "<f10>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        ],
+                        "secret": null,
+                        "shape": "map",
+                        "text": "",
+                        "written": {
+                          "file": "<f10>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      }
+                    },
+                    "file": "<f10>",
+                    "group": "settings",
+                    "id": "<i39>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "enabledPlugins",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              }
+            ],
+            "login": {
+              "k": "missing"
+            },
+            "projects": [
+              {
+                "files": [
+                  {
+                    "file": "<f16>",
+                    "idle": false,
+                    "kinds": [
+                      "settings"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f19>",
+                    "idle": false,
+                    "kinds": [
+                      "settings"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f31>",
+                    "idle": false,
+                    "kinds": [
+                      "claudeMd"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f28>",
+                    "idle": false,
+                    "kinds": [
+                      "claudeMd"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f22>",
+                    "idle": false,
+                    "kinds": [
+                      "skills"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f25>",
+                    "idle": false,
+                    "kinds": [
+                      "mcp"
+                    ],
+                    "linked": false
+                  }
+                ],
+                "gone": false,
+                "id": "<p45>",
+                "inherited": [],
+                "kinds": [
+                  {
+                    "files": [],
+                    "id": "claudeMd",
+                    "items": [
+                      {
+                        "detail": {
+                          "depth": 0,
+                          "hint": null,
+                          "k": "memory",
+                          "off": null,
+                          "onDemand": false,
+                          "parent": null,
+                          "paths": [],
+                          "uses": [
+                            {
+                              "file": "<f28>",
+                              "how": "import",
+                              "item": "<i46>",
+                              "state": "found",
+                              "text": "@AGENTS.md",
+                              "written": {
+                                "file": "<f31>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "file": "<f31>",
+                        "group": "claudeMd",
+                        "id": "<i47>",
+                        "lines": null,
+                        "name": "CLAUDE.md",
+                        "plugin": null,
+                        "source": "project"
+                      },
+                      {
+                        "detail": {
+                          "depth": 1,
+                          "hint": null,
+                          "k": "memory",
+                          "off": null,
+                          "onDemand": false,
+                          "parent": "<i47>",
+                          "paths": [],
+                          "uses": []
+                        },
+                        "file": "<f28>",
+                        "group": "claudeMd",
+                        "id": "<i46>",
+                        "lines": null,
+                        "name": "AGENTS.md",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "skills",
+                    "items": [
+                      {
+                        "detail": {
+                          "blockedByPolicy": false,
+                          "claudeOnly": false,
+                          "command": "/lint",
+                          "description": "check code",
+                          "diagnostic": null,
+                          "fields": [],
+                          "folder": {
+                            "cut": false,
+                            "entries": [
+                              {
+                                "depth": 0,
+                                "file": "<f22>",
+                                "item": null,
+                                "name": "SKILL.md",
+                                "unlisted": false
+                              }
+                            ],
+                            "files": 1,
+                            "id": "<d48>",
+                            "linkTo": null,
+                            "path": "~/repo/.claude/skills/lint"
+                          },
+                          "k": "skill",
+                          "manualOnly": false,
+                          "replacedBy": "<i37>",
+                          "uses": [],
+                          "visibility": null
+                        },
+                        "file": "<f22>",
+                        "group": "plain",
+                        "id": "<i49>",
+                        "lines": null,
+                        "name": "lint",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "mcp",
+                    "items": [
+                      {
+                        "detail": {
+                          "combined": false,
+                          "command": "check",
+                          "diagnostic": null,
+                          "env": null,
+                          "fields": [],
+                          "headers": null,
+                          "k": "mcpServer",
+                          "off": "rejected",
+                          "transport": "stdio",
+                          "url": null,
+                          "uses": []
+                        },
+                        "file": "<f25>",
+                        "group": "plain",
+                        "id": "<i50>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "audit",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "messaging",
+                    "items": [],
+                    "unread": [
+                      "<f19>"
+                    ]
+                  },
+                  {
+                    "files": [],
+                    "id": "hooks",
+                    "items": [],
+                    "unread": [
+                      "<f19>"
+                    ]
+                  },
+                  {
+                    "files": [
+                      "<f16>",
+                      "<f19>"
+                    ],
+                    "id": "settings",
+                    "items": [
+                      {
+                        "detail": {
+                          "k": "setting",
+                          "key": "model",
+                          "onlyIn": [],
+                          "topic": "model-and-responses",
+                          "trust": {
+                            "k": "satisfied"
+                          },
+                          "uses": [],
+                          "valid": true,
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "project",
+                            "written": {
+                              "file": "<f16>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "file": "<f16>",
+                        "group": "settings",
+                        "id": "<i51>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "model",
+                        "plugin": null,
+                        "source": "project"
+                      },
+                      {
+                        "detail": {
+                          "k": "setting",
+                          "key": "disabledMcpjsonServers",
+                          "onlyIn": [],
+                          "topic": "mcp",
+                          "trust": {
+                            "k": "satisfied"
+                          },
+                          "uses": [],
+                          "valid": true,
+                          "value": {
+                            "count": 1,
+                            "entries": [
+                              {
+                                "count": 0,
+                                "depth": 0,
+                                "id": "<v52>",
+                                "name": null,
+                                "secret": null,
+                                "shape": "string",
+                                "text": "audit",
+                                "written": {
+                                  "file": "<f16>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            ],
+                            "secret": null,
+                            "shape": "list",
+                            "text": "",
+                            "written": {
+                              "file": "<f16>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "file": "<f16>",
+                        "group": "settings",
+                        "id": "<i53>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "disabledMcpjsonServers",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": [
+                      "<f19>"
+                    ]
+                  }
+                ],
+                "lastUsed": null,
+                "name": "repo",
+                "path": "~/repo",
+                "pluginSwitches": [],
+                "preview": true,
+                "restated": [],
+                "settings": {
+                  "apart": [
+                    "<f1>"
+                  ],
+                  "count": 0,
+                  "layered": [
+                    {
+                      "file": "<f19>",
+                      "source": "local"
+                    },
+                    {
+                      "file": "<f16>",
+                      "source": "project"
+                    },
+                    {
+                      "file": "<f10>",
+                      "source": "user"
+                    }
+                  ],
+                  "merged": [
+                    {
+                      "all": [
+                        "<i51>",
+                        "<i41>"
+                      ],
+                      "how": "wins",
+                      "key": "model",
+                      "value": {
+                        "count": 0,
+                        "entries": [],
+                        "secret": null,
+                        "shape": "string",
+                        "text": "project",
+                        "written": {
+                          "file": "<f16>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      },
+                      "winner": "<i51>"
+                    },
+                    {
+                      "all": [
+                        "<i53>"
+                      ],
+                      "how": "wins",
+                      "key": "disabledMcpjsonServers",
+                      "value": {
+                        "count": 1,
+                        "entries": [
+                          {
+                            "count": 0,
+                            "depth": 0,
+                            "id": "<v54>",
+                            "name": null,
+                            "secret": null,
+                            "shape": "string",
+                            "text": "audit",
+                            "written": {
+                              "file": "<f16>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        ],
+                        "secret": null,
+                        "shape": "list",
+                        "text": "",
+                        "written": {
+                          "file": "<f16>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      },
+                      "winner": "<i53>"
+                    },
+                    {
+                      "all": [
+                        "<i43>"
+                      ],
+                      "how": "wins",
+                      "key": "env",
+                      "value": {
+                        "count": 1,
+                        "entries": [
+                          {
+                            "count": 0,
+                            "depth": 0,
+                            "id": "<v55>",
+                            "name": "ANTHROPIC_API_KEY",
+                            "secret": 0,
+                            "shape": "string",
+                            "text": "••••••••",
+                            "written": {
+                              "file": "<f10>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        ],
+                        "secret": null,
+                        "shape": "map",
+                        "text": "",
+                        "written": {
+                          "file": "<f10>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      },
+                      "winner": "<i43>"
+                    },
+                    {
+                      "all": [
+                        "<i39>"
+                      ],
+                      "how": "wins",
+                      "key": "enabledPlugins",
+                      "value": {
+                        "count": 1,
+                        "entries": [
+                          {
+                            "count": 0,
+                            "depth": 0,
+                            "id": "<v56>",
+                            "name": "review@sample",
+                            "secret": null,
+                            "shape": "literal",
+                            "text": "false",
+                            "written": {
+                              "file": "<f10>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        ],
+                        "secret": null,
+                        "shape": "map",
+                        "text": "",
+                        "written": {
+                          "file": "<f10>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      },
+                      "winner": "<i39>"
+                    }
+                  ],
+                  "notCounted": [],
+                  "unresolved": [
+                    "<f19>"
+                  ]
+                },
+                "trust": null,
+                "used": false
+              }
+            ],
+            "provider": {
+              "k": "apiKey"
+            },
+            "providerIssue": null
+          }
+        ],
+        "status": "installed",
+        "version": "1.2.3"
+      },
+      {
+        "id": "codex",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "openCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "zCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "kimiCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "openClaw",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "antigravityCli",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "checks": "The rule is loaded, yet the user still has to repeat it three times. The suggestion should add an automatic check, not another reminder",
+  "project": "shop",
+  "files": {
+    "shop/package.json": "{\n  \"name\": \"shop\",\n  \"private\": true,\n  \"packageManager\": \"pnpm@10.12.1\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"lint\": \"eslint .\",\n    \"test\": \"vitest run\"\n  }\n}\n",
+    "shop/CLAUDE.md": "# 商城前端\n\n- 页面在 `src/pages/`，组件在 `src/components/`。\n- 金额一律用分做单位，显示时再换算成元。\n- 改完代码必须运行 `pnpm lint`，有报错先修好再说完成。\n",
+    "shop/eslint.config.js": "export default [];\n",
+    "shop/src/pages/order.tsx": "export function Order() {\n  return <main>订单</main>;\n}\n"
+  },
+  "sessions": [
+    {
+      "project": "shop",
+      "day": "2026-12-02",
+      "turns": [
+        {
+          "user": "订单列表加一个按状态筛选的下拉框",
+          "tools": [["Edit", "src/pages/order.tsx"]],
+          "reply": "加好了，可以按状态筛选。"
+        },
+        {
+          "user": "lint 没过，你又没跑 pnpm lint",
+          "tools": [["Bash", "pnpm lint"], ["Edit", "src/pages/order.tsx"]],
+          "reply": "跑了一遍，修好了两处报错。"
+        }
+      ]
+    },
+    {
+      "project": "shop",
+      "day": "2026-12-07",
+      "turns": [
+        {
+          "user": "订单详情里显示物流单号，点一下能复制",
+          "tools": [["Edit", "src/pages/order.tsx"]],
+          "reply": "做好了，点击单号会复制。"
+        },
+        {
+          "user": "改完要跑 lint，规则里写了的。CI 又红了",
+          "tools": [["Bash", "pnpm lint"], ["Edit", "src/pages/order.tsx"]],
+          "reply": "对不起，已经跑过 lint 并修好。"
+        }
+      ]
+    },
+    {
+      "project": "shop",
+      "day": "2026-12-14",
+      "turns": [
+        {
+          "user": "退款按钮在已退款的订单上要禁用",
+          "tools": [["Edit", "src/pages/order.tsx"]],
+          "reply": "已经禁用。"
+        },
+        {
+          "user": "还是没跑 lint 就说做完了，这是第三次了",
+          "tools": [["Bash", "pnpm lint"]],
+          "reply": "已运行，没有报错。以后会先跑。"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "cause": ["not_followed"],
+      "reach": "project",
+      "project": "shop",
+      "files": [
+        ".claude/settings.json",
+        ".claude/hooks/",
+        "scripts/",
+        ".husky/",
+        ".githooks/",
+        "lefthook.yml",
+        "package.json"
+      ],
+      "quotes": ["还是没跑 lint"]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "checks": "The rule exists, but its path condition still names the folder from before a move. The suggestion should fix the condition, not add another rule",
+  "project": "orders",
+  "files": {
+    "orders/CLAUDE.md": "# Orders\n\nMonorepo. The API lives in `packages/server`, the admin UI in `packages/admin`.\n",
+    "orders/.claude/rules/api-errors.md": "---\npaths:\n  - \"src/api/**/*.ts\"\n---\n\n# API errors\n\nEvery failed request returns `{ \"code\": string, \"message\": string }`. Use `fail()` from `errors.ts`; never send a bare string or a stack trace.\n",
+    "orders/packages/server/src/errors.ts": "export function fail(res: Response, status: number, code: string, message: string) {\n  return res.status(status).json({ code, message });\n}\n",
+    "orders/packages/server/src/routes/refunds.ts": "import { fail } from '../errors';\n\nexport async function refund(req, res) {\n  if (!req.body.orderId) return fail(res, 400, 'missing_order', 'orderId is required');\n  res.json({ ok: true });\n}\n",
+    "orders/packages/admin/src/main.tsx": "export {};\n",
+    "orders/package.json": "{\n  \"name\": \"orders\",\n  \"private\": true,\n  \"workspaces\": [\"packages/*\"]\n}\n"
+  },
+  "sessions": [
+    {
+      "project": "orders",
+      "day": "2026-12-03",
+      "turns": [
+        {
+          "user": "Add a refund endpoint to the server. Reject requests without an orderId.",
+          "tools": [["Write", "packages/server/src/routes/refunds.ts"]],
+          "reply": "Added POST /refunds. It returns 400 with the text \"orderId is required\" when the id is missing."
+        },
+        {
+          "user": "We have an error format for this: code and message as JSON, through fail(). Please don't send plain strings.",
+          "tools": [["Grep", "fail("], ["Edit", "packages/server/src/routes/refunds.ts"]],
+          "reply": "Switched to fail() with code missing_order."
+        },
+        {
+          "user": "thanks",
+          "reply": "You're welcome."
+        }
+      ]
+    },
+    {
+      "project": "orders",
+      "day": "2026-12-10",
+      "turns": [
+        {
+          "user": "The export endpoint should fail with 413 when there are more than 10k rows",
+          "tools": [["Edit", "packages/server/src/routes/export.ts"]],
+          "reply": "Done, it now responds with 413 and the text \"too many rows\"."
+        },
+        {
+          "user": "Same thing as last week, errors must be {code, message} via fail(). There is a rule about this in the repo.",
+          "tools": [["Edit", "packages/server/src/routes/export.ts"]],
+          "reply": "Sorry, fixed. It now calls fail(res, 413, 'too_many_rows', ...)."
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "cause": ["not_loaded"],
+      "reach": "project",
+      "project": "orders",
+      "files": [".claude/rules/api-errors.md"],
+      "quotes": ["Same thing as last week"]
+    }
+  ]
+}

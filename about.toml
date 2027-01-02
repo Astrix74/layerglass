@@ -1,0 +1,73 @@
+# The third-party Rust crates in the macOS app with the full text of their licenses. `pnpm licenses:update` generates the list and the About window shows it.
+# When a crate offers several licenses, the first one listed below applies. The accepted licenses match `deny.toml`.
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "ISC",
+    "Zlib",
+    "Unicode-3.0",
+    "MPL-2.0",
+    "CC0-1.0",
+]
+targets = ["aarch64-apple-darwin", "x86_64-apple-darwin"]
+# Crates used only to build or test aren't part of the app.
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+# The crates of this workspace use GPL-3.0-only. See LICENSE.
+private = { ignore = true }
+
+# Neither the package nor the commit it was released from has a license file. This uses the one upstream added later, and generation fails if the checksum differs.
+[objc2.clarify]
+license = "MIT"
+override-git-commit = "ee9a7ada2131f5944b8750428e265c15632f2a19"
+[[objc2.clarify.git]]
+path = "LICENSE-MIT.txt"
+checksum = "f6a2e783669a0dd7a2c3b8a4f76db40ae49033e66e1bdc30f3aa25fe5577b070"
+
+[objc2-core-foundation.clarify]
+license = "MIT"
+override-git-commit = "ee9a7ada2131f5944b8750428e265c15632f2a19"
+[[objc2-core-foundation.clarify.git]]
+path = "LICENSE-MIT.txt"
+checksum = "f6a2e783669a0dd7a2c3b8a4f76db40ae49033e66e1bdc30f3aa25fe5577b070"
+
+[objc2-core-services.clarify]
+license = "MIT"
+override-git-commit = "ee9a7ada2131f5944b8750428e265c15632f2a19"
+[[objc2-core-services.clarify.git]]
+path = "LICENSE-MIT.txt"
+checksum = "f6a2e783669a0dd7a2c3b8a4f76db40ae49033e66e1bdc30f3aa25fe5577b070"
+
+[objc2-encode.clarify]
+license = "MIT"
+override-git-commit = "ee9a7ada2131f5944b8750428e265c15632f2a19"
+[[objc2-encode.clarify.git]]
+path = "LICENSE-MIT.txt"
+checksum = "f6a2e783669a0dd7a2c3b8a4f76db40ae49033e66e1bdc30f3aa25fe5577b070"
+
+[objc2-foundation.clarify]
+license = "MIT"
+override-git-commit = "ee9a7ada2131f5944b8750428e265c15632f2a19"
+[[objc2-foundation.clarify.git]]
+path = "LICENSE-MIT.txt"
+checksum = "f6a2e783669a0dd7a2c3b8a4f76db40ae49033e66e1bdc30f3aa25fe5577b070"
+
+# The copyright notice of bundled code is in a folder of its own and is listed together with the crate's license.
+[faster-hex.clarify]
+license = "MIT"
+[[faster-hex.clarify.files]]
+path = "LICENSE"
+checksum = "822b5f28d3b4165ecb39bfe22a6656cf36b35365236e47f08cc9314e0970cec8"
+[[faster-hex.clarify.files]]
+path = "LICENSE-THIRD-PARTY/Rust Project Developers"
+checksum = "29662666b44dff84977b46e05642cdef910bc3a93a17b5fd86e632bafa59cf21"
+[[faster-hex.clarify.files]]
+path = "LICENSE-THIRD-PARTY/const-hex"
+checksum = "5fe0ae51f9f829563190f43a6ea4dadffa43fd1138c4e4deec3d765346b2ddf3"
+[[faster-hex.clarify.files]]
+path = "LICENSE-THIRD-PARTY/fast-hex"
+checksum = "7c652d12760975f519e979b099e40f9c0868c1139b231e780cea69b2a3fd6656"
+[[faster-hex.clarify.files]]
+path = "LICENSE-THIRD-PARTY/vsimd"
+checksum = "2f733a5088c45054ebcdd54c59d406e095be8fe989d65f4eb696025868f6f3af"

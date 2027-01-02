@@ -1,0 +1,121 @@
+{
+  "review": {
+    "run": {
+      "id": "r",
+      "place": {
+        "tool": "codex",
+        "setup": "demo",
+        "project": null
+      },
+      "started": 10,
+      "sessions": [
+        {
+          "id": "one",
+          "title": "Example",
+          "project": null
+        }
+      ],
+      "automatic": true,
+      "state": "NothingFound"
+    },
+    "window": {
+      "after": 1,
+      "through": 9
+    },
+    "visible": true,
+    "suggestions": [],
+    "coverage": {
+      "one": {
+        "sent": [[0, 0], [3, 5]],
+        "unsent": [[1, 2]],
+        "requested": [],
+        "last_active": 9,
+        "order": 1,
+        "generation": 1,
+        "inputs": 6,
+        "fingerprint": 123
+      }
+    },
+    "retry_of": null
+  },
+  "entry": {
+    "first": "s",
+    "suggestion": {
+      "id": "s",
+      "tool": "codex",
+      "setup": "demo",
+      "title": "Example",
+      "cause": "no_rule",
+      "why": "Reason",
+      "unverified": null,
+      "recommended": "global",
+      "reach": "global",
+      "project": null,
+      "project_files": [],
+      "global_files": [
+        {
+          "path": "rule",
+          "change": "Change"
+        }
+      ],
+      "quotes": [
+        {
+          "session": {
+            "id": "one",
+            "title": "Example",
+            "project": null
+          },
+          "turn": 0,
+          "time": 5,
+          "text": "Example"
+        }
+      ],
+      "changed_before": null,
+      "status": {
+        "Changed": {
+          "note": "Edited",
+          "files": ["rule"],
+          "files_known": true
+        }
+      },
+      "updated": 11,
+      "revision": 1
+    },
+    "visible": true,
+    "project": null,
+    "home": "/demo"
+  },
+  "failure": {
+    "Failed": {
+      "reason": "Interrupted",
+      "detail": "",
+      "files": [],
+      "files_known": true
+    }
+  },
+  "difference": {
+    "path": "rule",
+    "diff": "Example",
+    "added": 1,
+    "removed": 0,
+    "undo": "Ready",
+    "before": "Missing",
+    "ours": true
+  },
+  "place": {
+    "tool": "codex",
+    "setup": "demo",
+    "project": null
+  },
+  "schedule": {
+    "hour": 8,
+    "weekday": null
+  },
+  "folders": [
+    {
+      "path": "/demo/rules",
+      "device": 1,
+      "inode": 2
+    }
+  ]
+}

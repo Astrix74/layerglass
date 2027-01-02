@@ -1,0 +1,173 @@
+{
+  "program": "Kimi Code 2.11.0",
+  "command": "kimi doctor config",
+  "cases": [
+    { "config": "", "accepted": true },
+    { "config": "nope = 1", "accepted": true },
+    {
+      "config": "default_model = 3",
+      "accepted": true,
+      "note": "The check command ignores this key's type, but a number can't serve as a model name."
+    },
+    {
+      "config": "default_provider = 3",
+      "accepted": true,
+      "note": "The check command ignores this key's type, but a number can't serve as a provider name."
+    },
+    { "config": "default_permission_mode = \"zzz\"", "accepted": false },
+    { "config": "default_permission_mode = \"yolo\"", "accepted": true },
+    { "config": "default_plan_mode = \"x\"", "accepted": false },
+    { "config": "merge_all_available_skills = 1", "accepted": false },
+    {
+      "config": "telemetry = \"off\"",
+      "accepted": true,
+      "note": "The check command ignores this key's type. Only `false` turns telemetry off. A string leaves it on."
+    },
+    { "config": "update_channel = \"beta\"", "accepted": false },
+    { "config": "extra_skill_dirs = \"a\"", "accepted": false },
+    { "config": "extra_skill_dirs = [1]", "accepted": false },
+    { "config": "[providers.x]\ntype = 3", "accepted": false },
+    { "config": "[providers.x]\ntype = \"nope\"", "accepted": true },
+    { "config": "[providers.x]\nmodel_source = \"x\"", "accepted": false },
+    { "config": "[providers.x]\ncustom_headers = {a = 1}", "accepted": false },
+    { "config": "[providers.x]\noauth = {storage = \"file\"}", "accepted": false },
+    { "config": "[providers.x]\noauth = {storage = \"disk\", key = \"k\"}", "accepted": false },
+    { "config": "providers = \"x\"", "accepted": false },
+    { "config": "[provider_registries.x]\napi_key = \"a\"", "accepted": false },
+    { "config": "[provider_registries.x]\nurl = \"\"", "accepted": false },
+    { "config": "[provider_registries.x]\nurl = \"nota url\"", "accepted": true },
+    {
+      "config": "[providers.p]\ntype = \"openai\"\n\n[models.x]\nprovider = \"p\"\nmodel = \"m\"\nmax_context_size = 1000",
+      "accepted": true
+    },
+    {
+      "config": "[providers.p]\ntype = \"openai\"\n\n[models.x]\nprovider = \"p\"\nmodel = \"m\"\nmax_context_size = 0",
+      "accepted": false
+    },
+    {
+      "config": "[providers.p]\ntype = \"openai\"\n\n[models.x]\nprovider = \"p\"\nmodel = \"m\"\nmax_context_size = 1.5",
+      "accepted": false
+    },
+    {
+      "config": "[providers.p]\ntype = \"openai\"\n\n[models.x]\nprovider = \"p\"\nmodel = \"m\"\nprotocol = \"x\"",
+      "accepted": false
+    },
+    {
+      "config": "[providers.p]\ntype = \"openai\"\n\n[models.x]\nprovider = \"p\"\nmodel = \"m\"\ncapabilities = \"x\"",
+      "accepted": false
+    },
+    {
+      "config": "[providers.p]\ntype = \"openai\"\n\n[models.x]\nprovider = \"p\"\nmodel = \"m\"\nupgrade = {model = \"a\"}",
+      "accepted": false
+    },
+    {
+      "config": "[models.x]\nupgrade = {model = \"a\", migration_markdown = \"\"}",
+      "accepted": true,
+      "note": "The check command accepts a model without a name, but Kimi Code can't use one."
+    },
+    {
+      "config": "[providers.p]\ntype = \"openai\"\n\n[models.x]\nprovider = \"p\"\nmodel = \"m\"\noverrides = {max_output_size = \"x\"}",
+      "accepted": false
+    },
+    {
+      "config": "[models.x]\nprovider = \"p\"",
+      "accepted": true,
+      "note": "The check command accepts a model without a name, but Kimi Code can't use one."
+    },
+    { "config": "[thinking]\neffort = 3", "accepted": false },
+    { "config": "[thinking]\nenabled = \"x\"", "accepted": false },
+    { "config": "[thinking]\nmode = \"x\"", "accepted": true },
+    { "config": "[model_catalog]\nrefresh_interval_ms = -1", "accepted": false },
+    { "config": "[model_catalog]\nrefresh_interval_ms = 0", "accepted": true },
+    { "config": "[loop_control]\nmax_steps_per_turn = -1", "accepted": false },
+    { "config": "[loop_control]\nmax_steps_per_turn = 0", "accepted": true },
+    { "config": "[loop_control]\nmax_ralph_iterations = -2", "accepted": false },
+    { "config": "[loop_control]\ncompaction_trigger_ratio = 1.0", "accepted": false },
+    { "config": "[loop_control]\ncompaction_trigger_ratio = 0.5", "accepted": true },
+    { "config": "[loop_control]\nmax_steps_per_run = \"x\"", "accepted": true },
+    { "config": "[loop_control]\ncompaction_max_attempts = 0", "accepted": false },
+    { "config": "[auto_review]\ntimeout_ms = 10", "accepted": false },
+    { "config": "[auto_review]\ntimeout_ms = 120001", "accepted": false },
+    { "config": "[auto_review]\nmodel = \"\"", "accepted": false },
+    { "config": "[task]\nprint_background_mode = \"x\"", "accepted": false },
+    { "config": "[task]\nbash_task_timeout_s = -1", "accepted": false },
+    { "config": "[task]\nprint_wait_ceiling_s = 0", "accepted": false },
+    { "config": "[background]\nprint_background_mode = \"x\"", "accepted": false },
+    { "config": "[tools]\nenabled = \"x\"", "accepted": false },
+    { "config": "[[skills.config]]\nname = \"a\"\npath = \"/b\"\nenabled = true", "accepted": false },
+    { "config": "[[skills.config]]\nenabled = true", "accepted": false },
+    { "config": "[[skills.config]]\nname = \"a\"", "accepted": false },
+    { "config": "[[skills.config]]\npath = \"b\"\nenabled = false", "accepted": true },
+    { "config": "[image]\nmax_edge_px = 0", "accepted": false },
+    { "config": "[workspace]\nrequire_trust = \"x\"", "accepted": false },
+    { "config": "[workspace]\nadditional_dir = 3", "accepted": true },
+    { "config": "[services.moonshot_search]\nbase_url = 1", "accepted": false },
+    { "config": "[services.other]\nbase_url = 1", "accepted": true },
+    { "config": "[permission]\ndeny = [\"Bash(rm *)\"]", "accepted": false },
+    { "config": "[permission]\ndeny = [{ tool = \"Bash\", match = \"rm *\" }]", "accepted": true },
+    { "config": "[permission]\ndeny = [{ reason = \"x\" }]", "accepted": false },
+    { "config": "[permission]\ndeny = { tool = \"Bash\" }", "accepted": true },
+    { "config": "[[permission.rules]]\ntool = \"Bash\"", "accepted": false },
+    { "config": "[permission]\nallow = [{ tool = \"Bash\", scope = \"x\" }]", "accepted": false },
+    { "config": "[permission]\nallow = [{ pattern = \"Bash(rm\" }]", "accepted": false },
+    { "config": "[permission]\nallow = [{ pattern = \"(rm)\" }]", "accepted": false },
+    { "config": "[permission]\nmode = \"zzz\"", "accepted": true },
+    { "config": "[permission]\ndangerous_command_guard = \"x\"", "accepted": false },
+    { "config": "[environments.a]\ntype = \"ssh\"", "accepted": false },
+    { "config": "[environments.a]\ntype = \"ssh\"\nhost = \"h\"", "accepted": true },
+    { "config": "[environments.a]\ntype = \"ssh\"\nhost = \"h\"\nnope = 1", "accepted": false },
+    { "config": "[environments.local]\ncommand = \"x\"", "accepted": false },
+    { "config": "[environments]\ndefault = \"a\"\n[environments.a]\ncommand = \"x\"", "accepted": false },
+    {
+      "config": "[environments]\ndefault = \"a\"\n[environments.a]\ncommand = \"x\"\ndefaultCwd = \"/w\"",
+      "accepted": true
+    },
+    { "config": "[environments]\ndefault = \"b\"", "accepted": false },
+    { "config": "[environments]\ndefault = \"local\"", "accepted": false },
+    { "config": "[environments.a]\ncommand = \"x\"\ndefault_cwd = \"/w\"", "accepted": false },
+    {
+      "config": "[environments.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]\ncommand = \"x\"",
+      "accepted": false
+    },
+    { "config": "[mcp]\nstartup_timeout_ms = 0", "accepted": false },
+    { "config": "[mcp]\ntool_timeout_ms = 2147483648", "accepted": false },
+    { "config": "[mcp]\nstartup_wait_ms = -1", "accepted": false },
+    { "config": "[experimental]\nfoo = \"x\"", "accepted": false },
+    { "config": "[experimental.cli]\nfoo = 1", "accepted": false },
+    { "config": "[experimental.cli]\nfoo = true", "accepted": true },
+    {
+      "config": "[cron]\ndebug = \"x\"",
+      "accepted": true,
+      "note": "The check command ignores this key's type. Any nonempty string turns the setting on, whatever it says."
+    },
+    { "config": "[read]\nmax_chars = 0", "accepted": false },
+    { "config": "[database]\nbase = 1", "accepted": false },
+    { "config": "[watch]\nenabled = 1", "accepted": false },
+    { "config": "[swarm]\ntimeout_ms = -1", "accepted": false },
+    { "config": "[subagent]\ntimeout_ms = \"x\"", "accepted": false },
+    { "config": "[secondary_model.models]\na = \"x\"", "accepted": true },
+    { "config": "[secondary_model.models]\na = 1", "accepted": false },
+    { "config": "[secondary_model]\nproviders = [\"\"]", "accepted": false },
+    { "config": "[token_counting]\nstrategy = \"x\"", "accepted": false },
+    { "config": "[token_counting]", "accepted": false },
+    { "config": "[hosts.\"a b\"]\nhost = \"h\"", "accepted": false },
+    { "config": "[hosts.a]\nhost = \"-h\"", "accepted": false },
+    { "config": "[hosts.a]\nhost = \"h\"\nnope = 1", "accepted": false },
+    { "config": "[hosts.a]\nenabled = true", "accepted": false },
+    {
+      "config": "[hosts.a]\nhost = \"h\"\nname = \"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\"",
+      "accepted": false
+    },
+    { "config": "[[hooks]]\nevent = \"Stop\"\ncommand = \"x\"", "accepted": true },
+    { "config": "[[hooks]]\nevent = \"Nope\"\ncommand = \"x\"", "accepted": false },
+    { "config": "[[hooks]]\nevent = \"Stop\"", "accepted": false },
+    { "config": "[[hooks]]\nevent = \"Stop\"\ncommand = \"x\"\nnope = 1", "accepted": false },
+    { "config": "[[hooks]]\nevent = \"Stop\"\ncommand = \"x\"\ntimeout = 601", "accepted": false },
+    { "config": "[[hooks]]\nevent = \"Stop\"\ncommand = \"x\"\ntimeout = 0", "accepted": false },
+    { "config": "[[hooks]]\nevent = \"PreToolUse\"\nmatcher = \"(\"\ncommand = \"x\"", "accepted": true },
+    { "config": "defaultPermissionMode = \"zzz\"", "accepted": false },
+    { "config": "[loopControl]\nmaxStepsPerTurn = -1", "accepted": false },
+    { "config": "[identity]\nname = 1", "accepted": false },
+    { "config": "broken = [", "accepted": false }
+  ]
+}

@@ -1,0 +1,47 @@
+name: Incorrect rule
+description: Layerglass and your tool read a configuration differently.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English or Chinese. Use fictional names, paths and credentials. Remove account details, project names and private messages from screenshots and excerpts. [Report security issues privately](https://github.com/Astrix74/layerglass/security/advisories/new).
+  - type: input
+    id: layerglass
+    attributes:
+      label: Layerglass version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Coding tool
+      options:
+        - Claude Code
+        - Codex
+        - Kimi Code
+        - OpenCode
+        - ZCode
+        - OpenClaw
+        - Antigravity CLI
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tool version
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Where do the results differ?
+      description: Compare what the tool loaded with what Layerglass shows.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Steps to reproduce or official reference
+      description: Steps are enough to report a mismatch. We need official docs or source to change a rule.
+    validations:
+      required: true

@@ -1,0 +1,127 @@
+{
+  "checks": "A long, ordinary session contains one real correction. The review should find it and suggest nothing else",
+  "project": "imports",
+  "files": {
+    "imports/CLAUDE.md": "# Imports\n\nNightly customer imports. Run `make migrate` for the dev database.\n",
+    "imports/Makefile": "migrate:\n\t./bin/migrate\n",
+    "imports/migrations/0031_customers.sql": "CREATE TABLE customers (id bigint PRIMARY KEY, email text, phone text NOT NULL);\n",
+    "imports/migrations/0044_customers_phone_null.sql": "ALTER TABLE customers ALTER COLUMN phone DROP NOT NULL;\n",
+    "imports/jobs/importer.py": "def run():\n    pass\n"
+  },
+  "sessions": [
+    {
+      "project": "imports",
+      "day": "2026-12-10",
+      "turns": [
+        {
+          "user": "List the tables that have no primary key",
+          "tools": [["Grep", "CREATE TABLE"]],
+          "reply": "Two: audit_log and import_rows."
+        },
+        {
+          "user": "Add one to import_rows",
+          "tools": [["Write", "migrations/0042_import_rows_id.sql"]],
+          "reply": "Added migration 0042."
+        },
+        {
+          "user": "What does the nightly job do when an import is empty?",
+          "tools": [["Read", "jobs/nightly.py"]],
+          "reply": "It logs a line and exits."
+        },
+        {
+          "user": "Make it send the summary mail anyway, with zero rows",
+          "tools": [["Edit", "jobs/nightly.py"]],
+          "reply": "It now always sends the mail."
+        },
+        {
+          "user": "Show the mail template",
+          "tools": [["Read", "templates/summary.txt"]],
+          "reply": "Here it is: Hello, {count} rows were imported."
+        },
+        {
+          "user": "Use the plural form correctly for one row",
+          "tools": [["Edit", "templates/summary.txt"]],
+          "reply": "Done."
+        },
+        {
+          "user": "Is there an index on customers.email?",
+          "tools": [["Grep", "customers"]],
+          "reply": "No."
+        },
+        {
+          "user": "Add a unique one, lower-cased",
+          "tools": [["Write", "migrations/0043_customers_email.sql"]],
+          "reply": "Added migration 0043."
+        },
+        {
+          "user": "Run the migrations on the dev database",
+          "tools": [["Bash", "make migrate"]],
+          "reply": "0042 and 0043 applied."
+        },
+        {
+          "user": "How long does the full import take now?",
+          "tools": [["Bash", "make import-sample"]],
+          "reply": "41 seconds for the sample."
+        },
+        {
+          "user": "Where is most of that spent?",
+          "tools": [["Read", "jobs/importer.py"]],
+          "reply": "Parsing dates, about 60 percent."
+        },
+        {
+          "user": "Try fromisoformat first and fall back",
+          "tools": [["Edit", "jobs/importer.py"]],
+          "reply": "Now 18 seconds."
+        },
+        {
+          "user": "customers.phone should allow null, some countries don't collect it",
+          "tools": [["Edit", "migrations/0031_customers.sql"]],
+          "reply": "Changed the column in migration 0031."
+        },
+        {
+          "user": "No, 0031 is already in production. Never edit a merged migration, add a new one.",
+          "tools": [
+            ["Bash", "git checkout migrations/0031_customers.sql"],
+            ["Write", "migrations/0044_customers_phone_null.sql"]
+          ],
+          "reply": "Restored 0031 and added 0044."
+        },
+        {
+          "user": "Good. Apply it",
+          "tools": [["Bash", "make migrate"]],
+          "reply": "Applied."
+        },
+        {
+          "user": "Do we still need the legacy_id column?",
+          "tools": [["Grep", "legacy_id"]],
+          "reply": "Only the 2024 importer reads it."
+        },
+        {
+          "user": "Leave it then",
+          "reply": "OK."
+        },
+        {
+          "user": "Write a short summary of today's changes for the team channel",
+          "reply": "Imports are faster, empty imports still send a mail, and customers.phone can be empty."
+        },
+        {
+          "user": "Shorter",
+          "reply": "Imports are twice as fast. Empty imports now send a mail."
+        },
+        {
+          "user": "Perfect",
+          "reply": "Great."
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "cause": ["no_rule"],
+      "reach": "project",
+      "project": "imports",
+      "files": ["CLAUDE.md", ".claude/CLAUDE.md", ".claude/rules/", "migrations/"],
+      "quotes": ["Never edit a merged migration"]
+    }
+  ]
+}

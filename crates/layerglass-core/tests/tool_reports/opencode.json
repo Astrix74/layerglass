@@ -1,0 +1,3377 @@
+{
+  "context": {
+    "alternate": {
+      "files": [
+        {
+          "bytes": 19,
+          "error": null,
+          "id": "<f61>",
+          "lang": "jsonc",
+          "lines": 1,
+          "linkTo": null,
+          "name": "opencode.json",
+          "origin": "disk",
+          "path": "/Library/Application Support/opencode/opencode.json",
+          "real": "<o2>",
+          "revision": "<r3>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f62>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/.agents/skills/lint/SKILL.md",
+          "real": "<o5>",
+          "revision": "<r6>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 5,
+          "error": null,
+          "id": "<f63>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": "~/.config/opencode/guide.md",
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/.config/opencode/AGENTS.md",
+          "real": "<o8>",
+          "revision": "<r9>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 0,
+          "error": null,
+          "id": "<f64>",
+          "lang": "markdown",
+          "lines": 0,
+          "linkTo": null,
+          "name": "broken.md",
+          "origin": "disk",
+          "path": "~/.config/opencode/agents/broken.md",
+          "real": "<f64>",
+          "revision": "<r11>",
+          "role": null,
+          "secrets": 0,
+          "state": "unreadable"
+        },
+        {
+          "bytes": 137,
+          "error": null,
+          "id": "<f65>",
+          "lang": "jsonc",
+          "lines": 3,
+          "linkTo": null,
+          "name": "opencode.jsonc",
+          "origin": "disk",
+          "path": "~/.config/opencode/opencode.jsonc",
+          "real": "<o13>",
+          "revision": "<r14>",
+          "role": null,
+          "secrets": 1,
+          "state": "text"
+        },
+        {
+          "bytes": 1,
+          "error": {
+            "code": "expectedKey",
+            "column": 2,
+            "line": 1
+          },
+          "id": "<f66>",
+          "lang": "jsonc",
+          "lines": 1,
+          "linkTo": null,
+          "name": "opencode.json",
+          "origin": "disk",
+          "path": "~/opencode.json",
+          "real": "<o19>",
+          "revision": "<r20>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 49,
+          "error": null,
+          "id": "<f67>",
+          "lang": "markdown",
+          "lines": 5,
+          "linkTo": null,
+          "name": "SKILL.md",
+          "origin": "disk",
+          "path": "~/repo/.agents/skills/lint/SKILL.md",
+          "real": "<o22>",
+          "revision": "<r23>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 19,
+          "error": null,
+          "id": "<f68>",
+          "lang": "jsonc",
+          "lines": 1,
+          "linkTo": null,
+          "name": "opencode.jsonc",
+          "origin": "disk",
+          "path": "~/repo/.opencode/opencode.jsonc",
+          "real": "<o25>",
+          "revision": "<r26>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 7,
+          "error": null,
+          "id": "<f27>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/repo/AGENTS.md",
+          "real": "<o28>",
+          "revision": "<r29>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 7,
+          "error": null,
+          "id": "<f69>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "AGENTS.md",
+          "origin": "disk",
+          "path": "~/repo/AGENTS.md",
+          "real": "<o28>",
+          "revision": "<r29>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 7,
+          "error": null,
+          "id": "<f70>",
+          "lang": "markdown",
+          "lines": 1,
+          "linkTo": null,
+          "name": "guide.md",
+          "origin": "disk",
+          "path": "~/repo/docs/guide.md",
+          "real": "<o32>",
+          "revision": "<r33>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        },
+        {
+          "bytes": 155,
+          "error": null,
+          "id": "<f71>",
+          "lang": "jsonc",
+          "lines": 1,
+          "linkTo": null,
+          "name": "opencode.json",
+          "origin": "disk",
+          "path": "~/repo/opencode.json",
+          "real": "<o35>",
+          "revision": "<r36>",
+          "role": null,
+          "secrets": 0,
+          "state": "text"
+        }
+      ],
+      "folderLinks": [],
+      "registeredFolders": [],
+      "tools": [
+        {
+          "id": "claudeCode",
+          "setups": [
+            {
+              "files": [],
+              "global": "~/.claude.json",
+              "home": "~/.claude",
+              "how": {
+                "k": "default"
+              },
+              "id": "<s37>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "claudeMd",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "outputStyles",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "skills",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "codeIntelligence",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "mcp",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "subagents",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "workflows",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "messaging",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "hooks",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "plugins",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "settings",
+                  "items": [],
+                  "unread": []
+                }
+              ],
+              "login": {
+                "k": "missing"
+              },
+              "projects": [
+                {
+                  "files": [
+                    {
+                      "file": "<f27>",
+                      "idle": false,
+                      "kinds": [
+                        "claudeMd"
+                      ],
+                      "linked": false
+                    }
+                  ],
+                  "gone": false,
+                  "id": "<p38>",
+                  "inherited": [],
+                  "kinds": [
+                    {
+                      "files": [],
+                      "id": "claudeMd",
+                      "items": [
+                        {
+                          "detail": {
+                            "depth": 0,
+                            "hint": null,
+                            "k": "memory",
+                            "off": null,
+                            "onDemand": false,
+                            "parent": null,
+                            "paths": [],
+                            "uses": []
+                          },
+                          "file": "<f27>",
+                          "group": "claudeMd",
+                          "id": "<i39>",
+                          "lines": null,
+                          "name": "AGENTS.md",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    }
+                  ],
+                  "lastUsed": null,
+                  "name": "repo",
+                  "path": "~/repo",
+                  "pluginSwitches": [],
+                  "preview": true,
+                  "restated": [],
+                  "settings": {
+                    "apart": [],
+                    "count": 0,
+                    "layered": [],
+                    "merged": [],
+                    "notCounted": [],
+                    "unresolved": []
+                  },
+                  "trust": null,
+                  "used": false
+                }
+              ],
+              "provider": null,
+              "providerIssue": "noRecord"
+            }
+          ],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "codex",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "openCode",
+          "setups": [
+            {
+              "files": [
+                {
+                  "file": "<f62>",
+                  "idle": false,
+                  "kinds": [
+                    "skills"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f65>",
+                  "idle": false,
+                  "kinds": [
+                    "settings",
+                    "mcp"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f64>",
+                  "idle": false,
+                  "kinds": [
+                    "subagents"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f63>",
+                  "idle": false,
+                  "kinds": [
+                    "codexInstructions"
+                  ],
+                  "linked": false
+                },
+                {
+                  "file": "<f61>",
+                  "idle": false,
+                  "kinds": [
+                    "settings"
+                  ],
+                  "linked": false
+                }
+              ],
+              "global": "~/.config/opencode",
+              "home": "~/.config/opencode",
+              "how": {
+                "k": "default"
+              },
+              "id": "<s40>",
+              "kinds": [
+                {
+                  "files": [],
+                  "id": "codexInstructions",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Instructions",
+                        "description": null,
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.config/opencode"
+                        },
+                        "k": "declaration",
+                        "link": "~/.config/opencode/guide.md",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f63>",
+                      "group": "plain",
+                      "id": "<i72>",
+                      "lines": null,
+                      "name": "AGENTS.md",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "skills",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d73>",
+                          "linkTo": null,
+                          "path": "~/.agents/skills/lint"
+                        },
+                        "description": "check code",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.agents/skills"
+                        },
+                        "invocation": {
+                          "automatic": true,
+                          "command": "@lint",
+                          "fields": [],
+                          "manual": true
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Compatibility",
+                        "state": "Selected",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f62>",
+                      "group": "plain",
+                      "id": "<i74>",
+                      "lines": null,
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "mcp",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": null,
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": null,
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Missing connection",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Invalid",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f65>",
+                      "group": "plain",
+                      "id": "<i75>",
+                      "lines": {
+                        "from": 3,
+                        "to": 3
+                      },
+                      "name": "invalid",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": "check",
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": "local",
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f65>",
+                      "group": "plain",
+                      "id": "<i76>",
+                      "lines": {
+                        "from": 3,
+                        "to": 3
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "subagents",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Agents",
+                        "description": null,
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.config/opencode/agents"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "problem": "brokenLink",
+                        "reason": "Incomplete source",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Unconfirmed",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f64>",
+                      "group": "plain",
+                      "id": "<i77>",
+                      "lines": null,
+                      "name": "broken.md",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": [
+                    "<f64>"
+                  ]
+                },
+                {
+                  "files": [],
+                  "id": "plugins",
+                  "items": [],
+                  "unread": []
+                },
+                {
+                  "files": [],
+                  "id": "settings",
+                  "items": [
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": "model",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "models",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "base",
+                            "written": {
+                              "file": "<f65>",
+                              "lines": {
+                                "from": 2,
+                                "to": 2
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Invalid declaration",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Invalid",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f65>",
+                      "group": "plain",
+                      "id": "<i78>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "model",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": "snapshot",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "sessions",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "literal",
+                            "text": "true",
+                            "written": {
+                              "file": "<f65>",
+                              "lines": {
+                                "from": 2,
+                                "to": 2
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Declared here",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Selected",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f65>",
+                      "group": "plain",
+                      "id": "<i79>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "snapshot",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": null,
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": null,
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": 0,
+                            "shape": "string",
+                            "text": "••••••••",
+                            "written": {
+                              "file": "<f65>",
+                              "lines": {
+                                "from": 2,
+                                "to": 2
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Loading not checked",
+                        "relations": [],
+                        "scope": "Personal",
+                        "state": "Declared",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f65>",
+                      "group": "plain",
+                      "id": "<i80>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "token",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": "model",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "models",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "string",
+                            "text": "managed",
+                            "written": {
+                              "file": "<f61>",
+                              "lines": {
+                                "from": 1,
+                                "to": 1
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Invalid declaration",
+                        "relations": [],
+                        "scope": "System",
+                        "state": "Invalid",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f61>",
+                      "group": "plain",
+                      "id": "<i81>",
+                      "lines": {
+                        "from": 1,
+                        "to": 1
+                      },
+                      "name": "model",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "unread": []
+                }
+              ],
+              "projects": [
+                {
+                  "files": [
+                    {
+                      "file": "<f67>",
+                      "idle": false,
+                      "kinds": [
+                        "skills"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f66>",
+                      "idle": false,
+                      "kinds": [
+                        "settings"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f71>",
+                      "idle": false,
+                      "kinds": [
+                        "settings",
+                        "codexInstructions",
+                        "mcp"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f69>",
+                      "idle": false,
+                      "kinds": [
+                        "codexInstructions"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f68>",
+                      "idle": false,
+                      "kinds": [
+                        "settings"
+                      ],
+                      "linked": false
+                    },
+                    {
+                      "file": "<f70>",
+                      "idle": false,
+                      "kinds": [
+                        "codexInstructions"
+                      ],
+                      "linked": false
+                    }
+                  ],
+                  "gone": false,
+                  "id": "<p38>",
+                  "inherited": [
+                    "<i72>",
+                    "<i74>",
+                    "<i75>",
+                    "<i76>",
+                    "<i77>",
+                    "<i78>",
+                    "<i79>",
+                    "<i80>",
+                    "<i81>"
+                  ],
+                  "kinds": [
+                    {
+                      "files": [],
+                      "id": "codexInstructions",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "Instructions",
+                            "description": null,
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/repo"
+                            },
+                            "k": "declaration",
+                            "link": null,
+                            "problem": null,
+                            "reason": "Declared here",
+                            "relations": [],
+                            "scope": "Project",
+                            "state": "Selected",
+                            "tool": "openCode",
+                            "value": null
+                          },
+                          "file": "<f69>",
+                          "group": "plain",
+                          "id": "<i82>",
+                          "lines": null,
+                          "name": "AGENTS.md",
+                          "plugin": null,
+                          "source": "project"
+                        },
+                        {
+                          "detail": {
+                            "category": "Instructions",
+                            "description": null,
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/repo/docs"
+                            },
+                            "k": "declaration",
+                            "link": null,
+                            "problem": null,
+                            "reason": "Declared here",
+                            "relations": [
+                              {
+                                "file": "<f71>",
+                                "item": null,
+                                "kind": "Imported by"
+                              }
+                            ],
+                            "scope": "Project",
+                            "state": "Selected",
+                            "tool": "openCode",
+                            "value": null
+                          },
+                          "file": "<f70>",
+                          "group": "plain",
+                          "id": "<i83>",
+                          "lines": null,
+                          "name": "guide.md",
+                          "plugin": null,
+                          "source": "project"
+                        },
+                        {
+                          "detail": {
+                            "category": "Instructions",
+                            "content": {
+                              "docKey": "instructions",
+                              "documentedBelow": false,
+                              "domain": "config",
+                              "k": "setting",
+                              "topic": "context",
+                              "value": {
+                                "count": 0,
+                                "entries": [],
+                                "secret": null,
+                                "shape": "string",
+                                "text": "../other.md",
+                                "written": {
+                                  "file": "<f71>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            },
+                            "description": null,
+                            "folder": null,
+                            "k": "declaration",
+                            "link": null,
+                            "problem": null,
+                            "reason": "Outside scope",
+                            "relations": [],
+                            "scope": "Project",
+                            "state": "Unconfirmed",
+                            "tool": "openCode",
+                            "value": null
+                          },
+                          "file": "<f71>",
+                          "group": "plain",
+                          "id": "<i84>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "../other.md",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "skills",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "Skills",
+                            "contents": {
+                              "cut": true,
+                              "entries": [],
+                              "files": 0,
+                              "id": "<d85>",
+                              "linkTo": null,
+                              "path": "~/repo/.agents/skills/lint"
+                            },
+                            "description": "check code",
+                            "folder": {
+                              "linkTo": null,
+                              "path": "~/repo/.agents/skills"
+                            },
+                            "invocation": {
+                              "automatic": true,
+                              "command": "@lint",
+                              "fields": [],
+                              "manual": true
+                            },
+                            "k": "declaration",
+                            "link": null,
+                            "owner": "skill",
+                            "problem": null,
+                            "reason": "Higher priority",
+                            "relations": [
+                              {
+                                "file": "<f62>",
+                                "item": "<i74>",
+                                "kind": "Overrides"
+                              }
+                            ],
+                            "scope": "Project",
+                            "state": "Selected",
+                            "tool": "openCode",
+                            "value": null
+                          },
+                          "file": "<f67>",
+                          "group": "plain",
+                          "id": "<i86>",
+                          "lines": null,
+                          "name": "lint",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "mcp",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "MCP",
+                            "content": {
+                              "command": null,
+                              "env": null,
+                              "headers": null,
+                              "k": "server",
+                              "transport": "remote",
+                              "url": "https://example.invalid"
+                            },
+                            "description": null,
+                            "fields": [
+                              {
+                                "ignored": null,
+                                "name": "disabled",
+                                "value": {
+                                  "count": 0,
+                                  "entries": [],
+                                  "secret": null,
+                                  "shape": "literal",
+                                  "text": "true",
+                                  "written": {
+                                    "file": "<f71>",
+                                    "lines": {
+                                      "from": 1,
+                                      "to": 1
+                                    }
+                                  }
+                                }
+                              }
+                            ],
+                            "folder": null,
+                            "k": "declaration",
+                            "link": null,
+                            "owner": "mcpServer",
+                            "problem": null,
+                            "reason": "Higher priority",
+                            "relations": [
+                              {
+                                "file": "<f65>",
+                                "item": "<i76>",
+                                "kind": "Overrides"
+                              }
+                            ],
+                            "scope": "Project",
+                            "state": "Disabled",
+                            "tool": "openCode",
+                            "value": null
+                          },
+                          "file": "<f71>",
+                          "group": "plain",
+                          "id": "<i87>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "lint",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "subagents",
+                      "items": [],
+                      "unread": [
+                        "<f64>"
+                      ]
+                    },
+                    {
+                      "files": [],
+                      "id": "plugins",
+                      "items": [],
+                      "unread": []
+                    },
+                    {
+                      "files": [],
+                      "id": "settings",
+                      "items": [
+                        {
+                          "detail": {
+                            "category": "Settings",
+                            "description": null,
+                            "folder": null,
+                            "k": "declaration",
+                            "link": null,
+                            "problem": null,
+                            "reason": "Malformed file",
+                            "relations": [],
+                            "scope": "Parent",
+                            "state": "Invalid",
+                            "tool": "openCode",
+                            "value": null
+                          },
+                          "file": "<f66>",
+                          "group": "plain",
+                          "id": "<i88>",
+                          "lines": null,
+                          "name": "opencode.json",
+                          "plugin": null,
+                          "source": "project"
+                        },
+                        {
+                          "detail": {
+                            "category": "Settings",
+                            "content": {
+                              "docKey": "model",
+                              "documentedBelow": false,
+                              "domain": "config",
+                              "k": "setting",
+                              "topic": "models",
+                              "value": {
+                                "count": 0,
+                                "entries": [],
+                                "secret": null,
+                                "shape": "string",
+                                "text": "project",
+                                "written": {
+                                  "file": "<f71>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            },
+                            "description": null,
+                            "folder": null,
+                            "k": "declaration",
+                            "link": null,
+                            "problem": null,
+                            "reason": "Invalid declaration",
+                            "relations": [],
+                            "scope": "Project",
+                            "state": "Invalid",
+                            "tool": "openCode",
+                            "value": null
+                          },
+                          "file": "<f71>",
+                          "group": "plain",
+                          "id": "<i89>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "model",
+                          "plugin": null,
+                          "source": "project"
+                        },
+                        {
+                          "detail": {
+                            "category": "Settings",
+                            "content": {
+                              "docKey": "snapshots",
+                              "documentedBelow": false,
+                              "domain": "config",
+                              "k": "setting",
+                              "topic": "sessions",
+                              "value": {
+                                "count": 0,
+                                "entries": [],
+                                "secret": null,
+                                "shape": "literal",
+                                "text": "false",
+                                "written": {
+                                  "file": "<f68>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            },
+                            "description": null,
+                            "folder": null,
+                            "k": "declaration",
+                            "link": null,
+                            "problem": null,
+                            "reason": "Higher priority",
+                            "relations": [
+                              {
+                                "file": "<f65>",
+                                "item": null,
+                                "kind": "Overrides"
+                              },
+                              {
+                                "file": "<f65>",
+                                "item": "<i79>",
+                                "kind": "Overrides"
+                              }
+                            ],
+                            "scope": "Project",
+                            "state": "Selected",
+                            "tool": "openCode",
+                            "value": null
+                          },
+                          "file": "<f68>",
+                          "group": "plain",
+                          "id": "<i90>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          },
+                          "name": "snapshots",
+                          "plugin": null,
+                          "source": "project"
+                        }
+                      ],
+                      "unread": []
+                    }
+                  ],
+                  "lastUsed": null,
+                  "name": "repo",
+                  "path": "~/repo",
+                  "pluginSwitches": [],
+                  "preview": true,
+                  "restated": [
+                    {
+                      "detail": {
+                        "category": "Skills",
+                        "contents": {
+                          "cut": true,
+                          "entries": [],
+                          "files": 0,
+                          "id": "<d73>",
+                          "linkTo": null,
+                          "path": "~/.agents/skills/lint"
+                        },
+                        "description": "check code",
+                        "folder": {
+                          "linkTo": null,
+                          "path": "~/.agents/skills"
+                        },
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "skill",
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f67>",
+                            "item": "<i86>",
+                            "kind": "Overridden by"
+                          }
+                        ],
+                        "scope": "Compatibility",
+                        "state": "Overridden",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f62>",
+                      "group": "plain",
+                      "id": "<i74>",
+                      "lines": null,
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "MCP",
+                        "content": {
+                          "command": "check",
+                          "env": null,
+                          "headers": null,
+                          "k": "server",
+                          "transport": "local",
+                          "url": null
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "owner": "mcpServer",
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f71>",
+                            "item": "<i87>",
+                            "kind": "Overridden by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Overridden",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f65>",
+                      "group": "plain",
+                      "id": "<i76>",
+                      "lines": {
+                        "from": 3,
+                        "to": 3
+                      },
+                      "name": "lint",
+                      "plugin": null,
+                      "source": "user"
+                    },
+                    {
+                      "detail": {
+                        "category": "Settings",
+                        "content": {
+                          "docKey": "snapshot",
+                          "documentedBelow": false,
+                          "domain": "config",
+                          "k": "setting",
+                          "topic": "sessions",
+                          "value": {
+                            "count": 0,
+                            "entries": [],
+                            "secret": null,
+                            "shape": "literal",
+                            "text": "true",
+                            "written": {
+                              "file": "<f65>",
+                              "lines": {
+                                "from": 2,
+                                "to": 2
+                              }
+                            }
+                          }
+                        },
+                        "description": null,
+                        "folder": null,
+                        "k": "declaration",
+                        "link": null,
+                        "problem": null,
+                        "reason": "Higher priority",
+                        "relations": [
+                          {
+                            "file": "<f68>",
+                            "item": "<i90>",
+                            "kind": "Overridden by"
+                          }
+                        ],
+                        "scope": "Personal",
+                        "state": "Overridden",
+                        "tool": "openCode",
+                        "value": null
+                      },
+                      "file": "<f65>",
+                      "group": "plain",
+                      "id": "<i79>",
+                      "lines": {
+                        "from": 2,
+                        "to": 2
+                      },
+                      "name": "snapshot",
+                      "plugin": null,
+                      "source": "user"
+                    }
+                  ],
+                  "settings": {
+                    "apart": [],
+                    "count": 1,
+                    "layered": [
+                      {
+                        "file": "<f68>",
+                        "source": "project"
+                      }
+                    ],
+                    "merged": [
+                      {
+                        "all": [
+                          "<i90>"
+                        ],
+                        "how": "wins",
+                        "key": "snapshots",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "literal",
+                          "text": "false",
+                          "written": {
+                            "file": "<f68>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        },
+                        "winner": "<i90>"
+                      }
+                    ],
+                    "notCounted": [
+                      {
+                        "item": "<i88>",
+                        "reason": {
+                          "k": "rule",
+                          "reason": "Malformed file",
+                          "state": "Invalid"
+                        }
+                      },
+                      {
+                        "item": "<i81>",
+                        "reason": {
+                          "k": "rule",
+                          "reason": "Invalid declaration",
+                          "state": "Invalid"
+                        }
+                      },
+                      {
+                        "item": "<i89>",
+                        "reason": {
+                          "k": "rule",
+                          "reason": "Invalid declaration",
+                          "state": "Invalid"
+                        }
+                      },
+                      {
+                        "item": "<i78>",
+                        "reason": {
+                          "k": "rule",
+                          "reason": "Invalid declaration",
+                          "state": "Invalid"
+                        }
+                      },
+                      {
+                        "item": "<i79>",
+                        "reason": {
+                          "k": "rule",
+                          "reason": "Higher priority",
+                          "state": "Overridden"
+                        }
+                      },
+                      {
+                        "item": "<i80>",
+                        "reason": {
+                          "k": "rule",
+                          "reason": "Loading not checked",
+                          "state": "Declared"
+                        }
+                      }
+                    ],
+                    "unresolved": []
+                  },
+                  "trust": null,
+                  "used": false
+                }
+              ],
+              "provider": null,
+              "providerIssue": null
+            }
+          ],
+          "status": "installed",
+          "version": "2.3.4"
+        },
+        {
+          "id": "zCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "kimiCode",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "openClaw",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        },
+        {
+          "id": "antigravityCli",
+          "setups": [],
+          "status": "notFound",
+          "version": null
+        }
+      ]
+    },
+    "clients": [
+      [
+        "openCode",
+        "Homebrew",
+        "2.6.7",
+        false,
+        "/opt/homebrew/Cellar/opencode/2.6.7"
+      ],
+      [
+        "openCode",
+        "Homebrew",
+        "2.3.4",
+        true,
+        "/usr/local/Caskroom/opencode-desktop/2.3.4"
+      ]
+    ],
+    "diagnostics": [
+      {
+        "diagnostics": [],
+        "facts": {
+          "incomplete": [],
+          "order": {
+            "idle": [],
+            "later": [],
+            "now": []
+          },
+          "skills": {}
+        },
+        "setup": "<s37>",
+        "tool": "claudeCode"
+      },
+      {
+        "diagnostics": [
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d91>",
+            "kind": "subagents",
+            "reason": {
+              "k": "reference",
+              "problem": "brokenLink"
+            },
+            "related": [],
+            "source": {
+              "file": "<f10>",
+              "item": null,
+              "lines": null
+            },
+            "state": "unknown"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d92>",
+            "kind": "mcp",
+            "reason": {
+              "k": "invalidSetting"
+            },
+            "related": [],
+            "source": {
+              "file": "<f12>",
+              "item": "<i44>",
+              "lines": {
+                "from": 3,
+                "to": 3
+              }
+            },
+            "state": "problem"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d93>",
+            "kind": "settings",
+            "reason": {
+              "k": "invalidSetting"
+            },
+            "related": [],
+            "source": {
+              "file": "<f12>",
+              "item": "<i47>",
+              "lines": {
+                "from": 2,
+                "to": 2
+              }
+            },
+            "state": "problem"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d94>",
+            "kind": "settings",
+            "reason": {
+              "k": "invalidSetting"
+            },
+            "related": [],
+            "source": {
+              "file": "<f1>",
+              "item": "<i51>",
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem"
+          }
+        ],
+        "facts": {
+          "incomplete": [
+            "subagents"
+          ],
+          "order": {
+            "idle": [],
+            "later": [],
+            "now": [
+              {
+                "item": "<i41>",
+                "number": 1
+              }
+            ]
+          },
+          "skills": {
+            "<i43>": "both"
+          }
+        },
+        "setup": "<s40>",
+        "tool": "openCode"
+      }
+    ],
+    "masked": [
+      "~/.config/opencode/opencode.jsonc"
+    ],
+    "personal": {
+      "shared": [],
+      "sources": [],
+      "used_by": []
+    },
+    "project": {
+      "shared": [],
+      "sources": [],
+      "used_by": []
+    },
+    "projectDiagnostics": [
+      [
+        "openCode",
+        [
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d91>",
+            "kind": "subagents",
+            "reason": {
+              "k": "reference",
+              "problem": "brokenLink"
+            },
+            "related": [],
+            "source": {
+              "file": "<f10>",
+              "item": null,
+              "lines": null
+            },
+            "state": "unknown"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d95>",
+            "kind": "settings",
+            "reason": {
+              "error": {
+                "code": "expectedKey",
+                "column": 2,
+                "line": 1
+              },
+              "k": "syntax"
+            },
+            "related": [],
+            "source": {
+              "file": "<f18>",
+              "item": null,
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d92>",
+            "kind": "mcp",
+            "reason": {
+              "k": "invalidSetting"
+            },
+            "related": [],
+            "source": {
+              "file": "<f12>",
+              "item": "<i44>",
+              "lines": {
+                "from": 3,
+                "to": 3
+              }
+            },
+            "state": "problem"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d93>",
+            "kind": "settings",
+            "reason": {
+              "k": "invalidSetting"
+            },
+            "related": [],
+            "source": {
+              "file": "<f12>",
+              "item": "<i47>",
+              "lines": {
+                "from": 2,
+                "to": 2
+              }
+            },
+            "state": "problem"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d96>",
+            "kind": "settings",
+            "reason": {
+              "k": "invalidSetting"
+            },
+            "related": [],
+            "source": {
+              "file": "<f34>",
+              "item": "<i59>",
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem"
+          },
+          {
+            "affected": [],
+            "aliases": [],
+            "blocksConfiguration": false,
+            "id": "<d94>",
+            "kind": "settings",
+            "reason": {
+              "k": "invalidSetting"
+            },
+            "related": [],
+            "source": {
+              "file": "<f1>",
+              "item": "<i51>",
+              "lines": {
+                "from": 1,
+                "to": 1
+              }
+            },
+            "state": "problem"
+          }
+        ]
+      ]
+    ]
+  },
+  "report": {
+    "files": [
+      {
+        "bytes": 19,
+        "error": null,
+        "id": "<f1>",
+        "lang": "jsonc",
+        "lines": 1,
+        "linkTo": null,
+        "name": "opencode.json",
+        "origin": "disk",
+        "path": "/Library/Application Support/opencode/opencode.json",
+        "real": "<o2>",
+        "revision": "<r3>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f4>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/.agents/skills/lint/SKILL.md",
+        "real": "<o5>",
+        "revision": "<r6>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 5,
+        "error": null,
+        "id": "<f7>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": "~/.config/opencode/guide.md",
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/.config/opencode/AGENTS.md",
+        "real": "<o8>",
+        "revision": "<r9>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 0,
+        "error": null,
+        "id": "<f10>",
+        "lang": "markdown",
+        "lines": 0,
+        "linkTo": null,
+        "name": "broken.md",
+        "origin": "disk",
+        "path": "~/.config/opencode/agents/broken.md",
+        "real": "<f10>",
+        "revision": "<r11>",
+        "role": null,
+        "secrets": 0,
+        "state": "unreadable"
+      },
+      {
+        "bytes": 137,
+        "error": null,
+        "id": "<f12>",
+        "lang": "jsonc",
+        "lines": 3,
+        "linkTo": null,
+        "name": "opencode.jsonc",
+        "origin": "disk",
+        "path": "~/.config/opencode/opencode.jsonc",
+        "real": "<o13>",
+        "revision": "<r14>",
+        "role": null,
+        "secrets": 1,
+        "state": "text"
+      },
+      {
+        "bytes": 2,
+        "error": null,
+        "id": "<f15>",
+        "lang": "jsonc",
+        "lines": 1,
+        "linkTo": null,
+        "name": "tui.json",
+        "origin": "disk",
+        "path": "~/.config/opencode/tui.json",
+        "real": "<o16>",
+        "revision": "<r17>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 1,
+        "error": {
+          "code": "expectedKey",
+          "column": 2,
+          "line": 1
+        },
+        "id": "<f18>",
+        "lang": "jsonc",
+        "lines": 1,
+        "linkTo": null,
+        "name": "opencode.json",
+        "origin": "disk",
+        "path": "~/opencode.json",
+        "real": "<o19>",
+        "revision": "<r20>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 49,
+        "error": null,
+        "id": "<f21>",
+        "lang": "markdown",
+        "lines": 5,
+        "linkTo": null,
+        "name": "SKILL.md",
+        "origin": "disk",
+        "path": "~/repo/.agents/skills/lint/SKILL.md",
+        "real": "<o22>",
+        "revision": "<r23>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 19,
+        "error": null,
+        "id": "<f24>",
+        "lang": "jsonc",
+        "lines": 1,
+        "linkTo": null,
+        "name": "opencode.jsonc",
+        "origin": "disk",
+        "path": "~/repo/.opencode/opencode.jsonc",
+        "real": "<o25>",
+        "revision": "<r26>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 7,
+        "error": null,
+        "id": "<f27>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/repo/AGENTS.md",
+        "real": "<o28>",
+        "revision": "<r29>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 7,
+        "error": null,
+        "id": "<f30>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "AGENTS.md",
+        "origin": "disk",
+        "path": "~/repo/AGENTS.md",
+        "real": "<o28>",
+        "revision": "<r29>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 7,
+        "error": null,
+        "id": "<f31>",
+        "lang": "markdown",
+        "lines": 1,
+        "linkTo": null,
+        "name": "guide.md",
+        "origin": "disk",
+        "path": "~/repo/docs/guide.md",
+        "real": "<o32>",
+        "revision": "<r33>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      },
+      {
+        "bytes": 155,
+        "error": null,
+        "id": "<f34>",
+        "lang": "jsonc",
+        "lines": 1,
+        "linkTo": null,
+        "name": "opencode.json",
+        "origin": "disk",
+        "path": "~/repo/opencode.json",
+        "real": "<o35>",
+        "revision": "<r36>",
+        "role": null,
+        "secrets": 0,
+        "state": "text"
+      }
+    ],
+    "folderLinks": [],
+    "registeredFolders": [],
+    "tools": [
+      {
+        "id": "claudeCode",
+        "setups": [
+          {
+            "files": [],
+            "global": "~/.claude.json",
+            "home": "~/.claude",
+            "how": {
+              "k": "default"
+            },
+            "id": "<s37>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "claudeMd",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "outputStyles",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "skills",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "codeIntelligence",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "mcp",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "subagents",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "workflows",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "messaging",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "hooks",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "plugins",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "settings",
+                "items": [],
+                "unread": []
+              }
+            ],
+            "login": {
+              "k": "missing"
+            },
+            "projects": [
+              {
+                "files": [
+                  {
+                    "file": "<f27>",
+                    "idle": false,
+                    "kinds": [
+                      "claudeMd"
+                    ],
+                    "linked": false
+                  }
+                ],
+                "gone": false,
+                "id": "<p38>",
+                "inherited": [],
+                "kinds": [
+                  {
+                    "files": [],
+                    "id": "claudeMd",
+                    "items": [
+                      {
+                        "detail": {
+                          "depth": 0,
+                          "hint": null,
+                          "k": "memory",
+                          "off": null,
+                          "onDemand": false,
+                          "parent": null,
+                          "paths": [],
+                          "uses": []
+                        },
+                        "file": "<f27>",
+                        "group": "claudeMd",
+                        "id": "<i39>",
+                        "lines": null,
+                        "name": "AGENTS.md",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  }
+                ],
+                "lastUsed": null,
+                "name": "repo",
+                "path": "~/repo",
+                "pluginSwitches": [],
+                "preview": true,
+                "restated": [],
+                "settings": {
+                  "apart": [],
+                  "count": 0,
+                  "layered": [],
+                  "merged": [],
+                  "notCounted": [],
+                  "unresolved": []
+                },
+                "trust": null,
+                "used": false
+              }
+            ],
+            "provider": null,
+            "providerIssue": "noRecord"
+          }
+        ],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "codex",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "openCode",
+        "setups": [
+          {
+            "files": [
+              {
+                "file": "<f4>",
+                "idle": false,
+                "kinds": [
+                  "skills"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f12>",
+                "idle": false,
+                "kinds": [
+                  "settings",
+                  "mcp"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f15>",
+                "idle": false,
+                "kinds": [
+                  "settings"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f10>",
+                "idle": false,
+                "kinds": [
+                  "subagents"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f7>",
+                "idle": false,
+                "kinds": [
+                  "codexInstructions"
+                ],
+                "linked": false
+              },
+              {
+                "file": "<f1>",
+                "idle": false,
+                "kinds": [
+                  "settings"
+                ],
+                "linked": false
+              }
+            ],
+            "global": "~/.config/opencode",
+            "home": "~/.config/opencode",
+            "how": {
+              "k": "default"
+            },
+            "id": "<s40>",
+            "kinds": [
+              {
+                "files": [],
+                "id": "codexInstructions",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Instructions",
+                      "description": null,
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.config/opencode"
+                      },
+                      "k": "declaration",
+                      "link": "~/.config/opencode/guide.md",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f7>",
+                    "group": "plain",
+                    "id": "<i41>",
+                    "lines": null,
+                    "name": "AGENTS.md",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "skills",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d42>",
+                        "linkTo": null,
+                        "path": "~/.agents/skills/lint"
+                      },
+                      "description": "check code",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.agents/skills"
+                      },
+                      "invocation": {
+                        "automatic": true,
+                        "command": "@lint",
+                        "fields": [],
+                        "manual": true
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Compatibility",
+                      "state": "Selected",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f4>",
+                    "group": "plain",
+                    "id": "<i43>",
+                    "lines": null,
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "mcp",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": null,
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": null,
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Missing connection",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Invalid",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f12>",
+                    "group": "plain",
+                    "id": "<i44>",
+                    "lines": {
+                      "from": 3,
+                      "to": 3
+                    },
+                    "name": "invalid",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": "check",
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": "local",
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f12>",
+                    "group": "plain",
+                    "id": "<i45>",
+                    "lines": {
+                      "from": 3,
+                      "to": 3
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "subagents",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Agents",
+                      "description": null,
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.config/opencode/agents"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "problem": "brokenLink",
+                      "reason": "Incomplete source",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Unconfirmed",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f10>",
+                    "group": "plain",
+                    "id": "<i46>",
+                    "lines": null,
+                    "name": "broken.md",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": [
+                  "<f10>"
+                ]
+              },
+              {
+                "files": [],
+                "id": "plugins",
+                "items": [],
+                "unread": []
+              },
+              {
+                "files": [],
+                "id": "settings",
+                "items": [
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": "model",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "models",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "string",
+                          "text": "base",
+                          "written": {
+                            "file": "<f12>",
+                            "lines": {
+                              "from": 2,
+                              "to": 2
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Invalid declaration",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Invalid",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f12>",
+                    "group": "plain",
+                    "id": "<i47>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "model",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": "snapshot",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "sessions",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "literal",
+                          "text": "true",
+                          "written": {
+                            "file": "<f12>",
+                            "lines": {
+                              "from": 2,
+                              "to": 2
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Declared here",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Selected",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f12>",
+                    "group": "plain",
+                    "id": "<i48>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "snapshot",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": null,
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": null,
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": 0,
+                          "shape": "string",
+                          "text": "••••••••",
+                          "written": {
+                            "file": "<f12>",
+                            "lines": {
+                              "from": 2,
+                              "to": 2
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Loading not checked",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Declared",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f12>",
+                    "group": "plain",
+                    "id": "<i49>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "token",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Terminal settings",
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Loading not checked",
+                      "relations": [],
+                      "scope": "Personal",
+                      "state": "Declared",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f15>",
+                    "group": "plain",
+                    "id": "<i50>",
+                    "lines": null,
+                    "name": "tui.json",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": "model",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "models",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "string",
+                          "text": "managed",
+                          "written": {
+                            "file": "<f1>",
+                            "lines": {
+                              "from": 1,
+                              "to": 1
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Invalid declaration",
+                      "relations": [],
+                      "scope": "System",
+                      "state": "Invalid",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f1>",
+                    "group": "plain",
+                    "id": "<i51>",
+                    "lines": {
+                      "from": 1,
+                      "to": 1
+                    },
+                    "name": "model",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "unread": []
+              }
+            ],
+            "projects": [
+              {
+                "files": [
+                  {
+                    "file": "<f21>",
+                    "idle": false,
+                    "kinds": [
+                      "skills"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f18>",
+                    "idle": false,
+                    "kinds": [
+                      "settings"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f34>",
+                    "idle": false,
+                    "kinds": [
+                      "settings",
+                      "codexInstructions",
+                      "mcp"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f30>",
+                    "idle": false,
+                    "kinds": [
+                      "codexInstructions"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f24>",
+                    "idle": false,
+                    "kinds": [
+                      "settings"
+                    ],
+                    "linked": false
+                  },
+                  {
+                    "file": "<f31>",
+                    "idle": false,
+                    "kinds": [
+                      "codexInstructions"
+                    ],
+                    "linked": false
+                  }
+                ],
+                "gone": false,
+                "id": "<p38>",
+                "inherited": [
+                  "<i41>",
+                  "<i43>",
+                  "<i44>",
+                  "<i45>",
+                  "<i46>",
+                  "<i47>",
+                  "<i48>",
+                  "<i49>",
+                  "<i50>",
+                  "<i51>"
+                ],
+                "kinds": [
+                  {
+                    "files": [],
+                    "id": "codexInstructions",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "Instructions",
+                          "description": null,
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/repo"
+                          },
+                          "k": "declaration",
+                          "link": null,
+                          "problem": null,
+                          "reason": "Declared here",
+                          "relations": [],
+                          "scope": "Project",
+                          "state": "Selected",
+                          "tool": "openCode",
+                          "value": null
+                        },
+                        "file": "<f30>",
+                        "group": "plain",
+                        "id": "<i52>",
+                        "lines": null,
+                        "name": "AGENTS.md",
+                        "plugin": null,
+                        "source": "project"
+                      },
+                      {
+                        "detail": {
+                          "category": "Instructions",
+                          "description": null,
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/repo/docs"
+                          },
+                          "k": "declaration",
+                          "link": null,
+                          "problem": null,
+                          "reason": "Declared here",
+                          "relations": [
+                            {
+                              "file": "<f34>",
+                              "item": null,
+                              "kind": "Imported by"
+                            }
+                          ],
+                          "scope": "Project",
+                          "state": "Selected",
+                          "tool": "openCode",
+                          "value": null
+                        },
+                        "file": "<f31>",
+                        "group": "plain",
+                        "id": "<i53>",
+                        "lines": null,
+                        "name": "guide.md",
+                        "plugin": null,
+                        "source": "project"
+                      },
+                      {
+                        "detail": {
+                          "category": "Instructions",
+                          "content": {
+                            "docKey": "instructions",
+                            "documentedBelow": false,
+                            "domain": "config",
+                            "k": "setting",
+                            "topic": "context",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "../other.md",
+                              "written": {
+                                "file": "<f34>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          },
+                          "description": null,
+                          "folder": null,
+                          "k": "declaration",
+                          "link": null,
+                          "problem": null,
+                          "reason": "Outside scope",
+                          "relations": [],
+                          "scope": "Project",
+                          "state": "Unconfirmed",
+                          "tool": "openCode",
+                          "value": null
+                        },
+                        "file": "<f34>",
+                        "group": "plain",
+                        "id": "<i54>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "../other.md",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "skills",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "Skills",
+                          "contents": {
+                            "cut": true,
+                            "entries": [],
+                            "files": 0,
+                            "id": "<d55>",
+                            "linkTo": null,
+                            "path": "~/repo/.agents/skills/lint"
+                          },
+                          "description": "check code",
+                          "folder": {
+                            "linkTo": null,
+                            "path": "~/repo/.agents/skills"
+                          },
+                          "invocation": {
+                            "automatic": true,
+                            "command": "@lint",
+                            "fields": [],
+                            "manual": true
+                          },
+                          "k": "declaration",
+                          "link": null,
+                          "owner": "skill",
+                          "problem": null,
+                          "reason": "Higher priority",
+                          "relations": [
+                            {
+                              "file": "<f4>",
+                              "item": "<i43>",
+                              "kind": "Overrides"
+                            }
+                          ],
+                          "scope": "Project",
+                          "state": "Selected",
+                          "tool": "openCode",
+                          "value": null
+                        },
+                        "file": "<f21>",
+                        "group": "plain",
+                        "id": "<i56>",
+                        "lines": null,
+                        "name": "lint",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "mcp",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "MCP",
+                          "content": {
+                            "command": null,
+                            "env": null,
+                            "headers": null,
+                            "k": "server",
+                            "transport": "remote",
+                            "url": "https://example.invalid"
+                          },
+                          "description": null,
+                          "fields": [
+                            {
+                              "ignored": null,
+                              "name": "disabled",
+                              "value": {
+                                "count": 0,
+                                "entries": [],
+                                "secret": null,
+                                "shape": "literal",
+                                "text": "true",
+                                "written": {
+                                  "file": "<f34>",
+                                  "lines": {
+                                    "from": 1,
+                                    "to": 1
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "folder": null,
+                          "k": "declaration",
+                          "link": null,
+                          "owner": "mcpServer",
+                          "problem": null,
+                          "reason": "Higher priority",
+                          "relations": [
+                            {
+                              "file": "<f12>",
+                              "item": "<i45>",
+                              "kind": "Overrides"
+                            }
+                          ],
+                          "scope": "Project",
+                          "state": "Disabled",
+                          "tool": "openCode",
+                          "value": null
+                        },
+                        "file": "<f34>",
+                        "group": "plain",
+                        "id": "<i57>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "lint",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "subagents",
+                    "items": [],
+                    "unread": [
+                      "<f10>"
+                    ]
+                  },
+                  {
+                    "files": [],
+                    "id": "plugins",
+                    "items": [],
+                    "unread": []
+                  },
+                  {
+                    "files": [],
+                    "id": "settings",
+                    "items": [
+                      {
+                        "detail": {
+                          "category": "Settings",
+                          "description": null,
+                          "folder": null,
+                          "k": "declaration",
+                          "link": null,
+                          "problem": null,
+                          "reason": "Malformed file",
+                          "relations": [],
+                          "scope": "Parent",
+                          "state": "Invalid",
+                          "tool": "openCode",
+                          "value": null
+                        },
+                        "file": "<f18>",
+                        "group": "plain",
+                        "id": "<i58>",
+                        "lines": null,
+                        "name": "opencode.json",
+                        "plugin": null,
+                        "source": "project"
+                      },
+                      {
+                        "detail": {
+                          "category": "Settings",
+                          "content": {
+                            "docKey": "model",
+                            "documentedBelow": false,
+                            "domain": "config",
+                            "k": "setting",
+                            "topic": "models",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "string",
+                              "text": "project",
+                              "written": {
+                                "file": "<f34>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          },
+                          "description": null,
+                          "folder": null,
+                          "k": "declaration",
+                          "link": null,
+                          "problem": null,
+                          "reason": "Invalid declaration",
+                          "relations": [],
+                          "scope": "Project",
+                          "state": "Invalid",
+                          "tool": "openCode",
+                          "value": null
+                        },
+                        "file": "<f34>",
+                        "group": "plain",
+                        "id": "<i59>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "model",
+                        "plugin": null,
+                        "source": "project"
+                      },
+                      {
+                        "detail": {
+                          "category": "Settings",
+                          "content": {
+                            "docKey": "snapshots",
+                            "documentedBelow": false,
+                            "domain": "config",
+                            "k": "setting",
+                            "topic": "sessions",
+                            "value": {
+                              "count": 0,
+                              "entries": [],
+                              "secret": null,
+                              "shape": "literal",
+                              "text": "false",
+                              "written": {
+                                "file": "<f24>",
+                                "lines": {
+                                  "from": 1,
+                                  "to": 1
+                                }
+                              }
+                            }
+                          },
+                          "description": null,
+                          "folder": null,
+                          "k": "declaration",
+                          "link": null,
+                          "problem": null,
+                          "reason": "Higher priority",
+                          "relations": [
+                            {
+                              "file": "<f12>",
+                              "item": null,
+                              "kind": "Overrides"
+                            },
+                            {
+                              "file": "<f12>",
+                              "item": "<i48>",
+                              "kind": "Overrides"
+                            }
+                          ],
+                          "scope": "Project",
+                          "state": "Selected",
+                          "tool": "openCode",
+                          "value": null
+                        },
+                        "file": "<f24>",
+                        "group": "plain",
+                        "id": "<i60>",
+                        "lines": {
+                          "from": 1,
+                          "to": 1
+                        },
+                        "name": "snapshots",
+                        "plugin": null,
+                        "source": "project"
+                      }
+                    ],
+                    "unread": []
+                  }
+                ],
+                "lastUsed": null,
+                "name": "repo",
+                "path": "~/repo",
+                "pluginSwitches": [],
+                "preview": true,
+                "restated": [
+                  {
+                    "detail": {
+                      "category": "Skills",
+                      "contents": {
+                        "cut": true,
+                        "entries": [],
+                        "files": 0,
+                        "id": "<d42>",
+                        "linkTo": null,
+                        "path": "~/.agents/skills/lint"
+                      },
+                      "description": "check code",
+                      "folder": {
+                        "linkTo": null,
+                        "path": "~/.agents/skills"
+                      },
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "skill",
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f21>",
+                          "item": "<i56>",
+                          "kind": "Overridden by"
+                        }
+                      ],
+                      "scope": "Compatibility",
+                      "state": "Overridden",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f4>",
+                    "group": "plain",
+                    "id": "<i43>",
+                    "lines": null,
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "MCP",
+                      "content": {
+                        "command": "check",
+                        "env": null,
+                        "headers": null,
+                        "k": "server",
+                        "transport": "local",
+                        "url": null
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "owner": "mcpServer",
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f34>",
+                          "item": "<i57>",
+                          "kind": "Overridden by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Overridden",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f12>",
+                    "group": "plain",
+                    "id": "<i45>",
+                    "lines": {
+                      "from": 3,
+                      "to": 3
+                    },
+                    "name": "lint",
+                    "plugin": null,
+                    "source": "user"
+                  },
+                  {
+                    "detail": {
+                      "category": "Settings",
+                      "content": {
+                        "docKey": "snapshot",
+                        "documentedBelow": false,
+                        "domain": "config",
+                        "k": "setting",
+                        "topic": "sessions",
+                        "value": {
+                          "count": 0,
+                          "entries": [],
+                          "secret": null,
+                          "shape": "literal",
+                          "text": "true",
+                          "written": {
+                            "file": "<f12>",
+                            "lines": {
+                              "from": 2,
+                              "to": 2
+                            }
+                          }
+                        }
+                      },
+                      "description": null,
+                      "folder": null,
+                      "k": "declaration",
+                      "link": null,
+                      "problem": null,
+                      "reason": "Higher priority",
+                      "relations": [
+                        {
+                          "file": "<f24>",
+                          "item": "<i60>",
+                          "kind": "Overridden by"
+                        }
+                      ],
+                      "scope": "Personal",
+                      "state": "Overridden",
+                      "tool": "openCode",
+                      "value": null
+                    },
+                    "file": "<f12>",
+                    "group": "plain",
+                    "id": "<i48>",
+                    "lines": {
+                      "from": 2,
+                      "to": 2
+                    },
+                    "name": "snapshot",
+                    "plugin": null,
+                    "source": "user"
+                  }
+                ],
+                "settings": {
+                  "apart": [
+                    "<f15>"
+                  ],
+                  "count": 1,
+                  "layered": [
+                    {
+                      "file": "<f24>",
+                      "source": "project"
+                    }
+                  ],
+                  "merged": [
+                    {
+                      "all": [
+                        "<i60>"
+                      ],
+                      "how": "wins",
+                      "key": "snapshots",
+                      "value": {
+                        "count": 0,
+                        "entries": [],
+                        "secret": null,
+                        "shape": "literal",
+                        "text": "false",
+                        "written": {
+                          "file": "<f24>",
+                          "lines": {
+                            "from": 1,
+                            "to": 1
+                          }
+                        }
+                      },
+                      "winner": "<i60>"
+                    }
+                  ],
+                  "notCounted": [
+                    {
+                      "item": "<i58>",
+                      "reason": {
+                        "k": "rule",
+                        "reason": "Malformed file",
+                        "state": "Invalid"
+                      }
+                    },
+                    {
+                      "item": "<i51>",
+                      "reason": {
+                        "k": "rule",
+                        "reason": "Invalid declaration",
+                        "state": "Invalid"
+                      }
+                    },
+                    {
+                      "item": "<i59>",
+                      "reason": {
+                        "k": "rule",
+                        "reason": "Invalid declaration",
+                        "state": "Invalid"
+                      }
+                    },
+                    {
+                      "item": "<i47>",
+                      "reason": {
+                        "k": "rule",
+                        "reason": "Invalid declaration",
+                        "state": "Invalid"
+                      }
+                    },
+                    {
+                      "item": "<i48>",
+                      "reason": {
+                        "k": "rule",
+                        "reason": "Higher priority",
+                        "state": "Overridden"
+                      }
+                    },
+                    {
+                      "item": "<i49>",
+                      "reason": {
+                        "k": "rule",
+                        "reason": "Loading not checked",
+                        "state": "Declared"
+                      }
+                    }
+                  ],
+                  "unresolved": []
+                },
+                "trust": null,
+                "used": false
+              }
+            ],
+            "provider": null,
+            "providerIssue": null
+          }
+        ],
+        "status": "installed",
+        "version": "2.6.7"
+      },
+      {
+        "id": "zCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "kimiCode",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "openClaw",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      },
+      {
+        "id": "antigravityCli",
+        "setups": [],
+        "status": "notFound",
+        "version": null
+      }
+    ]
+  }
+}

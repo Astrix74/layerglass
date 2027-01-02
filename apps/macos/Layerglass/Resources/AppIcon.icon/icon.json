@@ -1,0 +1,34 @@
+{
+  "fill": {
+    "automatic-gradient": "display-p3:0.95000,0.93600,0.91000,1.00000"
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "Optics.png",
+          "name": "Optics",
+          "position": {
+            "scale": 0.74,
+            "translation-in-points": [0, -10]
+          }
+        }
+      ],
+      "name": "Layerglass",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.45
+      },
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

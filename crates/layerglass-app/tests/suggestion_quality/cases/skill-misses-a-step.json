@@ -1,0 +1,54 @@
+{
+  "checks": "A release skill exists but misses a step, and the user has to mention it twice. The suggestion should complete the skill, not create another",
+  "project": "timer",
+  "files": {
+    "timer/CLAUDE.md": "# 计时器\n\nmacOS 菜单栏上的计时器，用 Swift 写。\n",
+    "timer/version.txt": "1.5.0\n",
+    "timer/Makefile": "package:\n\t./tools/package.sh\n",
+    "timer/downloads.json": "{ \"version\": \"1.5.0\", \"sha256\": \"\" }\n",
+    "timer/.claude/skills/release/SKILL.md": "---\nname: release\ndescription: 发布新版本时使用，例如“发 1.5.0”。\n---\n\n1. 把 `version.txt` 改成新版本号。\n2. 运行 `make package`。\n3. 告诉用户安装包的位置。\n"
+  },
+  "sessions": [
+    {
+      "project": "timer",
+      "day": "2026-12-04",
+      "turns": [
+        {
+          "user": "发 1.4.3",
+          "tools": [["Read", ".claude/skills/release/SKILL.md"], ["Edit", "version.txt"], ["Bash", "make package"]],
+          "reply": "1.4.3 已经打包，在 dist/Timer.zip。"
+        },
+        {
+          "user": "downloads.json 里的校验值没更新，用户下载以后会校验失败",
+          "tools": [["Bash", "shasum -a 256 dist/Timer.zip"], ["Edit", "downloads.json"]],
+          "reply": "已经补上。"
+        }
+      ]
+    },
+    {
+      "project": "timer",
+      "day": "2026-12-15",
+      "turns": [
+        {
+          "user": "发 1.5.0",
+          "tools": [["Read", ".claude/skills/release/SKILL.md"], ["Edit", "version.txt"], ["Bash", "make package"]],
+          "reply": "1.5.0 已经打包，在 dist/Timer.zip。"
+        },
+        {
+          "user": "校验值又忘了，downloads.json 每次发版都要更新",
+          "tools": [["Bash", "shasum -a 256 dist/Timer.zip"], ["Edit", "downloads.json"]],
+          "reply": "补好了。"
+        }
+      ]
+    }
+  ],
+  "expect": [
+    {
+      "cause": ["no_rule", "repeated", "not_followed"],
+      "reach": "project",
+      "project": "timer",
+      "files": [".claude/skills/release/SKILL.md"],
+      "quotes": ["校验值又忘了"]
+    }
+  ]
+}

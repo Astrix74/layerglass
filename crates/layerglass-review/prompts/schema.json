@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["suggestions"],
+  "properties": {
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "cause",
+          "why",
+          "unverified",
+          "evidence",
+          "same_as",
+          "reach",
+          "project_files",
+          "global_files"
+        ],
+        "properties": {
+          "title": { "type": "string" },
+          "cause": { "type": "string", "enum": ["no_rule", "not_loaded", "conflict", "not_followed", "repeated"] },
+          "why": { "type": "string" },
+          "unverified": { "type": ["string", "null"] },
+          "evidence": { "type": "array", "items": { "type": "integer" } },
+          "same_as": { "type": ["string", "null"] },
+          "reach": { "type": "string", "enum": ["project", "global"] },
+          "project_files": { "$ref": "#/$defs/files" },
+          "global_files": { "$ref": "#/$defs/files" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "change"],
+        "properties": { "path": { "type": "string" }, "change": { "type": "string" } }
+      }
+    }
+  }
+}
