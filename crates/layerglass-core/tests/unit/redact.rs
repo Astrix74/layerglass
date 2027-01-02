@@ -388,6 +388,49 @@ fn finds_the_token_shapes_of_more_services() {
 }
 
 #[test]
+fn a_word_that_ends_in_sk_does_not_start_a_key() {
+    for text in [
+        "task-list-for-the-next-release",
+        "~/.claude/skills/risk-assessment-for-new-projects/SKILL.md",
+        "Disk-Usage-Report-For-Every-Volume",
+        "task-2026-12-30-move-the-parser-to-v2",
+        "task-README-for-the-API-v2-and-api03",
+    ] {
+        assert!(secrets(text).is_empty(), "{text}");
+    }
+    // The letter before the key belongs to an escape, or the key follows a word without a space.
+    for (text, key) in [
+        (
+            r#"{"text":"first line\nsk-abcdefghijklmnopqrstuvwxyz"}"#,
+            "sk-abcdefghijklmnopqrstuvwxyz",
+        ),
+        (
+            "keysk-a1b2c3d4e5f6a7b8c9d0e1f2",
+            "sk-a1b2c3d4e5f6a7b8c9d0e1f2",
+        ),
+        (
+            "risk-or-v1-a1b2c3d4e5f6a7b8c9d0e1f2",
+            "sk-or-v1-a1b2c3d4e5f6a7b8c9d0e1f2",
+        ),
+        (
+            "Bearersk-AjT5tk0_rK8LQcV-H9j5Wo-I5Sxg11_RP",
+            "sk-AjT5tk0_rK8LQcV-H9j5Wo-I5Sxg11_RP",
+        ),
+        // No word is this long.
+        ("Bearersk-XFQKTEYIBPRHMALZGWVN", "sk-XFQKTEYIBPRHMALZGWVN"),
+        ("Bearersk-xfqkteyibprhmalzgwvn", "sk-xfqkteyibprhmalzgwvn"),
+        // Another key follows the word.
+        (
+            "task-xoxb-1234567890-abcdefghij",
+            "xoxb-1234567890-abcdefghij",
+        ),
+        ("task-sk-abcdefghij-klmnopqrst", "sk-abcdefghij-klmnopqrst"),
+    ] {
+        assert_eq!(secrets(text), [key], "{text}");
+    }
+}
+
+#[test]
 fn a_name_inside_a_reference_is_not_a_key_and_only_a_default_written_there_is_masked() {
     // The script uses another variable as the default. Preserve bare variable references to avoid
     // breaking the command.
