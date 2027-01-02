@@ -7,7 +7,7 @@ use serde_json::value::RawValue;
 
 use super::content::{self, Item, Receiver};
 use super::info::{self, Totals};
-use super::legacy::History;
+use super::legacy::{self, History};
 use super::records::{Event, Meta, Row, Turn, World};
 use super::shell::Commands;
 use crate::model::{Speaker, StepKind, StepStatus};
@@ -209,7 +209,14 @@ impl Reader {
             | "web_search_end"
             | "image_generation_end"
             | "sub_agent_activity"
-            | "context_compacted" => self.history.event(event, payload),
+            | "context_compacted" => {
+                let item = self.history.event(event, payload);
+                let lost = item.is_none() || !legacy::readable_questions(event, payload);
+                if lost && self.history != History::Paginated {
+                    index.damaged += 1;
+                }
+                item
+            }
             // A reply lists the findings of a review. Codex keeps the other record for approvals.
             "entered_review_mode" | "exited_review_mode" | "raw_response_completed" => None,
             kind => {
@@ -372,10 +379,14 @@ impl Reader {
         if tool == "spawn_agent" {
             return !threads.is_empty();
         }
+        // Codex also calls a wait failed when one of several agents is missing, and then it saves
+        // only the states of the others.
         !failed
-            || states
-                .values()
-                .any(|state| outcome(content::state(state)).is_some())
+            || states.iter().any(|(thread, state)| {
+                let status = outcome(content::state(state));
+                status.is_some_and(|status| status != StepStatus::Done)
+                    && index.agent(thread).map(|n| index.steps[n].status) == status
+            })
     }
 
     /// A subagent gets one step from launch to completion. Messages exchanged along the way don't

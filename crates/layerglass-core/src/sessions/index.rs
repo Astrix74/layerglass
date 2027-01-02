@@ -286,14 +286,19 @@ impl Index {
         self.waiting.remove(call_id)
     }
 
-    /// Takes the step of call `call_id` back to unfinished because its agent got new work.
-    pub(crate) fn reopen(&mut self, call_id: &str) {
-        let of_call = |step: &Step| step.call_id.as_ref() == call_id;
-        if let Some(number) = self.steps.iter().rposition(of_call) {
+    /// Returns the index of the step for the agent whose session is `child`.
+    pub(crate) fn agent(&self, child: &str) -> Option<usize> {
+        let of_agent = |step: &Step| step.child.as_deref() == Some(child);
+        self.steps.iter().rposition(of_agent)
+    }
+
+    /// Takes the step of an agent back to unfinished because the agent got new work.
+    pub(crate) fn reopen(&mut self, child: &str) {
+        if let Some(number) = self.agent(child) {
             let step = &mut self.steps[number];
             step.status = StepStatus::Unfinished;
             step.duration = None;
-            self.waiting.insert(call_id.into(), number);
+            self.waiting.insert(child.into(), number);
         }
     }
 

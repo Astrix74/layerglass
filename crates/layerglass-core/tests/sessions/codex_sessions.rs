@@ -40,7 +40,12 @@ impl Rollout {
     }
 
     fn item(&mut self, turn: &str, item: Value) -> &mut Self {
-        self.row("event_msg", json!({"type": "item_completed", "turn_id": turn, "started_at_ms": 1000, "completed_at_ms": 3500, "item": item}))
+        self.timed(turn, item, 3500)
+    }
+
+    /// An item that ends at `end` milliseconds.
+    fn timed(&mut self, turn: &str, item: Value, end: u64) -> &mut Self {
+        self.row("event_msg", json!({"type": "item_completed", "turn_id": turn, "started_at_ms": 1000, "completed_at_ms": end, "item": item}))
     }
 
     fn user(&mut self, turn: &str, text: &str) -> &mut Self {
@@ -1722,9 +1727,10 @@ fn an_agent_that_gets_new_work_shows_how_that_ended() {
         "t",
         agent_call("send_input", "completed", json!({"a": done})),
     )
-    .item(
+    .timed(
         "t",
         agent_call("wait", "failed", json!({"a": {"errored": "offline"}})),
+        9000,
     )
     .item(
         "t",
@@ -1740,7 +1746,7 @@ fn an_agent_that_gets_new_work_shows_how_that_ended() {
     assert_eq!(
         agents(&open(&f)),
         [
-            ("a".into(), StepStatus::Failed, took),
+            ("a".into(), StepStatus::Failed, Some(8_000)),
             ("b".into(), StepStatus::Unfinished, None),
             ("c".into(), StepStatus::Done, took),
         ]
@@ -1772,4 +1778,70 @@ fn a_failed_call_that_reaches_no_agent_gets_its_own_step() {
             ("send_input".into(), "Look again".into(), StepStatus::Failed),
         ]
     );
+}
+
+#[test]
+fn a_failed_wait_shows_even_if_the_agents_it_knows_are_done() {
+    let f = fixture();
+    let mut r = started(&f, "paginated");
+    let done = json!({"completed": "ok"});
+    let lost = json!({"errored": "offline"});
+    r.item(
+        "t",
+        agent_call("spawn_agent", "completed", json!({"a": "running"})),
+    )
+    // The other agent is missing, and Codex leaves it out of the states.
+    .item("t", agent_call("wait", "failed", json!({"a": done})))
+    // The session doesn't have the launch of this one.
+    .item("t", agent_call("wait", "failed", json!({"b": lost})));
+    r.save(&f, "one");
+    let s = open(&f);
+    let found: Vec<_> = steps(&s)
+        .into_iter()
+        .map(|step| (step.title, step.tool, step.status))
+        .collect();
+    assert_eq!(
+        found,
+        [
+            ("a".into(), "".into(), StepStatus::Done),
+            ("".into(), "wait".into(), StepStatus::Failed),
+            ("".into(), "wait".into(), StepStatus::Failed),
+        ]
+    );
+}
+
+#[test]
+fn a_call_without_an_agent_leaves_replies_alone() {
+    let f = fixture();
+    let mut r = started(&f, "paginated");
+    r.item(
+        "t",
+        json!({"type": "AgentMessage", "content": [{"type": "Text", "text": "Ready"}]}),
+    )
+    .item(
+        "t",
+        agent_call("send_input", "completed", json!({"": "running"})),
+    );
+    r.save(&f, "one");
+    let found = steps(&open(&f));
+    assert_eq!(found.len(), 1);
+    assert_eq!(found[0].status, StepStatus::Done);
+}
+
+#[test]
+fn older_events_that_lose_content_count_as_unreadable() {
+    let f = fixture();
+    let mut r = started(&f, "legacy");
+    r.row(
+        "event_msg",
+        json!({"type": "agent_message", "message": "Choose", "questions": [{"title": "Colour?", "options": [{"label": "red"}]}]}),
+    )
+    .row("event_msg", json!({"type": "agent_message"}))
+    .row("event_msg", json!({"type": "mcp_tool_call_end"}));
+    r.save(&f, "one");
+    let s = open(&f);
+    let found = steps(&s);
+    assert_eq!(found.len(), 1);
+    assert_eq!(found[0].title, "Choose");
+    assert_eq!(s.damaged(), 3);
 }

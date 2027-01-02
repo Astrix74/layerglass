@@ -195,7 +195,7 @@ Codex [keeps different records](https://github.com/openai/codex/blob/cc8ab2ea565
 | A task from another agent or a scheduled prompt | A message from that agent or from the tool | Yes |
 | Text from a hook | A message from the tool | No |
 | A call to a tool that the client provides | A step with its arguments, output and error | No |
-| A call in the first version of the agent tools | One step per agent, from its launch to the end of its latest work. A failed call that reaches no agent gets its own step. | No |
+| A call in the first version of the agent tools | One step per agent, from its launch to the end of its latest work. A failed call gets its own step unless the step of an agent shows the failure. | No |
 
 Codex also saves a copy of each call and message that it sends to the model. In the older format, the last three records exist only in that copy. Layerglass reads the copy for commands alone, so older sessions don't show them.
 
